@@ -1,0 +1,33 @@
+name: close needs-info
+
+# Closes an issue labelled `needs-info` after 14 days with no reply. Touches no other issue.
+# A comment removes the label and puts the issue back in `needs-triage`,
+# so add the label after you ask your question.
+# From https://github.com/mattpocock/skills/blob/main/.github/workflows/needs-info.yml
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      actions: write # the action keeps its state in the Actions cache
+    steps:
+      - uses: actions/stale@v10
+        with:
+          only-issue-labels: needs-info
+          stale-issue-label: needs-info
+          days-before-issue-stale: -1
+          days-before-issue-close: 14
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          remove-issue-stale-when-updated: true
+          labels-to-add-when-unstale: needs-triage
+          close-issue-reason: not_planned
+          close-issue-message: >
+            Closing this because we asked for more information 14 days ago
+            and have not heard back. If you can add the details, comment here
+            and we will open it again.

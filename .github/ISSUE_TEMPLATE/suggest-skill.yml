@@ -1,7 +1,7 @@
 name: Suggest a skill
 description: Point to a skill that already exists and would help with real work.
 title: "[Skill] "
-labels: [enhancement]
+labels: [enhancement, needs-triage]
 body:
   - type: markdown
     attributes:

@@ -1,0 +1,24 @@
+name: triage label
+
+# A new issue with no state label gets `needs-triage`, so nothing is missed.
+# From https://github.com/mattpocock/skills/blob/main/.github/workflows/triage-label.yml
+# Ours leaves an issue alone when it already has a state label.
+on:
+  issues:
+    types: [opened]
+permissions: {}
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Add needs-triage
+        run: |
+          states='["needs-triage","needs-info","ready-for-agent","ready-for-human","wontfix"]'
+          found=$(gh issue view "$NUMBER" --json labels --jq "[.labels[].name | select(IN($states[]))] | length")
+          if [ "$found" = 0 ]; then gh issue edit "$NUMBER" --add-label needs-triage; else echo "Already has a state label."; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
