@@ -9,13 +9,10 @@
 
 None of these has been taken in. Tests ran on 2026-12-24 and 25, on small tasks we made up. Most sides scored near the top, so a tie here is weak evidence.
 
-**Suggested to take, Johnny decides**
-
-- Matt Pocock's [`code-review`](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md): found all 15 planted mistakes in four runs of four. Without it, Claude Code's built-in review found 13 twice, and Antigravity found 15 twice. It needs changes first: it has the same name as the built-in one, starts two helper agents, and points to Matt's setup skill.
-
 **Johnny chooses**
 
 - Matt Pocock's [`wait-what`](https://github.com/mattpocock/skills/blob/main/skills/productivity/wait-what/SKILL.md): explains the last message again. In unmarked pairs, Johnny picked it once and saw no real difference once.
+- Matt Pocock's [`prototype`](https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md): in the one unmarked pair, a screen, Johnny picked the version made with it over the one from `johnny-mode`'s own prototype playbook. Its part about logic is not tested.
 
 **Suggested to skip**
 
@@ -26,7 +23,7 @@ None of these has been taken in. Tests ran on 2026-12-24 and 25, on small tasks 
 
 **Not tested yet**
 
-- Matt Pocock's [`wayfinder`](https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md), [`loop-me`](https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md), [`prototype`](https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md), and [`research`](https://github.com/mattpocock/skills/blob/main/skills/engineering/research/SKILL.md). The runs stopped before they gave a result. Make the tasks harder before trying again.
+- Matt Pocock's [`wayfinder`](https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md), [`loop-me`](https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md), and [`research`](https://github.com/mattpocock/skills/blob/main/skills/engineering/research/SKILL.md). The runs stopped before they gave a result. Make the tasks harder before trying again.
 - Lauren Tan's [`swarm`](https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md). It starts several agents, so Johnny must accept the cost first.
 - Skills for following pull requests.
 
