@@ -243,7 +243,8 @@ if (checkWeb) {
       let result;
       for (let i = 0; i < 2 && result !== 200; i++)
         result = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) }).then((r) => r.status, (e) => e.message);
-      if (result !== 200) fail(web.get(url)[0], `web link does not open (${result}): ${url}`);
+      if (result === 429) notes.push(`web link not checked, the site is limiting requests: ${url}`);
+      else if (result !== 200) fail(web.get(url)[0], `web link does not open (${result}): ${url}`);
     }
   }));
 }
