@@ -66,6 +66,7 @@ None fits? Write a short list of steps, each ending in a check, show it, and fol
 These skills are intentionally started directly by the user rather than run mid-task by `johnny-mode`:
 
 - **sharpen**: rewrites your prompt deeper before you send it (returns only the prompt, does not execute the task).
+- **setup-issues**: sets up one place for a project's open work, once per project.
 
 ## Useful tools outside jstack
 

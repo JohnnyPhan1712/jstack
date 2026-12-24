@@ -8,6 +8,7 @@ Muốn gọi thẳng một skill thì gõ `/` và tên của nó, ví dụ `/tea
 
 - [grilling](planning/grilling.md): hỏi bạn tới khi kế hoạch hết chỗ mơ hồ
 - [sharpen](planning/sharpen.md): viết lại yêu cầu cho sâu hơn
+- [setup-issues](planning/setup-issues.md): tạo một chỗ ghi việc còn dở cho dự án
 
 ## Viết và sửa phần mềm
 

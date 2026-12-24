@@ -12,6 +12,7 @@ Skills in `trial` or `trusted` are ready to use. "Only you" means the agent will
 |---|---|---|---|---|---|
 | planning | [`grilling`](skills/trial/planning/grilling/SKILL.md) | A plan or idea still has open questions | You or the agent | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md), changed |
 | planning | [`sharpen`](skills/trial/planning/sharpen/SKILL.md) | Your request gets shallow, general answers | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md) |
+| planning | [`setup-issues`](skills/trial/planning/setup-issues/SKILL.md) | A project needs one place for open work that every agent can read | Only you | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md), changed |
 | documents | [`docx`](skills/trial/documents/docx/SKILL.md) | You need to make, read, or edit a Word file | Only you | trial | [Anthropic](https://github.com/anthropics/skills/tree/main/skills/docx), changed |
 | documents | [`pptx`](skills/trial/documents/pptx/SKILL.md) | You need to make, read, or edit a PowerPoint file | Only you | trial | [Anthropic](https://github.com/anthropics/skills/tree/main/skills/pptx), changed |
 | documents | [`xlsx`](skills/trial/documents/xlsx/SKILL.md) | You need to make, read, or fix a spreadsheet | Only you | trial | [Anthropic](https://github.com/anthropics/skills/tree/main/skills/xlsx), changed |

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Issues"
+  short_description: "Set up issue tracking for a repo"
+policy:
+  allow_implicit_invocation: false
