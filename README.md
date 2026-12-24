@@ -48,7 +48,11 @@ Read the Vietnamese [guide](docs/guide/README.md) (working habits) and [skill pa
 
 ## Suggesting or changing something
 
-Read [SCOPE.md](SCOPE.md) first: what jstack takes in, and who decides.
+Read [CONTRIBUTING.md](CONTRIBUTING.md). What jstack takes in, and who decides, is in [SCOPE.md](SCOPE.md).
+
+## License
+
+Johnny's own work is under the [MIT license](LICENSE). Each copied skill keeps the license in its own folder.
 
 ## Looking after the repo
 

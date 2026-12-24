@@ -1,0 +1,36 @@
+name: Suggest a skill
+description: Point to a skill that already exists and would help with real work.
+title: "[Skill] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in Vietnamese or English. This issue is public: leave out private details. Johnny decides what gets in.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the skill
+      placeholder: https://github.com/owner/repo/blob/main/skills/name/SKILL.md
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: What real job would it help with?
+      description: Describe something you did or need to do, not only what the skill can do.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: Have you used it? What happened?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I looked in the README, and no skill there already does this job.
+          required: true
+        - label: I looked in .agents/rejected.md, and it was not turned down, or the reason no longer holds.
+          required: true

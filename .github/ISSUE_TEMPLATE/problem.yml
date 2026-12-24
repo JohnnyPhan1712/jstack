@@ -1,0 +1,51 @@
+name: Report a problem
+description: A skill, a page, or a script did not do what it should.
+title: "[Problem] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in Vietnamese or English. This issue is public: leave out passwords, keys, private files, and names of people or internal projects.
+  - type: input
+    id: where
+    attributes:
+      label: Which skill, page, or script?
+      placeholder: handoff
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Which agent were you using?
+      options:
+        - Claude Code
+        - Antigravity
+        - Another one
+        - None
+    validations:
+      required: true
+  - type: textarea
+    id: asked
+    attributes:
+      label: What did you ask or do?
+      description: Copy the request if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
+      placeholder: Windows 11

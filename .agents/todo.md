@@ -30,6 +30,6 @@ Choices agreed as a starting point. Look at them again after a few skills have g
 
 - [ ] At least one skill in `trusted`, with install steps in the README
 - [ ] The automatic check running on GitHub. It is written, and starts with the first push
-- [ ] `LICENSE` for our own work, and the original license beside every copied skill
-- [ ] `CONTRIBUTING.md` and two issue forms: report a problem, suggest a skill
+- [x] `LICENSE` for our own work, and the original license beside every copied skill
+- [x] `CONTRIBUTING.md` and two issue forms: report a problem, suggest a skill
 - [ ] No private details left in any file
