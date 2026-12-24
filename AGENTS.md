@@ -4,6 +4,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 
 - Read [SCOPE.md](SCOPE.md) before proposing or changing anything. If a request conflicts with it, say so and let Johnny decide.
 - To add, change, or remove a skill, follow [.agents/managing-skills.md](.agents/managing-skills.md). Only Johnny decides that a skill is needed or trusted.
+- To commit, branch, push, or undo, follow [.agents/git.md](.agents/git.md).
 - To write anything in `docs/`, follow [.agents/writing-docs.md](.agents/writing-docs.md).
 - Write `docs/` in Vietnamese, because people read it. Write everything else in English, so skills stay easy to compare with their originals. Reply in the user's language, in plain words. Johnny uses Vietnamese.
 - Never write private details here: local paths, names of group members, internal projects and tools. Never write API keys, passwords, or tokens. This repo will be public.
@@ -24,6 +25,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 | What gets in, what stays out, who decides | [SCOPE.md](SCOPE.md) |
 | Steps for taking in, checking, changing, or removing a skill | [managing-skills.md](.agents/managing-skills.md) |
 | How to write docs | [writing-docs.md](.agents/writing-docs.md) |
+| How to commit, branch, push, and undo | [git.md](.agents/git.md) |
 | A habit for working with agents | [docs/guide/](docs/guide/) |
 | How to use one skill in `trial` or `trusted` | [docs/skills/](docs/skills/README.md) |
 | Which skills exist, and who starts them | The table in [README.md](README.md) |

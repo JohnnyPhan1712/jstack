@@ -34,6 +34,8 @@ All sources below were read on 2026-12-24, not always in full. "Not read" says w
   - Repo rules kept apart from user docs, and when to write an ADR → [AGENTS.md](../AGENTS.md)
   - A script that links skills → [link-skills.mjs](../scripts/link-skills.mjs)
   - An automatic check of every change → [check.yml](../.github/workflows/check.yml)
+  - Short commit titles that start with the area → [git.md](git.md)
+  - Issue forms, with blank issues turned off → [CONTRIBUTING.md](../CONTRIBUTING.md)
   - Let the agent interview you → [asking-an-agent.md](../docs/guide/asking-an-agent.md)
 - **Not used yet:** [`ask-matt`](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md), one skill that points to the others; [`release.yml`](https://github.com/mattpocock/skills/blob/main/.github/workflows/release.yml)
 - **Skipped:** automatic sorting and closing of issues, which serves a large number of users; a shared [glossary](https://github.com/mattpocock/skills/blob/main/GLOSSARY.md), because jstack has few terms of its own

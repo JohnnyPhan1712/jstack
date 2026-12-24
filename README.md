@@ -65,6 +65,7 @@ These files guide agents, but people read and approve them too.
 | [`AGENTS.md`](AGENTS.md) | Short rules for agents that edit this repo |
 | [`managing-skills.md`](.agents/managing-skills.md) | How a skill gets in, earns trust, changes, and leaves |
 | [`writing-docs.md`](.agents/writing-docs.md) | How to write the guide and skill pages |
+| [`git.md`](.agents/git.md) | How to commit, branch, push, and undo |
 | [`rejected.md`](.agents/rejected.md) | Skills turned down, and why |
 | [`references.md`](.agents/references.md) | Sources that help make jstack better, and what we took from each |
 | [`adr/`](.agents/adr/) | Big decisions, and why |

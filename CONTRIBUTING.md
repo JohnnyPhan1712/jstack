@@ -13,7 +13,7 @@ Issues are public. Leave out passwords, keys, private files, and names of people
 ## Sending a change
 
 1. Follow [managing-skills.md](.agents/managing-skills.md) for a skill, or [writing-docs.md](.agents/writing-docs.md) for `docs/`.
-2. Run `node scripts/check.mjs` and fix every error.
+2. Commit the way [git.md](.agents/git.md) says. Run `node scripts/check.mjs` and fix every error.
 3. In the pull request, say what problem it fixes and how you tested it.
 
 ## License
