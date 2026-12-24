@@ -71,4 +71,4 @@ These files guide agents, but people read and approve them too.
 | [`rejected.md`](.agents/rejected.md) | Skills turned down, and why |
 | [`references.md`](.agents/references.md) | Sources that help make jstack better, and what we took from each |
 | [`adr/`](.agents/adr/) | Big decisions, and why |
-| [`todo.md`](.agents/todo.md) | What is still open, and what to do before going public |
+| [`issues.md`](.agents/issues.md) | How open work is tracked in GitHub issues |

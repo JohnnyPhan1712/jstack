@@ -2,9 +2,9 @@
 
 Sources that help make jstack better. Look here first when improving how it works.
 
-Skills do not go here. A skill's origin is in its own `source.json`, and skills to consider are in [todo.md](todo.md).
+Skills do not go here. A skill's origin is in its own `source.json`, and skills to consider are [issues](issues.md).
 
-**Adding a source:** only if it has at least one idea worth taking. Write the point, never copy the article. **Keep the entry after an idea is used**, and move that idea from "Not used yet" to "Used" with the file it went to. Work to be done goes in [todo.md](todo.md).
+**Adding a source:** only if it has at least one idea worth taking. Write the point, never copy the article. **Keep the entry after an idea is used**, and move that idea from "Not used yet" to "Used" with the file it went to. Work to be done goes in an [issue](issues.md).
 
 All sources below were read on 2026-12-24, not always in full. "Not read" says what is left.
 
@@ -36,9 +36,10 @@ All sources below were read on 2026-12-24, not always in full. "Not read" says w
   - An automatic check of every change → [check.yml](../.github/workflows/check.yml)
   - Short commit titles that start with the area → [git.md](git.md)
   - Issue forms, with blank issues turned off → [CONTRIBUTING.md](../CONTRIBUTING.md)
+  - Open work as issues, five state labels, and sorting and closing them automatically → [issues.md](issues.md)
   - Let the agent interview you → [asking-an-agent.md](../docs/guide/asking-an-agent.md)
 - **Not used yet:** [`ask-matt`](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md), one skill that points to the others; [`release.yml`](https://github.com/mattpocock/skills/blob/main/.github/workflows/release.yml)
-- **Skipped:** automatic sorting and closing of issues, which serves a large number of users; a shared [glossary](https://github.com/mattpocock/skills/blob/main/GLOSSARY.md), because jstack has few terms of its own
+- **Skipped:** Discussions, a second place to watch while few people write here; a shared [glossary](https://github.com/mattpocock/skills/blob/main/GLOSSARY.md), because jstack has few terms of its own
 - **Not read:** most skills
 
 ## Rajiv Pant: skills from several sources

@@ -46,7 +46,7 @@ The shelves are adapted from [Matt Pocock's folders](https://github.com/mattpoco
 
 ## Adding a skill
 
-Anyone can suggest a skill. Every suggestion starts at step 1.
+Anyone can suggest a skill. Each suggestion is an [issue](issues.md#a-skill-to-consider) and starts at step 1.
 
 1. **Agent: find, read, and propose in one pass.** Read the skill's `SKILL.md` and every file it points to; never judge from a title or install count alone. Cross-check [SCOPE.md](../SCOPE.md), [rejected.md](rejected.md), existing skills, license, and compatibility with Claude Code and Antigravity. Tell Johnny:
    - **Needs:** other skills, tools, MCP servers, hooks, scripts, accounts, or API keys.
@@ -56,7 +56,7 @@ Anyone can suggest a skill. Every suggestion starts at step 1.
 
    Install nothing until Johnny chooses.
 2. **Agent: check and test** outside the repo, and report any problems found. See [below](#what-the-agent-checks). Include a quick compatibility check for both Claude Code and Antigravity. When a skill overlaps something here or needs proof against working without it, run a blinded comparison (pilot baseline first, then two-pass swapped A/B judging; see the [skills playbook](../skills/trial/skill-tools/johnny-mode/playbooks/skills.md)) and say which one to keep.
-3. **Johnny: decide.** Only Johnny decides that a skill is needed (would I use it? is it a skill's job at all? — drawn from [Matt Pocock's rejected ideas](https://github.com/mattpocock/skills/tree/main/.out-of-scope)). A yes takes the skill straight to `trial/`. It goes to `review/` only when Johnny asks for that, to read it first.
+3. **Johnny: decide.** Only Johnny decides that a skill is needed (would I use it? is it a skill's job at all? — drawn from [Matt Pocock's rejected ideas](https://github.com/mattpocock/skills/tree/main/.out-of-scope)). A yes takes the skill straight to `trial/`. It goes to `review/` only when Johnny asks for that, to read it first. Close its issue with the decision.
 4. **Agent: copy it into its shelf and topic**, with its license and a [`source.json`](#sourcejson). Fix what stops it from working here, and list each fix in `changes`. If the check found a real problem, stop and tell Johnny.
 5. **Agent: explain it and link it.** Write its page in the user's language, following [writing-docs.md](writing-docs.md), so that nobody has to open an English file to use it. Update [johnny-mode](../skills/trial/skill-tools/johnny-mode/SKILL.md) (playbooks or direct-use list, plus `source.json`) and [README.md](../README.md). Then run [`scripts/link-skills.mjs`](../scripts/link-skills.mjs), which shows a preview first. If another copy is already installed, find what depends on it, such as a project's hooks, before replacing it.
 6. **Move it to `trusted/`** once it passes [the test](#testing-for-trusted) and Johnny says yes to the report. Then link its page from each guide page it helps with.

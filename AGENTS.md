@@ -5,8 +5,9 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 - Read [SCOPE.md](SCOPE.md) before proposing or changing anything. If a request conflicts with it, say so and let Johnny decide.
 - To add, change, or remove a skill, follow [.agents/managing-skills.md](.agents/managing-skills.md). Only Johnny decides that a skill is needed or trusted.
 - To commit, branch, push, or undo, follow [.agents/git.md](.agents/git.md).
+- To find, record, or close open work, follow [.agents/issues.md](.agents/issues.md).
 - To write anything in `docs/`, follow [.agents/writing-docs.md](.agents/writing-docs.md).
-- Write `docs/` in Vietnamese, because people read it. Write everything else in English, so skills stay easy to compare with their originals. Reply in the user's language, in plain words. Johnny uses Vietnamese.
+- Write `docs/` and issues in Vietnamese, because people read them. Write everything else in English, so skills stay easy to compare with their originals. Reply in the user's language, in plain words. Johnny uses Vietnamese.
 - Never write private details here: local paths, names of group members, internal projects and tools. Never write API keys, passwords, or tokens. This repo will be public.
 - Put a link beside every claim taken from a source. Say when something is your own inference.
 - Keep each fact in one place and link to it. When a rule changes, edit it; do not keep both versions.
@@ -31,7 +32,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 | Which skills exist, and who starts them | The table in [README.md](README.md) |
 | Where a skill came from, what it needs, what we changed | Its own `source.json` |
 | A source that teaches us to run jstack better | [references.md](.agents/references.md) |
-| Work still to do, and skills to consider | [todo.md](.agents/todo.md) |
+| Work still to do, and skills to consider | A GitHub issue, following [issues.md](.agents/issues.md) |
 | A skill turned down | [rejected.md](.agents/rejected.md) |
 | A big decision | [adr/](.agents/adr/) |
 | Temporary notes, in any language | `scratch/`. Git ignores it, so never link to a file in it |

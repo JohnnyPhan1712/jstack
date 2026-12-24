@@ -1,0 +1,44 @@
+# Issues
+
+Work still to do, and skills to consider, live as GitHub issues of this repo. Use the `gh` CLI from inside the repo. There is no to-do file.
+
+Made with [`setup-issues`](../skills/trial/planning/setup-issues/SKILL.md), from [Matt Pocock's template](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md).
+
+## What goes in an issue
+
+- **One problem per issue**, short enough for one screen.
+- **Four parts:** the problem, what is already known, what to do next, and how to tell it is done.
+- **Write it in Vietnamese**, because Johnny reads it and decides from it. Someone else may write in English.
+- **No private details**, as in [AGENTS.md](../AGENTS.md). Issues become public together with the repo.
+- **Look for an open or closed issue about the same thing first.**
+
+Creating, changing, and closing issues is seen by others. Show Johnny the list and get a yes first, unless Johnny already asked for it.
+
+## A skill to consider
+
+- Title: `[Skill] <name>`. First line: `Link: <the original>`, with nothing else on it but other links to the same group.
+- Say what was tested and what came out. When Johnny is choosing between unmarked versions, do not say which side made which.
+- When Johnny decides, close it at once: a skill taken into `trial` as completed, a skill turned down as not planned, with its line in [rejected.md](rejected.md). `node scripts/check.mjs --links` finds the ones left open by mistake.
+
+## Labels
+
+Every open issue has one state label. It says who acts next.
+
+| Label | Meaning |
+|---|---|
+| `needs-triage` | Johnny needs to look at it |
+| `needs-info` | Waiting for more information from the person who reported it. Add it after asking: with no reply, the issue closes after 14 days |
+| `ready-for-agent` | Fully described; an agent can do it without asking |
+| `ready-for-human` | Johnny has to decide or do it |
+| `wontfix` | Will not be done |
+
+A new issue without one gets `needs-triage` [by itself](../.github/workflows/triage-label.yml).
+
+## Commands
+
+- **What an agent can start:** `gh issue list --label ready-for-agent --search "-is:blocked"`
+- **Read:** `gh issue view <number> --json title,body,labels,comments`
+- **Create:** `gh issue create --title "..." --label ready-for-agent --body-file <file>`
+- **One waits for another:** `gh issue edit <number> --add-blocked-by <number>`
+- **Change the state:** `gh issue edit <number> --remove-label <old> --add-label <new>`
+- **Close:** say why with `gh issue comment <number> --body "..."`, then `gh issue close <number>`. For work that will not be done, add `--reason "not planned"`.

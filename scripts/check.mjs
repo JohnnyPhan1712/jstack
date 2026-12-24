@@ -1,6 +1,7 @@
 // Checks that jstack follows its own rules. Changes nothing.
 //   node scripts/check.mjs [--links] [repo folder]
-// --links also opens every web link, which needs the internet.
+// --links also opens every web link and reads the open issues, which needs the internet.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -150,22 +151,26 @@ for (const r of rows) if (!skills.has(r[1].match(/`(.+?)`/)?.[1])) fail('README.
 for (const m of read(at('.agents/rejected.md')).matchAll(/^\| \[?`?([a-z0-9-]+)`?/gm))
   if (skills.has(m[1])) fail('.agents/rejected.md', `${m[1]} is rejected but still in skills/`);
 
-// --- Todo list: no already-installed skill left in "Skills to consider" ---
-const todoConsider = section(read(at('.agents/todo.md')), 'Skills to consider');
-const considerLinks = [...todoConsider.matchAll(/\[`([a-z0-9-]+)`\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => ({ name: m[1], url: m[2] }));
-const considerBullets = new Set([...todoConsider.matchAll(/^- `([a-z0-9-]+)`/gm)].map((m) => m[1]));
-const considerUrls = [...todoConsider.matchAll(/https?:\/\/[^)\s]+/g)].map((m) => m[0]);
-for (const s of skills.values()) {
-  if (s.shelf === 'review') continue;
-  const repoPrefix = s.source?.repo ? `${s.source.repo.replace(/\/$/, '')}/` : '';
-  const pathRe = s.source?.path ? new RegExp(`/${s.source.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:/|$)`) : null;
-  if (repoPrefix && pathRe && considerUrls.some((u) => u.startsWith(repoPrefix) && pathRe.test(u))) {
-    fail('.agents/todo.md', `${s.name} (from ${s.source.path}) is already in ${s.shelf} but still listed under "Skills to consider"`);
-    continue;
+// --- Issues: no skill already in use left open as a suggestion ---
+// The first line that is not a heading holds the link, in our own issues and in the "Suggest a skill" form.
+if (checkWeb) {
+  let suggestions = [];
+  try {
+    const out = execFileSync('gh', ['issue', 'list', '--state', 'open', '--limit', '500', '--json', 'number,title,body'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 20000 });
+    suggestions = JSON.parse(out).filter((i) => i.title.startsWith('[Skill]'));
+  } catch {
+    notes.push('open issues not checked: gh is missing, not signed in, or cannot see this repo');
   }
-  const sameRepoLink = considerLinks.some((m) => m.name === s.name && (!repoPrefix || m.url.startsWith(repoPrefix)));
-  if (sameRepoLink || considerBullets.has(s.name))
-    fail('.agents/todo.md', `${s.name} is already in ${s.shelf} but still listed under "Skills to consider"`);
+  for (const i of suggestions) {
+    const first = i.body.split(/\r?\n/).find((l) => l.trim() && !l.startsWith('#')) ?? '';
+    const urls = first.match(/https?:\/\/[^\s,)]+/g) ?? [];
+    for (const s of skills.values()) {
+      const { repo, path: from } = s.source ?? {};
+      if (s.shelf === 'review' || !repo || !from) continue;
+      if (urls.some((u) => u.startsWith(`${repo.replace(/\/$/, '')}/`) && `${u.split(/[?#]/)[0]}/`.includes(`/${from}/`)))
+        fail(`issue ${i.number}`, `suggests ${s.name}, which is already in ${s.shelf}; close it`);
+    }
+  }
 }
 
 // --- Our own files: everything except copied skills ---
