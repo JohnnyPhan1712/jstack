@@ -79,8 +79,52 @@ for (const s of skills.values()) {
   // Slipped through twice while adapting skills by hand.
   if (s.source?.repo === 'https://github.com/cursor/plugins' && s.shelf !== 'review')
     for (const f of walk(s.dir).filter((f) => f.endsWith('.md')))
-      for (const m of read(f).matchAll(/\.cursor\/|generalPurpose|pstack-models|poteto-mode|agent-transcripts/g))
+      for (const m of read(f).matchAll(/\.cursor\/|generalPurpose|pstack-models|poteto-mode|agent-transcripts|setup-pstack|poteto-help/g))
         fail(rel(f), `still points to Cursor or pstack: "${m[0]}"`);
+  if (s.shelf !== 'review')
+    for (const f of walk(s.dir).filter((f) => f.endsWith('.md')))
+      for (const m of read(f).matchAll(/\/?setup-matt-pocock-skills\b|\/ask-matt\b|\/setup-pstack\b|\/poteto-help\b/g))
+        fail(rel(f), `still points to an external setup or pack command: "${m[0]}"`);
+}
+
+const section = (text, heading) => {
+  const m = text.match(new RegExp(`^## ${heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\n`, 'm'));
+  if (!m) return '';
+  const rest = text.slice(m.index + m[0].length);
+  const next = rest.search(/^## /m);
+  return next === -1 ? rest : rest.slice(0, next);
+};
+
+// --- johnny-mode coverage and source.json sync ---
+const mainSkill = skills.get(MAIN);
+if (mainSkill) {
+  const mainMd = read(path.join(mainSkill.dir, 'SKILL.md'));
+  const directSection = section(mainMd, 'Direct-use skills');
+  const mainBody = directSection ? mainMd.replace(directSection, '') : mainMd;
+  const playbookText = walk(path.join(mainSkill.dir, 'playbooks'))
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => read(f))
+    .join('\n');
+  const usedText = `${mainBody}\n${playbookText}`;
+  const escapeRe = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const mentions = (text, name) => new RegExp(`\\*\\*${escapeRe(name)}\\*\\*|\`/?${escapeRe(name)}\``).test(text);
+
+  const jmUsed = new Set();
+  const jmDirect = new Set();
+  for (const s of skills.values()) {
+    if (s.name === MAIN || s.shelf === 'review') continue;
+    if (mentions(usedText, s.name)) jmUsed.add(s.name);
+    if (mentions(directSection, s.name)) jmDirect.add(s.name);
+    if (!jmUsed.has(s.name) && !jmDirect.has(s.name))
+      fail(rel(mainSkill.dir), `${s.name} is in ${s.shelf} but not mentioned in ${MAIN} (playbooks or Direct-use skills)`);
+  }
+  const jmNeeds = new Set(
+    (mainSkill.source?.needs ?? []).flatMap((n) => n.match(/^Skills?:\s*(.+)$/)?.[1].split(',').map((x) => x.trim()) ?? []),
+  );
+  for (const n of jmUsed)
+    if (!jmNeeds.has(n)) fail(`${rel(mainSkill.dir)}/source.json`, `needs is missing "${n}", which is used in ${MAIN}`);
+  for (const n of jmNeeds)
+    if (!jmUsed.has(n)) fail(`${rel(mainSkill.dir)}/source.json`, `needs lists "${n}", which is not used in ${MAIN} playbooks or SKILL.md`);
 }
 
 // --- README table ---
@@ -105,6 +149,24 @@ for (const s of skills.values()) {
 for (const r of rows) if (!skills.has(r[1].match(/`(.+?)`/)?.[1])) fail('README.md', `row for a skill that is not here: ${r[1]}`);
 for (const m of read(at('.agents/rejected.md')).matchAll(/^\| \[?`?([a-z0-9-]+)`?/gm))
   if (skills.has(m[1])) fail('.agents/rejected.md', `${m[1]} is rejected but still in skills/`);
+
+// --- Todo list: no already-installed skill left in "Skills to consider" ---
+const todoConsider = section(read(at('.agents/todo.md')), 'Skills to consider');
+const considerLinks = [...todoConsider.matchAll(/\[`([a-z0-9-]+)`\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => ({ name: m[1], url: m[2] }));
+const considerBullets = new Set([...todoConsider.matchAll(/^- `([a-z0-9-]+)`/gm)].map((m) => m[1]));
+const considerUrls = [...todoConsider.matchAll(/https?:\/\/[^)\s]+/g)].map((m) => m[0]);
+for (const s of skills.values()) {
+  if (s.shelf === 'review') continue;
+  const repoPrefix = s.source?.repo ? `${s.source.repo.replace(/\/$/, '')}/` : '';
+  const pathRe = s.source?.path ? new RegExp(`/${s.source.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:/|$)`) : null;
+  if (repoPrefix && pathRe && considerUrls.some((u) => u.startsWith(repoPrefix) && pathRe.test(u))) {
+    fail('.agents/todo.md', `${s.name} (from ${s.source.path}) is already in ${s.shelf} but still listed under "Skills to consider"`);
+    continue;
+  }
+  const sameRepoLink = considerLinks.some((m) => m.name === s.name && (!repoPrefix || m.url.startsWith(repoPrefix)));
+  if (sameRepoLink || considerBullets.has(s.name))
+    fail('.agents/todo.md', `${s.name} is already in ${s.shelf} but still listed under "Skills to consider"`);
+}
 
 // --- Our own files: everything except copied skills ---
 const copied = (f) => rel(f).startsWith('skills/') && !rel(f).includes(`/${MAIN}/`);
@@ -138,14 +200,19 @@ const wordFile = at('scratch/private-words.txt');
 const words = fs.existsSync(wordFile) ? read(wordFile).split('\n').map((w) => w.trim().toLowerCase()).filter(Boolean) : [];
 const secrets = /\b(sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|AKIA[0-9A-Z]{16}|AIza[\w-]{35})|-----BEGIN [A-Z ]*PRIVATE KEY/;
 const homes = /[A-Za-z]:[\\/]+(Users|Workspace)[\\/]+\w|\/(Users|home)\/\w/;
+const personalEmails = /[\w.+-]+@(gmail|outlook|hotmail|yahoo|icloud)\.\w+/i;
 for (const f of own) {
   const text = read(f);
-  if (homes.test(text)) fail(rel(f), 'has a path from someone\'s computer');
-  if (/[\w.+-]+@(gmail|outlook|hotmail|yahoo|icloud)\.\w+/i.test(text)) fail(rel(f), 'has a personal email address');
-  if (/[ăđơưạ-ỹ]/i.test(text.normalize('NFC')) && !f.endsWith('check.mjs')) fail(rel(f), 'has Vietnamese text; this repo is in English');
+  const vietnamese = /[ăđơưạ-ỹ]/i.test(text.normalize('NFC'));
+  if (rel(f).startsWith('docs/')) {
+    if (!vietnamese) fail(rel(f), 'is not in Vietnamese; docs/ is');
+  } else if (vietnamese && !/(check\.mjs|writing-docs\.md)$/.test(f)) fail(rel(f), 'has Vietnamese text; only docs/ is in Vietnamese');
 }
-for (const f of [...own, ...walk(at('skills')).filter((f) => /\.(md|json)$/.test(f))]) {
+const allText = [...new Set([...own, ...walk(at('skills')).filter((f) => /\.(md|json|ya?ml|m?js|cjs|ts|py|sh|txt)$/.test(f))])];
+for (const f of allText) {
   const text = read(f);
+  if (homes.test(text)) fail(rel(f), 'has a path from someone\'s computer');
+  if (personalEmails.test(text)) fail(rel(f), 'has a personal email address');
   if (secrets.test(text)) fail(rel(f), 'looks like it holds a key or password');
   for (const w of words) if (text.toLowerCase().includes(w)) fail(rel(f), 'has a word from your private list');
 }
@@ -154,14 +221,19 @@ for (const f of [...own, ...walk(at('skills')).filter((f) => /\.(md|json)$/.test
 const guide = md.filter((f) => rel(f).startsWith('docs/guide/') && path.basename(f) !== 'README.md');
 const guideIndex = read(at('docs/guide/README.md'));
 for (const f of guide) if (!guideIndex.includes(`(${path.basename(f)})`)) fail('docs/guide/README.md', `does not list ${path.basename(f)}`);
-for (const f of md.filter((f) => rel(f).startsWith('docs/')))
+for (const f of md.filter((f) => rel(f).startsWith('docs/guide/')))
   for (const s of skills.values())
     if (s.shelf !== 'trusted' && new RegExp(`\`/?${s.name}\`|(^|[\\s(])/${s.name}\\b|skills/${s.shelf}/`, 'm').test(read(f)))
       fail(rel(f), `mentions ${s.name}, which is not trusted yet`);
-for (const s of skills.values())
-  if (s.shelf === 'trusted' && !fs.existsSync(at('docs/skills', s.topic, `${s.name}.md`))) fail(rel(s.dir), 'is trusted but has no page in docs/skills/');
-for (const f of walk(at('docs/skills')).filter((f) => f.endsWith('.md') && path.basename(f) !== 'README.md'))
-  if (skills.get(path.basename(f, '.md'))?.shelf !== 'trusted') fail(rel(f), 'is a page for a skill that is not trusted');
+const page = (s) => `${s.topic}/${s.name}.md`;
+const inUse = [...skills.values()].filter((s) => s.shelf !== 'review');
+const skillIndex = fs.existsSync(at('docs/skills/README.md')) ? read(at('docs/skills/README.md')) : '';
+for (const s of inUse) {
+  if (!fs.existsSync(at('docs/skills', page(s)))) fail(rel(s.dir), `is in use but has no page at docs/skills/${page(s)}`);
+  if (!skillIndex.includes(`(${page(s)})`)) fail('docs/skills/README.md', `does not list ${s.name}`);
+}
+const pages = new Set([at('docs/skills/README.md'), ...inUse.map((s) => at('docs/skills', page(s)))]);
+for (const f of walk(at('docs/skills'))) if (f.endsWith('.md') && !pages.has(f)) fail(rel(f), 'does not match a skill in trial or trusted');
 
 // --- Web links ---
 if (checkWeb) {

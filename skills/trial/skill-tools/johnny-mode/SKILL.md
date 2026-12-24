@@ -61,6 +61,12 @@ Read the matching file in `playbooks/` before you start. When a goal needs two, 
 
 None fits? Write a short list of steps, each ending in a check, show it, and follow it.
 
+## Direct-use skills
+
+These skills are intentionally started directly by the user rather than run mid-task by `johnny-mode`:
+
+- **sharpen**: rewrites your prompt deeper before you send it (returns only the prompt, does not execute the task).
+
 ## Useful tools outside jstack
 
 - `agent-reach`, when installed: reading posts, comments, and video subtitles from sites your own web tools cannot open.

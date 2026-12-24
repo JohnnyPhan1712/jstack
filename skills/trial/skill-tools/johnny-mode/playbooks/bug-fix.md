@@ -5,7 +5,7 @@
 3. Confirm the cause by seeing it happen, not by reasoning alone.
 4. When a cheap test can catch it, use **tdd**: a failing test first, then the fix.
 5. Make the smallest fix at the cause. Undo every change that was only for a cause you ruled out.
-6. Repeat step 1. The bug must be gone. Check what else uses the code you changed.
+6. Repeat step 1. The bug must be gone. Check what else uses the code you changed. If the session exposed avoidable agent mistakes, suggest **retro** afterwards.
 
 Two failed fixes from the same idea mean the idea is wrong. Go back to step 2.
 

@@ -1,57 +1,57 @@
-# Letting agents run
+# Để agent tự chạy
 
-How to get a lot done without watching every step. Based on [Lauren Tan's page on overnight work](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md), which was written for code.
+Làm được nhiều việc mà không phải ngồi canh từng bước. Dựa trên [trang của Lauren Tan về việc chạy qua đêm](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md), vốn viết cho việc lập trình.
 
-Grow in this order. Skipping ahead only produces unchecked work faster.
-
-```text
-one job, you watch  →  one job, it runs alone  →  several jobs at once
-```
-
-## Before you leave one alone
-
-All four must be true:
-
-- [ ] You have done this kind of job once, or watched an agent do it, so you know what good looks like.
-- [ ] The agent has everything it needs: files, tools, access.
-- [ ] Every step can be checked, and a failed check stops the work. For an app, [set up a way to test it](checking-the-result.md#give-each-app-a-way-to-be-tested) first.
-- [ ] Mistakes you saw before now have a check or a tool that prevents them.
-
-## What to say when you hand it over
+Hãy đi lên theo thứ tự này. Nhảy cóc chỉ tạo ra nhanh hơn những kết quả chưa ai kiểm tra.
 
 ```text
-Move every page to the new layout, in a separate copy of the project.
-Done means no page uses the old layout and every page opens without errors.
-Make one small change at a time, check it, and keep a log of your decisions and why.
-You may save your work without asking. Do not publish, delete data, or message anyone.
-If you are stuck, stop and write down what you tried.
+một việc, bạn ngồi xem  →  một việc, agent tự chạy  →  nhiều việc cùng lúc
 ```
 
-It covers what "done" means, where to work, what is allowed, and when to stop. "Work on this for four hours" is not a finish line: you get four hours of activity, not a result.
+## Trước khi để agent chạy một mình
 
-## When should it ask you?
+Cả bốn điều phải đúng:
 
-| Kind of action | The agent should |
+- [ ] Bạn đã tự làm loại việc này một lần, hoặc đã xem agent làm, nên biết thế nào là tốt.
+- [ ] Agent có đủ thứ nó cần: file, công cụ, quyền truy cập.
+- [ ] Bước nào cũng kiểm tra được, và khi kiểm tra không đạt thì việc dừng lại. Với app, hãy [chuẩn bị cách để thử](checking-the-result.md#cho-mỗi-app-một-cách-để-thử) trước.
+- [ ] Những lỗi từng gặp giờ đã có bước kiểm tra hoặc công cụ ngăn lại.
+
+## Nói gì khi giao việc
+
+```text
+Chuyển mọi trang sang bố cục mới, trong một bản sao riêng của dự án.
+Xong nghĩa là không còn trang nào dùng bố cục cũ và trang nào cũng mở được không lỗi.
+Mỗi lần chỉ sửa một chỗ nhỏ, kiểm tra xong mới sửa tiếp, và ghi lại các quyết định kèm lý do.
+Bạn được tự lưu công việc, không cần hỏi. Không đăng lên mạng, không xóa dữ liệu, không nhắn cho ai.
+Nếu bị kẹt, hãy dừng và ghi lại những gì đã thử.
+```
+
+Lời giao này nói rõ thế nào là xong, làm ở đâu, được phép làm gì và khi nào dừng. "Làm việc này trong bốn tiếng" không phải là đích đến: bạn sẽ nhận được bốn tiếng bận rộn, không phải một kết quả.
+
+## Khi nào agent nên hỏi bạn?
+
+| Loại hành động | Agent nên |
 |---|---|
-| Easy to undo: edit a copy, write a draft, split a task | Do it, then show you |
-| Hard to undo: delete data, send messages, publish, spend money | Ask first, every time |
-| What the product should be | Ask you. That choice is yours |
+| Dễ hoàn tác: sửa trên bản sao, viết nháp, chia nhỏ việc | Làm luôn, rồi cho bạn xem |
+| Khó hoàn tác: xóa dữ liệu, gửi tin nhắn, đăng lên mạng, tiêu tiền | Hỏi trước, lần nào cũng vậy |
+| Sản phẩm nên như thế nào | Hỏi bạn. Đó là quyết định của bạn |
 
-From [Never Block on the Human](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-never-block-on-the-human/SKILL.md). Spending money is our addition.
+Theo [Never Block on the Human](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-never-block-on-the-human/SKILL.md). Phần tiêu tiền là chúng tôi thêm vào.
 
-## When you come back
+## Khi bạn quay lại
 
-Read the decisions, not every line of work. Ask:
+Đọc các quyết định, không cần đọc từng dòng công việc. Hãy hỏi:
 
 ```text
-Catch me up. What did you decide and why, what is the evidence, and what needs my attention?
+Tóm tắt cho tôi. Bạn đã quyết định gì và vì sao, bằng chứng đâu, và việc gì đang cần tôi?
 ```
 
-## Several jobs at once
+## Nhiều việc cùng lúc
 
-- **Pick jobs that do not depend on each other.**
-- **Give each one its own copy** of the project, such as its own git worktree. Agents sharing one folder overwrite each other.
-- **Have a different agent check the work.** The one that made it should not be the one that approves it.
-- **Keep the final yes for yourself** until the checks have earned your trust.
+- **Chọn các việc không phụ thuộc nhau.**
+- **Cho mỗi việc một bản sao riêng** của dự án, ví dụ mỗi việc một git worktree. Các agent dùng chung một thư mục sẽ ghi đè lên nhau.
+- **Để một agent khác kiểm tra.** Agent làm ra không nên là agent duyệt.
+- **Giữ quyền gật đầu cuối cùng** cho tới khi các bước kiểm tra đã đủ để bạn tin.
 
-Shipping many pull requests this way needs two more things: [a way for agents to test the app](checking-the-result.md#give-each-app-a-way-to-be-tested), and something that follows each pull request until it is merged. jstack has nothing for the second yet.
+Muốn đưa ra nhiều pull request theo cách này thì cần thêm hai thứ: [cách để agent thử app](checking-the-result.md#cho-mỗi-app-một-cách-để-thử), và một thứ theo dõi từng pull request cho tới khi nó được gộp. jstack chưa có gì cho phần thứ hai.

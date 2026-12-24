@@ -10,6 +10,8 @@ Skills in `trial` or `trusted` are ready to use. "Only you" means the agent will
 
 | Topic | Skill | Use it when | Who starts it | Shelf | Source |
 |---|---|---|---|---|---|
+| planning | [`grilling`](skills/trial/planning/grilling/SKILL.md) | A plan or idea still has open questions | You or the agent | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md), changed |
+| planning | [`sharpen`](skills/trial/planning/sharpen/SKILL.md) | Your request gets shallow, general answers | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md) |
 | documents | [`docx`](skills/trial/documents/docx/SKILL.md) | You need to make, read, or edit a Word file | Only you | trial | [Anthropic](https://github.com/anthropics/skills/tree/main/skills/docx), changed |
 | documents | [`pptx`](skills/trial/documents/pptx/SKILL.md) | You need to make, read, or edit a PowerPoint file | Only you | trial | [Anthropic](https://github.com/anthropics/skills/tree/main/skills/pptx), changed |
 | documents | [`xlsx`](skills/trial/documents/xlsx/SKILL.md) | You need to make, read, or fix a spreadsheet | Only you | trial | [Anthropic](https://github.com/anthropics/skills/tree/main/skills/xlsx), changed |
@@ -17,17 +19,24 @@ Skills in `trial` or `trusted` are ready to use. "Only you" means the agent will
 | learning | [`how`](skills/trial/learning/how/SKILL.md) | You want to know how something works | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/how/SKILL.md), changed |
 | learning | [`why`](skills/trial/learning/why/SKILL.md) | You want to know why it was made that way | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md) |
 | learning | [`teach`](skills/trial/learning/teach/SKILL.md) | You want something explained until you understand it | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/teach/SKILL.md), changed |
+| learning | [`course`](skills/trial/learning/course/SKILL.md) | You want to learn a topic over several sessions in its own folder | Only you | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md), changed |
+| learning | [`reframe`](skills/trial/learning/reframe/SKILL.md) | You do not know the expert words for what you are building | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md) |
 | learning | [`recall`](skills/trial/learning/recall/SKILL.md) | You forgot where your recent work stands | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/recall/SKILL.md), changed |
-| learning | [`bro`](skills/trial/learning/bro/SKILL.md) | The last answer was hard to understand | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md), changed |
 | learning | [`ketchup`](skills/trial/learning/ketchup/SKILL.md) | You were away and want to know what changed in this chat | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/ketchup/SKILL.md), changed |
 | coding | [`architect`](skills/trial/coding/architect/SKILL.md) | A change touches several parts, or will be hard to change later | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md), changed |
+| coding | [`codebase-design`](skills/trial/coding/codebase-design/SKILL.md) | You design or simplify a module's interface so it is easier to use and test | You or the agent | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md) |
+| coding | [`domain-modeling`](skills/trial/coding/domain-modeling/SKILL.md) | The team needs shared names for project terms or a record of big decisions | You or the agent | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md) |
+| coding | [`improve-codebase-architecture`](skills/trial/coding/improve-codebase-architecture/SKILL.md) | A codebase feels tangled and you want to find places worth restructuring | Only you | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md), changed |
+| coding | [`blast-radius`](skills/trial/coding/blast-radius/SKILL.md) | A small change might break something elsewhere | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md), changed |
 | coding | [`tdd`](skills/trial/coding/tdd/SKILL.md) | A bug can be caught by a cheap test | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/tdd/SKILL.md) |
 | coding | [`create-verification-skill`](skills/trial/coding/create-verification-skill/SKILL.md) | A project has no way for agents to test the real app | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md), changed |
 | coding | [`maintain-verification-skill`](skills/trial/coding/maintain-verification-skill/SKILL.md) | The app changed and its testing skill is out of date | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md), changed |
+| coding | [`retro`](skills/trial/coding/retro/SKILL.md) | An agent kept making avoidable mistakes in a session | Only you | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md), changed |
 | design | [`impeccable`](skills/trial/design/impeccable/SKILL.md) | You design, review, or polish a screen | You or the agent | trial | [Paul Bakaus](https://github.com/pbakaus/impeccable) |
 | teamwork | [`show-me-your-work`](skills/trial/teamwork/show-me-your-work/SKILL.md) | An agent works long or alone, and you want to review its decisions later | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md), changed |
 | teamwork | [`handoff`](skills/trial/teamwork/handoff/SKILL.md) | Another agent must continue this conversation | Only you | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md) |
 | teamwork | [`to-questionnaire`](skills/trial/teamwork/to-questionnaire/SKILL.md) | Someone else holds the answers you need | Only you | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/to-questionnaire/SKILL.md) |
+| teamwork | [`pr`](skills/trial/teamwork/pr/SKILL.md) | You are ready to write a GitHub pull request description | You or the agent | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) |
 | skill-tools | [`find-skills`](skills/trial/skill-tools/find-skills/SKILL.md) | You want to know if a skill exists for a job | You or the agent | trial | [Vercel](https://github.com/vercel-labs/skills/tree/main/skills/find-skills), changed |
 | skill-tools | [`skill-security`](skills/trial/skill-tools/skill-security/SKILL.md) | You want to know if a skill is safe | You or the agent | trial | [Superagent](https://github.com/superagent-ai/skills/tree/main/skills/skill-security) |
 | skill-tools | [`writing-for-agents`](skills/trial/skill-tools/writing-for-agents/SKILL.md) | You write or change a skill or an `AGENTS.md` | You or the agent | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) |
@@ -35,7 +44,7 @@ Skills in `trial` or `trusted` are ready to use. "Only you" means the agent will
 
 ## Using the skills
 
-Read [docs/](docs/README.md). To link the skills into Claude Code and Antigravity from a copy of this repo, run `node scripts/link-skills.mjs`, check the preview, then run it again with `--apply`.
+Read the Vietnamese [guide](docs/guide/README.md) (working habits) and [skill pages](docs/skills/README.md) (one page per skill). To link the skills into Claude Code and Antigravity from a copy of this repo, run `node scripts/link-skills.mjs`, check the preview, then run it again with `--apply`.
 
 ## Suggesting or changing something
 

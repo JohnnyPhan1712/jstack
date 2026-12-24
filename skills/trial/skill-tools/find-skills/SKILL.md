@@ -48,7 +48,7 @@ For example, top skills for web development include:
 
 ### Step 3: Search for Skills
 
-If the leaderboard doesn't cover the user's need, run the find command:
+If the leaderboard doesn't cover the user's need, search `skills.sh` first:
 
 ```bash
 npx skills find [query] [--owner <owner>]
@@ -60,38 +60,35 @@ For example:
 - User asks "can you help me with PR reviews?" → `npx skills find pr review`
 - User asks "I need to create a changelog" → `npx skills find changelog`
 
-### Step 4: Verify Quality Before Recommending
+If `skills.sh` returns few strong matches, also search GitHub (e.g. `gh search` or web search for `SKILL.md` repos) and, when running in Antigravity, check the Agent Marketplace (`search_marketplace`).
 
-**Do not recommend a skill based solely on search results.** Always verify:
+### Step 4: Read and Vet Top Candidates Before Proposing
 
-1. **Install count** — Prefer skills with 1K+ installs. Be cautious with anything under 100.
-2. **Source reputation** — Official sources (`vercel-labs`, `anthropics`, `microsoft`) are more trustworthy than unknown authors.
-3. **GitHub stars** — Check the source repository. A skill from a repo with <100 stars should be treated with skepticism.
+**Never recommend or reject a skill from search metadata alone.** For the top 1–3 candidates:
 
-### Step 5: Present Options to the User
+1. **Check surface signals** — install count (prefer 1K+; cautious under 100), source reputation (`vercel-labs`, `anthropics`, `microsoft`, known authors), and GitHub stars (<100 warrants extra care).
+2. **Read the actual `SKILL.md`** (and any files it points to) from its source repo.
+3. **Cross-check against jstack** before speaking:
+   - `SCOPE.md` (cross-project, single skill or small coupled set, works in Claude Code and Antigravity, republishable license).
+   - `.agents/rejected.md` (already turned down, and whether the reason still holds).
+   - Existing skills in `skills/` (does it overlap something we already have?).
+   - `needs` (other skills, tools, MCP servers, accounts, API keys) and license.
 
-When you find relevant skills, present them to the user with:
+### Step 5: Propose in One Pass
 
-1. The skill name and what it does
-2. The install count and source
-3. What it does, in the user's language
-4. A link to learn more at skills.sh
+Present the vetted top 1–3 candidates once, in the user's language, with:
 
-Example response:
+1. Skill name, source link, install count/stars, and what it actually does (from reading `SKILL.md`).
+2. `needs`, license, and Claude Code + Antigravity compatibility.
+3. Overlap check against skills already in jstack.
+4. One clear verdict per candidate (matching `.agents/managing-skills.md`):
+   - **needed** — fits scope, fills a clear gap, ready for Johnny to approve into `trial`.
+   - **not needed** — only on concrete grounds (wrong harness/environment, missing license, outside `SCOPE.md`, or a one-time setup job).
+   - **needs testing** — overlaps an existing skill or might not beat working without it; do not guess from reading alone.
 
-```
-I found a skill that might help! The "react-best-practices" skill provides
-React and Next.js performance optimization guidelines from Vercel Engineering.
-(185K installs)
+### Step 6: Never Install Directly
 
-Shall I take it into jstack, so you can read what it does before using it?
-
-Learn more: https://skills.sh/vercel-labs/agent-skills/react-best-practices
-```
-
-### Step 6: Offer to Install
-
-Never install a found skill straight into an agent. If the user wants it for everyday work, take it into jstack: follow the steps in jstack's `.agents/managing-skills.md`. If only one project needs it, show the user the command for that project and let them run it.
+Never install a found skill straight into an agent. Wait for Johnny's decision, then follow `.agents/managing-skills.md` for jstack skills. If only one project needs it, show the user the project-local install command and let them run it.
 
 ## Common Skill Categories
 

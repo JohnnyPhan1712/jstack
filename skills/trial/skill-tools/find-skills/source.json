@@ -8,7 +8,9 @@
     "Node: npx skills"
   ],
   "changes": [
-    "Never installs straight into an agent; a found skill goes through jstack's own steps"
+    "Never installs straight into an agent; a found skill goes through jstack's own steps",
+    "Falls back to GitHub and Antigravity Marketplace when skills.sh has few strong matches",
+    "Reads top 1 to 3 candidates' SKILL.md files and checks SCOPE.md, rejected.md, existing skills, needs, and license before proposing once with a verdict (needed, not needed, or needs testing)"
   ],
   "reviewed_at": "2026-12-24"
 }

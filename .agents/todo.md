@@ -9,7 +9,7 @@
 
 None of these has been taken in.
 
-- Matt Pocock's [`teach`](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md): lessons over many sessions, kept in a folder. We have Lauren Tan's, which explains one thing in one conversation.
+- Matt Pocock's [`diagnosing-bugs`](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md) and [`tdd`](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md). On 2026-12-24 they tied with what we have: two bugs with one run each, and one feature with two runs each. Suggested to skip.
 - Lauren Tan's [`interrogate`](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md), [`arena`](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md), [`swarm`](https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md), and [`figure-it-out`](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md): they start several agents, which costs several times more, and name Cursor's models. Johnny must accept the cost first.
 - Skills for following pull requests.
 
@@ -20,8 +20,9 @@ Choices agreed as a starting point. Look at them again after a few skills have g
 - The three shelves, and topics inside them, in [managing-skills.md](managing-skills.md).
 - Who can suggest, change, and decide, in [SCOPE.md](../SCOPE.md).
 - The group installs only `trusted` skills.
+- The four conditions for `trusted`, in [managing-skills.md](managing-skills.md#testing-for-trusted).
 - One `source.json` per skill, in [managing-skills.md](managing-skills.md).
-- Guide pages by job plus one page per trusted skill, in [writing-docs.md](writing-docs.md).
+- Guide pages by job plus one page per skill in use, all in Vietnamese, in [writing-docs.md](writing-docs.md).
 - The log in [rejected.md](rejected.md).
 - `/johnny-mode` doing the work at once, in the style of `poteto-mode`.
 

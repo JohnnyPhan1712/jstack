@@ -1,73 +1,73 @@
-# Asking an agent
+# Giao việc cho agent
 
-Say what you want and how you will know it is done. Leave the "how" to the agent.
+Hãy nói bạn muốn gì và làm sao biết là xong. Còn làm thế nào thì để agent lo.
 
-## What a good request has
+## Một yêu cầu tốt có gì
 
-Up to five things, one sentence each ([Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md#what-goes-in-a-prompt)):
+Nhiều nhất năm phần, mỗi phần một câu ([Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md#what-goes-in-a-prompt)):
 
-| Part | Ask yourself |
+| Phần | Tự hỏi |
 |---|---|
-| Goal | What is wrong, or what do I want? |
-| Done check | What must be true at the end? It has to pass or fail. |
-| Proof | What do I want to see? |
-| What I know | Which file, link, number, or symptom saves a search? |
-| Limits | What must not change? When must it stop and ask me? |
+| Mục tiêu | Đang hỏng chỗ nào, hoặc tôi muốn có gì? |
+| Thế nào là xong | Cuối cùng điều gì phải đúng? Phải trả lời được là đạt hay không đạt. |
+| Bằng chứng | Tôi muốn nhìn thấy gì? |
+| Điều tôi đã biết | File, link, con số hay dấu hiệu nào giúp agent khỏi phải tìm? |
+| Giới hạn | Cái gì không được đổi? Khi nào phải dừng lại hỏi tôi? |
 
-"Make it better" is not a done check. Nobody can say whether it passed.
+"Làm cho tốt hơn" không phải là cách kiểm tra. Không ai nói được nó đạt hay chưa.
 
-**An app**
-
-```text
-The CSV export drops its last row since yesterday. Reproduce it first, then fix it.
-Done means the sample file exports every row. Show me the row counts before and after.
-```
-
-**Data**
+**Một app**
 
 ```text
-Find out why March revenue in this report differs from the accounting file.
-Done means every difference is explained by named rows. Show me those rows. Do not edit either file.
+Từ hôm qua, file CSV xuất ra bị mất dòng cuối. Hãy làm lỗi xuất hiện lại trước, rồi mới sửa.
+Xong nghĩa là file mẫu xuất ra đủ mọi dòng. Cho tôi xem số dòng trước và sau khi sửa.
 ```
 
-**A document**
+**Dữ liệu**
 
 ```text
-Turn these notes into a two-page report for my manager, who has not seen the project.
-Done means it opens with the decision we need, and every number links to its source.
+Tìm xem vì sao doanh thu tháng 3 trong báo cáo này khác với file kế toán.
+Xong nghĩa là mọi chênh lệch đều chỉ ra được do dòng nào. Cho tôi xem các dòng đó. Không sửa file nào.
 ```
 
-**A plan**
+**Một tài liệu**
 
 ```text
-Plan the next two weeks for a team of four. Here are the tasks and who is free when.
-Done means every task has one owner and a date, and nobody is overbooked. List what you had to assume.
+Biến các ghi chú này thành báo cáo hai trang cho quản lý của tôi, người chưa biết gì về dự án.
+Xong nghĩa là báo cáo mở đầu bằng quyết định chúng tôi cần, và mỗi con số có link tới nguồn.
 ```
 
-## Leave out
+**Một kế hoạch**
 
-- **The steps**, unless one really matters. The agent may know a better way.
-- **Your guess at the cause**, at first. The agent will look only where you point. Let it describe the problem, then share your guess.
+```text
+Lập kế hoạch hai tuần tới cho nhóm bốn người. Đây là các việc cần làm và lịch rảnh của từng người.
+Xong nghĩa là mỗi việc có một người phụ trách và một ngày, không ai bị quá tải. Liệt kê những gì bạn phải tự giả định.
+```
 
-## When you are not sure yourself
+## Những thứ nên bỏ ra
 
-| Situation | Say |
+- **Các bước làm**, trừ khi có bước thật sự quan trọng. Agent có thể biết cách tốt hơn.
+- **Phỏng đoán của bạn về nguyên nhân**, lúc mới đầu. Agent sẽ chỉ nhìn vào chỗ bạn chỉ. Để nó tự mô tả vấn đề trước, rồi bạn hãy nói phỏng đoán.
+
+## Khi chính bạn cũng chưa chắc
+
+| Tình huống | Nói |
 |---|---|
-| You cannot describe it well | "Interview me before you propose anything. Ask one round of questions at a time." |
-| The agent may have misread you | "Tell me what you think I want, in plain words. Do not start yet." |
-| You do not know the cause | "Only investigate. Tell me what you know, what you looked at, and your best guesses. Change nothing." |
-| There are several ways to do it | "Show me two or three different options, small enough to compare." |
+| Bạn chưa tả rõ được điều mình muốn | "Hãy phỏng vấn tôi trước khi đề xuất. Mỗi lần chỉ hỏi một lượt câu hỏi." |
+| Có thể agent hiểu sai ý bạn | "Nói lại bằng lời đơn giản xem bạn nghĩ tôi muốn gì. Chưa làm vội." |
+| Bạn không biết nguyên nhân | "Chỉ tìm hiểu thôi. Cho tôi biết bạn biết gì, đã xem những gì và đoán khả năng nào cao nhất. Không sửa gì." |
+| Có nhiều cách làm | "Cho tôi xem hai hoặc ba cách khác nhau, đủ nhỏ để so sánh." |
 
-Misunderstanding is the most common way this goes wrong, and an interview is [Matt Pocock's fix for it](https://github.com/mattpocock/skills/blob/main/README.md). The other three come from Lauren Tan: [restating](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md#what-goes-in-a-prompt), [investigating first](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/03-understand.md#start-with-a-read-only-investigation), and [comparing options](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md#prototype-instead-of-debating).
+Hiểu sai ý là lỗi hay gặp nhất, và phỏng vấn là [cách Matt Pocock xử lý nó](https://github.com/mattpocock/skills/blob/main/README.md). Ba cách còn lại là của Lauren Tan: [nói lại yêu cầu](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md#what-goes-in-a-prompt), [tìm hiểu trước](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/03-understand.md#start-with-a-read-only-investigation) và [so sánh các cách](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md#prototype-instead-of-debating).
 
-## How much planning does it need?
+## Cần lập kế hoạch tới mức nào?
 
-Most work needs none. Based on [Lauren Tan's ladder](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md#how-much-design-work-does-a-task-deserve), simplified:
+Phần lớn việc không cần. Dựa trên [các mức của Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md#how-much-design-work-does-a-task-deserve), đã rút gọn:
 
-- **Small and easy to undo:** just ask for it.
-- **A question you can settle by trying:** ask for a quick trial, not a discussion.
-- **Hard to undo, or touches many parts:** ask for a plan and approve it before work starts.
+- **Việc nhỏ, dễ hoàn tác:** cứ giao luôn.
+- **Câu hỏi thử là biết:** bảo agent làm thử nhanh, đừng bàn luận.
+- **Việc khó hoàn tác, hoặc đụng nhiều phần:** yêu cầu một kế hoạch và duyệt trước khi bắt đầu.
 
-## Changing the subject
+## Khi chuyển sang việc khác
 
-Start a new session, or say "new task". Otherwise the agent may treat it as the next step of the old one.
+Mở phiên mới, hoặc nói "việc mới". Nếu không, agent có thể tưởng đó là bước tiếp theo của việc cũ.

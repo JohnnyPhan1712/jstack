@@ -5,12 +5,12 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Skills: bro",
     "Optional: gh for pull requests"
   ],
   "changes": [
     "Writes in the user's language",
-    "Does not name Cursor's chart command"
+    "Does not name Cursor's chart command",
+    "Describes its voice itself instead of pointing to bro, which jstack removed"
   ],
   "reviewed_at": "2026-12-24"
 }

@@ -1,9 +1,9 @@
-# Guide
+# Hướng dẫn
 
-Working habits that need no skill. When a trusted skill helps with one, its link goes on that page.
+Những thói quen làm việc với agent, không cần skill nào. Khi một skill đã được tin dùng giúp được việc nào, link của nó nằm ngay ở trang đó.
 
-1. [Asking an agent](asking-an-agent.md): say what you want so the agent gets it right.
-2. [Checking the result](checking-the-result.md): know whether it is really done.
-3. [Letting agents run](letting-agents-run.md): hand over longer work, then several jobs at once.
+1. [Giao việc cho agent](asking-an-agent.md): nói điều bạn muốn sao cho agent làm đúng.
+2. [Kiểm tra kết quả](checking-the-result.md): biết việc đã xong thật hay chưa.
+3. [Để agent tự chạy](letting-agents-run.md): giao việc dài hơn, rồi giao nhiều việc cùng lúc.
 
-Read them in order. Each one depends on the habit before it.
+Nên đọc theo thứ tự, vì trang sau dựa vào thói quen ở trang trước.
