@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -10,4 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node scripts/check.mjs
+      - name: Run repo checks
+        if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
+        run: node scripts/check.mjs
+      - name: Run repo checks with web links
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/check.mjs --links

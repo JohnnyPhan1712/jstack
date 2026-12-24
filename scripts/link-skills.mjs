@@ -1,5 +1,5 @@
 // Links every skill in skills/trial and skills/trusted into Claude Code and Antigravity.
-// Shows a preview by default. Run with --apply to make the changes.
+// Shows a preview by default. Run with --apply to make the changes, or --check to fail if out of sync.
 // It never touches a real folder, or a link that points outside this repo.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -11,12 +11,14 @@ const targets = {
   'Claude Code': path.join(os.homedir(), '.claude', 'skills'),
   Antigravity: path.join(os.homedir(), '.gemini', 'config', 'skills'),
 };
-const apply = process.argv.includes('--apply');
+const check = process.argv.includes('--check');
+const apply = !check && process.argv.includes('--apply');
 const folders = (d) =>
   fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name) : [];
 
 const skills = new Map();
 let failed = false;
+let outOfSync = false;
 for (const shelf of ['trial', 'trusted'])
   for (const topic of folders(path.join(repo, 'skills', shelf)))
     for (const name of folders(path.join(repo, 'skills', shelf, topic))) {
@@ -60,6 +62,8 @@ for (const [agent, dir] of Object.entries(targets)) {
   if (apply) {
     for (const p of remove) fs.unlinkSync(p);
     for (const [source, p] of add) fs.symlinkSync(source, p, 'junction');
+  } else if (add.length || remove.length) {
+    outOfSync = true;
   }
   console.log(`${agent}: ${apply ? 'linked' : 'would link'} ${add.length}, ${apply ? 'removed' : 'would remove'} ${remove.length} old, already right ${kept}`);
   for (const [, p] of add) console.log(`  + ${path.basename(p)}`);
@@ -68,6 +72,13 @@ for (const [agent, dir] of Object.entries(targets)) {
     console.log(`  ! ${name}: something else is already there, left alone`);
     failed = true;
   }
+}
+if (check) {
+  if (outOfSync || failed) {
+    console.error('Skill links are out of sync. Run: node scripts/link-skills.mjs --apply');
+    process.exit(1);
+  }
+  process.exit(0);
 }
 if (!apply) console.log('Preview only. Run again with --apply to make these changes.');
 process.exit(failed ? 1 : 0);
