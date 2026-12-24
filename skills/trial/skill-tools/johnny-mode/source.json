@@ -5,7 +5,7 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Skills: architect, blast-radius, codebase-design, course, create-verification-skill, docx, domain-modeling, find-skills, grilling, handoff, how, impeccable, improve-codebase-architecture, ketchup, maintain-verification-skill, pptx, pr, recall, reframe, retro, show-me-your-work, skill-security, skill-stocktake, tdd, teach, to-questionnaire, unslop, why, writing-for-agents, xlsx",
+    "Skills: architect, blast-radius, codebase-design, course, create-verification-skill, docx, domain-modeling, find-skills, grilling, handoff, how, impeccable, improve-codebase-architecture, ketchup, maintain-verification-skill, pptx, pr, recall, reframe, retro, show-me-your-work, skill-security, skill-stocktake, tdd, teach, to-questionnaire, two-axis-review, unslop, why, writing-for-agents, xlsx",
     "Optional, outside jstack: agent-reach"
   ],
   "changes": [

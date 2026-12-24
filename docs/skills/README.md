@@ -16,6 +16,7 @@ Muốn gọi thẳng một skill thì gõ `/` và tên của nó, ví dụ `/tea
 - [domain-modeling](coding/domain-modeling.md): thống nhất từ ngữ của dự án và ghi quyết định lớn
 - [improve-codebase-architecture](coding/improve-codebase-architecture.md): tìm chỗ code rối để sắp lại
 - [blast-radius](coding/blast-radius.md): tìm chỗ một thay đổi có thể làm hỏng
+- [two-axis-review](coding/two-axis-review.md): soát thay đổi theo luật của dự án và theo đề bài
 - [tdd](coding/tdd.md): sửa lỗi kèm một test chứng minh
 - [retro](coding/retro.md): rút kinh nghiệm sau một phiên làm việc
 - [create-verification-skill](coding/create-verification-skill.md): cho agent cách tự thử app của bạn

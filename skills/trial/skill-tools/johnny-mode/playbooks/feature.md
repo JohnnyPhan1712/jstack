@@ -6,6 +6,6 @@
 4. For a screen, use **impeccable**.
 5. Build in small steps. Check each one before the next.
 6. Try it the way a user would, in the running app. If the project has a `verify-<app>` skill, use it (and run **maintain-verification-skill** if the app changed and the skill drifted). If it has none and the app will keep growing, suggest **create-verification-skill**.
-7. Read your whole change once more. Remove what the goal does not need. When it touches something many places use, run **blast-radius**. When preparing a pull request, write its body with **pr**.
+7. Read your whole change once more. Remove what the goal does not need. When it touches something many places use, run **blast-radius**. When it follows a written spec, check it with **two-axis-review**. When preparing a pull request, write its body with **pr**.
 
 **Done when** the feature works in the running app and the project's own checks pass. Show both.
