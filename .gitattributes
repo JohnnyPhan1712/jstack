@@ -1,0 +1,3 @@
+# Keep copied skills byte for byte, so they compare cleanly with the original
+/skills/** -text
+/.githooks/** text eol=lf

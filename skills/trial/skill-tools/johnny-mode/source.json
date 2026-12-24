@@ -1,0 +1,18 @@
+{
+  "repo": "https://github.com/cursor/plugins",
+  "path": "pstack/skills/poteto-mode",
+  "commit": "e8c120c934bfba4e95da2644a9fa573181c92bff",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [
+    "Skills: how, why, teach, recall, tdd, create-verification-skill, maintain-verification-skill, unslop, impeccable, docx, pptx, xlsx, to-questionnaire, handoff, find-skills, skill-security, ketchup, writing-for-agents, skill-stocktake, architect, show-me-your-work",
+    "Optional, outside jstack: agent-reach"
+  ],
+  "changes": [
+    "Rewritten for Johnny's work, keeping poteto-mode's shape: one command, principles, when to ask, playbooks, proof",
+    "Nine short playbooks instead of 22; data, document, and skills are new here, and skills includes a short form of its Eval playbook",
+    "Asks before sending, publishing, pushing, or installing, where poteto-mode goes ahead with some of these",
+    "No Cursor tools, model choices, or required subagents"
+  ],
+  "reviewed_at": "2026-12-24"
+}

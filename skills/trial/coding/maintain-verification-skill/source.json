@@ -1,0 +1,14 @@
+{
+  "repo": "https://github.com/cursor/plugins",
+  "path": "pstack/skills/maintain-verification-skill",
+  "commit": "e8c120c934bfba4e95da2644a9fa573181c92bff",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [
+    "Skill: create-verification-skill"
+  ],
+  "changes": [
+    "Looks in Claude Code's and Antigravity's project skills folders"
+  ],
+  "reviewed_at": "2026-12-24"
+}

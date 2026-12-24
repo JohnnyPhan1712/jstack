@@ -1,0 +1,14 @@
+{
+  "repo": "https://github.com/vercel-labs/skills",
+  "path": "skills/find-skills",
+  "commit": "57217cf86ba38148a57af9e90d14a4c049558330",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [
+    "Node: npx skills"
+  ],
+  "changes": [
+    "Never installs straight into an agent; a found skill goes through jstack's own steps"
+  ],
+  "reviewed_at": "2026-12-24"
+}

@@ -1,0 +1,73 @@
+// Links every skill in skills/trial and skills/trusted into Claude Code and Antigravity.
+// Shows a preview by default. Run with --apply to make the changes.
+// It never touches a real folder, or a link that points outside this repo.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const targets = {
+  'Claude Code': path.join(os.homedir(), '.claude', 'skills'),
+  Antigravity: path.join(os.homedir(), '.gemini', 'config', 'skills'),
+};
+const apply = process.argv.includes('--apply');
+const folders = (d) =>
+  fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name) : [];
+
+const skills = new Map();
+let failed = false;
+for (const shelf of ['trial', 'trusted'])
+  for (const topic of folders(path.join(repo, 'skills', shelf)))
+    for (const name of folders(path.join(repo, 'skills', shelf, topic))) {
+      const dir = path.join(repo, 'skills', shelf, topic, name);
+      if (!fs.existsSync(path.join(dir, 'SKILL.md'))) continue;
+      if (skills.has(name)) {
+        console.error(`Two skills are named ${name}`);
+        failed = true;
+      }
+      skills.set(name, dir);
+    }
+
+const stat = (p) => fs.lstatSync(p, { throwIfNoEntry: false });
+const same = (a, b) => path.relative(a, b) === '';
+const linkTarget = (p) => path.resolve(path.dirname(p), fs.readlinkSync(p));
+const inRepo = (p) => {
+  const r = path.relative(repo, p);
+  return r !== '' && !r.startsWith('..') && !path.isAbsolute(r);
+};
+
+for (const [agent, dir] of Object.entries(targets)) {
+  if (!fs.existsSync(path.dirname(dir))) {
+    console.log(`${agent}: not installed, skipped`);
+    continue;
+  }
+  if (apply) fs.mkdirSync(dir, { recursive: true });
+  const add = [], remove = [], blocked = [];
+  let kept = 0;
+  for (const name of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+    const p = path.join(dir, name);
+    if (stat(p)?.isSymbolicLink() && inRepo(linkTarget(p)) && !(skills.has(name) && same(linkTarget(p), skills.get(name))))
+      remove.push(p);
+  }
+  for (const [name, source] of skills) {
+    const p = path.join(dir, name);
+    const s = stat(p);
+    if (!s || remove.includes(p)) add.push([source, p]);
+    else if (s.isSymbolicLink() && same(linkTarget(p), source)) kept++;
+    else blocked.push(name);
+  }
+  if (apply) {
+    for (const p of remove) fs.unlinkSync(p);
+    for (const [source, p] of add) fs.symlinkSync(source, p, 'junction');
+  }
+  console.log(`${agent}: ${apply ? 'linked' : 'would link'} ${add.length}, ${apply ? 'removed' : 'would remove'} ${remove.length} old, already right ${kept}`);
+  for (const [, p] of add) console.log(`  + ${path.basename(p)}`);
+  for (const p of remove) console.log(`  - ${path.basename(p)}`);
+  for (const name of blocked) {
+    console.log(`  ! ${name}: something else is already there, left alone`);
+    failed = true;
+  }
+}
+if (!apply) console.log('Preview only. Run again with --apply to make these changes.');
+process.exit(failed ? 1 : 0);

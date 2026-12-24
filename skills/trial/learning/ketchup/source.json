@@ -1,0 +1,16 @@
+{
+  "repo": "https://github.com/cursor/plugins",
+  "path": "pstack/skills/ketchup",
+  "commit": "e8c120c934bfba4e95da2644a9fa573181c92bff",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [
+    "Skills: bro",
+    "Optional: gh for pull requests"
+  ],
+  "changes": [
+    "Writes in the user's language",
+    "Does not name Cursor's chart command"
+  ],
+  "reviewed_at": "2026-12-24"
+}

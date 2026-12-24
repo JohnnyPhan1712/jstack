@@ -1,0 +1,12 @@
+{
+  "repo": "https://github.com/pbakaus/impeccable",
+  "path": ".agents/skills/impeccable",
+  "commit": "9e460a87ef338ee9d12c7beed8fedc597a5af5f7",
+  "copied_at": "2026-12-24",
+  "license": "Apache-2.0",
+  "needs": [
+    "Its own engine program, downloaded from its GitHub releases on first use and checked against engine-checksums.txt"
+  ],
+  "changes": [],
+  "reviewed_at": "2026-12-24"
+}

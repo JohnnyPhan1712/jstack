@@ -1,0 +1,13 @@
+{
+  "repo": "https://github.com/superagent-ai/skills",
+  "path": "skills/skill-security",
+  "commit": "cec5c9d99a86ae81041a89eee60f72ecb4d9cb1e",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [
+    "Python",
+    "Optional: yara for Python"
+  ],
+  "changes": [],
+  "reviewed_at": "2026-12-24"
+}

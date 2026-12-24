@@ -15,8 +15,15 @@ jstack exists to **understand and control** the skills we use, and to **get bett
 ## What does not
 
 - A skill that does a job already covered here.
+- A skill that mostly teaches what the model already does well ([awesome-copilot's rule](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md)).
+- A skill that an installed program writes and updates by itself. A copy here would fall behind the program, so install the two together, outside jstack.
+- A skill Johnny has read and still cannot explain.
 - A skill listed in [rejected.md](.agents/rejected.md), unless the reason no longer holds.
 - Things made with a skill, such as lessons or reports. jstack holds the tools, not the results.
+
+## Changing a skill that is already here
+
+Bring a problem that really happened: what you asked, what the skill did, and what you expected. "It would be better if..." is not enough ([Matt Pocock's bar](https://github.com/mattpocock/skills/blob/main/SCOPE.md)). Personalizing a skill while it is being taken in is different, and Johnny decides that.
 
 ## Who does what
 

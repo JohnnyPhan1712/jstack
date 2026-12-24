@@ -1,0 +1,17 @@
+{
+  "repo": "https://github.com/cursor/plugins",
+  "path": "pstack/skills/show-me-your-work",
+  "commit": "e8c120c934bfba4e95da2644a9fa573181c92bff",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [
+    "Bash, for the helper script",
+    "Skill: unslop",
+    "Optional: a subagent for the independent review"
+  ],
+  "changes": [
+    "Finds this conversation in Claude Code and Antigravity instead of Cursor",
+    "The reviewer can be a fresh agent on any model, and the review is skipped openly when no subagent is allowed"
+  ],
+  "reviewed_at": "2026-12-24"
+}

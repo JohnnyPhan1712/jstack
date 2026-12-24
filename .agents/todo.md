@@ -2,25 +2,33 @@
 
 ## Still open
 
-- Which skill checks other skills? Johnny must read and approve it first.
-- How to record sources: try the lock file from [`npx skills`](https://github.com/vercel-labs/skills) before building our own.
-- One main command that picks the right skill. Wait until there are enough skills to pick from.
+- Numbered versions and a changelog. Waits until the group installs jstack.
 - How the group installs jstack. Decide when the first skill reaches `trusted`.
+
+## Skills to consider
+
+None of these has been taken in.
+
+- Matt Pocock's [`teach`](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md): lessons over many sessions, kept in a folder. We have Lauren Tan's, which explains one thing in one conversation.
+- Lauren Tan's [`interrogate`](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md), [`arena`](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md), [`swarm`](https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md), and [`figure-it-out`](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md): they start several agents, which costs several times more, and name Cursor's models. Johnny must accept the cost first.
+- Skills for following pull requests.
 
 ## On trial
 
 Choices agreed as a starting point. Look at them again after a few skills have gone through.
 
-- The three shelves in [managing-skills.md](managing-skills.md).
+- The three shelves, and topics inside them, in [managing-skills.md](managing-skills.md).
 - Who can suggest, change, and decide, in [SCOPE.md](../SCOPE.md).
 - The group installs only `trusted` skills.
+- One `source.json` per skill, in [managing-skills.md](managing-skills.md).
 - Guide pages by job plus one page per trusted skill, in [writing-docs.md](writing-docs.md).
 - The log in [rejected.md](rejected.md).
+- `/johnny-mode` doing the work at once, in the style of `poteto-mode`.
 
 ## Before going public
 
 - [ ] At least one skill in `trusted`, with install steps in the README
-- [ ] An automatic check of every `SKILL.md`, like [Matt Pocock's `check.yml`](https://github.com/mattpocock/skills/blob/main/.github/workflows/check.yml)
+- [ ] The automatic check running on GitHub. It is written, and starts with the first push
 - [ ] `LICENSE` for our own work, and the original license beside every copied skill
 - [ ] `CONTRIBUTING.md` and two issue forms: report a problem, suggest a skill
 - [ ] No private details left in any file

@@ -1,0 +1,16 @@
+{
+  "repo": "https://github.com/anthropics/skills",
+  "path": "skills/xlsx",
+  "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "copied_at": "2026-12-24",
+  "license": "Apache-2.0",
+  "needs": [
+    "LibreOffice (soffice), to calculate formulas",
+    "Python: openpyxl, pandas, markitdown"
+  ],
+  "changes": [
+    "scripts/office/soffice.py: works on Windows, where Python has no AF_UNIX and the installer leaves soffice off PATH",
+    "SKILL.md: only a person can start it, because Claude Code already has a built-in skill for the same job"
+  ],
+  "reviewed_at": "2026-12-24"
+}

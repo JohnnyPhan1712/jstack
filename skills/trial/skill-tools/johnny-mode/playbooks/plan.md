@@ -1,0 +1,12 @@
+# Plan
+
+The result is a plan someone else could follow. Do not start the work.
+
+1. If it is one small, obvious change, say so and skip the plan.
+2. Write the goal, what is out of scope, and how you will know it worked.
+3. List what you do not know. Settle what you can by reading or with a [prototype](prototype.md). When the answer is in another person's head, suggest **to-questionnaire** and let the user start it.
+4. Split the work into parts that are each useful and can be checked alone. For each: what it needs first, who or what does it, what it touches, and its check.
+5. Put the riskiest unknown first. Mark which parts can run at the same time.
+6. Read it once as the person doing the work, and fix what is unclear.
+
+**Done when** each part has an order and a check. Stop there, and start only when the user says so. Creating tasks in a shared tool is seen by others, so ask first.

@@ -1,44 +1,70 @@
 # References
 
-Ideas worth taking that jstack does not use yet. This is a waiting list, not an archive.
+Sources that help make jstack better. Look here first when improving how it works.
 
-- **Add** a source only if there is at least one idea to take. Write the point and the link, never copy the article.
-- **Adopted?** Move the idea to the file where it is used, with its link, and delete it here.
-- **Does not fit?** Delete it.
+Skills do not go here. A skill's origin is in its own `source.json`, and skills to consider are in [todo.md](todo.md).
 
-All sources below were read on 2026-12-24.
+**Adding a source:** only if it has at least one idea worth taking. Write the point, never copy the article. **Keep the entry after an idea is used**, and move that idea from "Not used yet" to "Used" with the file it went to. Work to be done goes in [todo.md](todo.md).
 
-## Lauren Tan: general working rules
+All sources below were read on 2026-12-24, not always in full. "Not read" says what is left.
 
-Candidates for `docs/guide/`.
+## Lauren Tan: pstack
 
-- [What goes in a prompt](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md#what-goes-in-a-prompt): goal, done check, proof, what you already know, constraints.
-- [State the finish condition up front](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md#state-the-finish-condition-up-front): it must be able to pass or fail.
-- [How much design a task deserves](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md#how-much-design-work-does-a-task-deserve): most changes need none.
-- [Common pitfalls](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md#the-pitfalls) and [24 principles](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md): choose the ones that fit.
-- Skip: parts tied to Cursor, model choice, and commands jstack does not have.
+- **Link:** [guide](https://github.com/cursor/plugins/tree/main/pstack/docs/guide)
+- **Good for:** working with agents, from one task to many at once
+- **Used:**
+  - Guide split by job → [writing-docs.md](writing-docs.md)
+  - Goal, done check, proof, what you know, limits; restate and investigate first; compare options; how much planning → [asking-an-agent.md](../docs/guide/asking-an-agent.md)
+  - Proof that fits the work, a way to test each app, questions for numbers, two failed fixes → [checking-the-result.md](../docs/guide/checking-the-result.md)
+  - Earn trust first, hand over clearly, ask only when hard to undo, a separate checker → [letting-agents-run.md](../docs/guide/letting-agents-run.md)
+  - A check beats a written rule → [AGENTS.md](../AGENTS.md), [check.mjs](../scripts/check.mjs)
+  - One command that picks a playbook and does the work, and a blind test for skills → [johnny-mode](../skills/trial/skill-tools/johnny-mode/SKILL.md)
+  - Compare with and without a skill, one odd session is not a rule → [managing-skills.md](managing-skills.md)
+- **Skipped:** the whole pack ([ADR 0001](adr/0001-single-skills-not-packs.md)), parts tied to Cursor, model choice
+- **Not read:** most skills, and most of the [24 principles](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md) beyond their summaries
 
-## Matt Pocock: running a skill collection
+## Matt Pocock: skills
 
-- [`ask-matt`](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md): one skill that tells you which skill to use.
-- [Invocation rules](https://github.com/mattpocock/skills/blob/main/.agents/invocation.md): separate skills only a person can start from skills the agent may start.
-- [`link-skills.sh`](https://github.com/mattpocock/skills/blob/main/scripts/link-skills.sh): link skills into the agents instead of copying them.
-- [`release.yml`](https://github.com/mattpocock/skills/blob/main/.github/workflows/release.yml): numbered versions and a changelog. Useful once the group needs to know what changed.
-- Skip: automatic sorting and closing of issues. They serve a large number of users.
+- **Link:** [repo](https://github.com/mattpocock/skills)
+- **Good for:** running a skill collection that others use
+- **Used:**
+  - Folders by trust, a log of rejected skills, who can start a skill, writing for agents → [managing-skills.md](managing-skills.md)
+  - A change needs a real problem → [SCOPE.md](../SCOPE.md)
+  - One page per finished skill, and its sections → [writing-docs.md](writing-docs.md)
+  - Repo rules kept apart from user docs, and when to write an ADR → [AGENTS.md](../AGENTS.md)
+  - A script that links skills → [link-skills.mjs](../scripts/link-skills.mjs)
+  - An automatic check of every change → [check.yml](../.github/workflows/check.yml)
+  - Let the agent interview you → [asking-an-agent.md](../docs/guide/asking-an-agent.md)
+- **Not used yet:** [`ask-matt`](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md), one skill that points to the others; [`release.yml`](https://github.com/mattpocock/skills/blob/main/.github/workflows/release.yml)
+- **Skipped:** automatic sorting and closing of issues, which serves a large number of users; a shared [glossary](https://github.com/mattpocock/skills/blob/main/GLOSSARY.md), because jstack has few terms of its own
+- **Not read:** most skills
 
 ## Rajiv Pant: skills from several sources
 
-[Managing AI agent skills at scale](https://rajiv.com/blog/2026/03/23/managing-ai-agent-skills-at-scale-three-repo-architecture/)
+- **Link:** [Managing AI agent skills at scale](https://rajiv.com/blog/2026/03/23/managing-ai-agent-skills-at-scale-three-repo-architecture/)
+- **Good for:** tracking and updating skills copied from other people
+- **Used:** a source record per skill, what each skill needs, personal settings in one section → [managing-skills.md](managing-skills.md)
+- **Not used yet:** letting the agent merge our changes with a new version of the original
+- **Skipped:** three separate repos. The author calls that overkill for fewer than ten skills from one source
 
-- Record the exact source version of each skill, so later changes on both sides can be merged.
-- Write down which skills each skill needs.
-- Keep personal settings in one section, so updates do not overwrite them.
-- Skip: three separate repos. The author calls that overkill for fewer than ten skills from one source.
+## Thoughtworks: Technology Radar
 
-## GitHub awesome-copilot: accepting outside work
+- **Link:** [FAQ](https://www.thoughtworks.com/radar/faq)
+- **Good for:** deciding how far to trust something new
+- **Used:** trust levels, and trust only after real use → [managing-skills.md](managing-skills.md)
+- **Not read:** the radar itself
 
-[Contributing rules](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md)
+## GitHub: awesome-copilot
 
-- Do not accept a skill that mostly teaches what the model already does well.
-- Review one fixed version, not "the latest".
-- Skip: the six-month re-review. Johnny asks for checks when needed.
+- **Link:** [contributing rules](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md)
+- **Good for:** accepting work from people you do not know
+- **Used:** no skill for what the model already does well → [SCOPE.md](../SCOPE.md); review one fixed version, and look again every six months → [managing-skills.md](managing-skills.md)
+- **Not used yet:** the nightly job that finds what is due
+- **Not read:** parts of the submission process
+
+## Vercel: npx skills
+
+- **Link:** [repo](https://github.com/vercel-labs/skills)
+- **Good for:** installing skills into many agents
+- **Not used yet:** a way for the group to install jstack
+- **Skipped:** its [lock file](https://github.com/vercel-labs/skills#lock-file-content-hash) as our source record. It holds the source and exact version, but not the license, what the skill needs, or what we changed, and it sits apart from the skill

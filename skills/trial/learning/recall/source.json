@@ -1,0 +1,16 @@
+{
+  "repo": "https://github.com/cursor/plugins",
+  "path": "pstack/skills/recall",
+  "commit": "e8c120c934bfba4e95da2644a9fa573181c92bff",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [
+    "Skills: unslop, johnny-mode",
+    "git; gh for pull requests"
+  ],
+  "changes": [
+    "Reads Claude Code and Antigravity chat history instead of Cursor's; points to johnny-mode's pick-up playbook",
+    "No subagents needed"
+  ],
+  "reviewed_at": "2026-12-24"
+}
