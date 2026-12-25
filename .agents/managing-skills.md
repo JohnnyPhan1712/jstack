@@ -44,6 +44,12 @@ The shelves are adapted from [Matt Pocock's folders](https://github.com/mattpoco
 - **Never guess on overlaps or model ability.** If the usual workflow might already do the job, report **needs testing** and use the [entry comparison](#entry-comparison).
 - **Keep [rejected.md](rejected.md) lean:** log only skills we read thoroughly or tested and turned down or removed, so later sessions do not suggest them again. Do not log items already excluded by [SCOPE.md](../SCOPE.md), and do not create a separate out-of-scope folder.
 
+## Creating a skill
+
+Only start when [scope](../SCOPE.md) allows it and Johnny wants a new skill. Collect real requests and define success. Use [Writing for Agents](../skills/trusted/skill-tools/writing-for-agents/SKILL.md) to write concise steps with observable outcomes. Keep the trigger and common workflow in SKILL.md. Add [resources](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md) only for repeated computations, optional reference material or reusable assets. Run changed scripts on examples. Check invocation settings with `node scripts/check.mjs` across supported hosts. A host-specific validator cannot override jstack's invocation rules.
+
+Develop the draft in isolation. Record its real origin and license, then follow [intake](#adding-a-skill) and compare against no skill. For an existing source, preserve upstream behavior unless a specific adaptation is needed.
+
 ## Adding a skill
 
 Anyone can suggest a skill. Track suggestions as [issues](issues.md#a-skill-to-consider). If Johnny only wants a copy for later, keep its license and [source record](#sourcejson) in `review` with `reviewed_at` null. Stop until he requests evaluation.
@@ -65,12 +71,14 @@ Anyone can suggest a skill. Track suggestions as [issues](issues.md#a-skill-to-c
 
 The main agent designs and checks the tests. Run `node scripts/trials.mjs` to see progress. Start with `node scripts/trials.mjs --start <name> better|easier "<goal and pass criteria>"`. Choose `better` for output quality or `easier` for less effort. Keep anonymous evidence under `scratch/trials/<name>/` with the generated trial.json. Resume the same version. Archive obsolete records before starting again.
 
+For [revisions](#changing-a-skill), use `--improve` instead of `--start`. The original skill replaces the unassisted arm throughout the comparison.
+
 ### Entry comparison
 
 1. **Define the benefit.** Pick [two or three small, realistic requests](https://agentskills.io/skill-creation/evaluating-skills) that cover different situations without giving away the solution. Before running them, write down what improvement to look for and what must still work.
    Choose a `judge` per request before seeing outputs. Use `agent` for observable criteria such as correct formulas, working controls or fewer steps. Use `johnny` whenever success depends on his taste, understanding or willingness to use the result. The same slide deck may need automated layout checks and Johnny's judgment about whether it tells the right story.
 2. **Check the test.** For automated checks, [try a known good and a known failing example](https://github.com/GoogleChrome/modern-web-guidance#evals-to-prove-this-works-well) when practical. Fix any check that cannot tell them apart before using it to judge a result.
-3. **Compare once per request.** Launch [two independent subagents in parallel](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) with fresh context and no answer key. Use the smallest available model capable of the task unless Johnny specifies one. Keep model, reasoning effort, prompt, inputs and tools identical. Only one side gets the candidate. Verify use and absence from logs. If parallelism is unavailable, use separate fresh sessions. Disclose gaps. Reuse matching pairs.
+3. **Compare once per request.** Launch [two independent subagents in parallel](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) with fresh context and no answer key. Use the smallest available model capable of the task unless Johnny specifies one. Keep model, reasoning effort, prompt, inputs and tools identical. Only one side gets the candidate. Verify which version each side used or that it had no skill. If parallelism is unavailable, use separate fresh sessions. Disclose gaps. Reuse matching pairs.
 4. **Check the outputs yourself.** For `better`, compare correctness and the intended improvement. For `easier`, compare steps, corrections or extra instructions needed for the same result. Report regressions separately. Keep failed originals. Record time and tokens when available. Limit conclusions to the tested model and cases.
 
 5. **Get Johnny's judgment where needed.** Finish technical checks first. Report broken outputs directly. Collect the remaining personal choices in one batch. Show the actual working previews, documents or full answers as A and B without revealing which used the skill. Ask one specific question per pair. Allow either choice, a tie, neither, or no decision. Keep the mapping private until he answers. Record his feedback in the evidence and set `johnnyVerdict` and `benefit` to the same result from the skill's perspective. Neither is a failed task. Leave an undecided verdict unset. Silence and final promotion approval cannot stand in for this judgment.
@@ -132,6 +140,10 @@ At least these. Report anything else that looks wrong.
 - **Who can start it:** only a person, or the agent too. A skill only a person can start cannot be called by another skill; the other skill can only open its file and follow it ([Matt Pocock's rules](https://github.com/mattpocock/skills/blob/main/.agents/invocation.md)). Person-only needs two marks: `disable-model-invocation: true` in `SKILL.md` for Claude Code, and `allow_implicit_invocation: false` in [`agents/openai.yaml`](https://learn.chatgpt.com/docs/build-skills) for ChatGPT, which ignored the first one when we tried it.
 
 ## Changing a skill
+
+1. Inspect the failed output, instructions and available trace. Separate a bad test from a missing or misplaced instruction. Before editing, run `node scripts/trials.mjs --snapshot <name>`. Keep the printed hash. The [original](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md#running-and-evaluating-test-cases) stays in `scratch/trials/<name>/versions/<hash>/`.
+2. Choose three requests before editing. Replay the failure (`failure`), try a different example of the same problem (`transfer`), and preserve a previously working behavior (`regression`). Make the smallest general correction. Check affected scripts, references and invocation settings.
+3. Run `node scripts/trials.mjs --improve <name> better|easier "<goal>" <hash>` after editing in trial. It archives the matching old record beside the snapshot. Keep raw outputs in separate folders. Follow the [comparison](#entry-comparison) with the snapshot and revision. Use `role` for the case names above and `before` instead of `without`. The failure must improve, all three must pass and none may regress. Stop after the three pairs for Johnny's decision.
 
 Change the copy in jstack, never the original's installed files. Add a line to `changes` in its `source.json`. Edits to the change log, review date or approval alone preserve the tested version. For other changes to a trusted skill, return it to trial, remove its old `trust` record and repeat [testing](#testing-for-trusted). Check dependent skills before moving it.
 

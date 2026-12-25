@@ -121,3 +121,46 @@ test('direct approval from use is limited to the versioned personal router', () 
   for (const patch of [{ kind: 'better' }, { version: 'old' }, { jobs: 2 },
     { approved_at: null }, { summary: '' }]) assert.ok(errors(patch).length);
 });
+
+test('revisions must fix the original failure, generalize and preserve working behavior', () => {
+  const jobs = ['failure', 'transfer', 'regression'].map(role => ({
+    ...job(role), role, before: 'original result', without: undefined,
+    benefit: role === 'failure' ? 'win' : 'tie'
+  }));
+  const check = patch => state({ baseline: 'b'.repeat(64), jobs, ...patch });
+  assert.equal(check({}), 'ready');
+  for (const baseline of [null, '', common.version, 'invalid']) assert.equal(check({ baseline }), 'blocked');
+  assert.notEqual(check({ jobs: jobs.slice(0, 2) }), 'ready');
+  for (const patch of [{ role: 'transfer' }, { before: '' }, { passed: false }, { benefit: 'loss' }])
+    assert.notEqual(check({ jobs: [...jobs.slice(0, 2), { ...jobs[2], ...patch }] }), 'ready');
+  assert.notEqual(check({ jobs: [{ ...jobs[0], benefit: 'tie' }, { ...jobs[1], benefit: 'win' }, jobs[2]] }), 'ready');
+});
+
+test('snapshot and revision CLI preserve evidence and detect a modified baseline', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jstack-revision-'));
+  t.after(() => fs.rmSync(dir, { recursive: true }));
+  const skill = path.join(dir, 'skills/trial/topic/example');
+  const trials = path.join(dir, 'scratch/trials/example');
+  const script = path.join(dir, 'scripts/trials.mjs');
+  fs.mkdirSync(path.dirname(script), { recursive: true });
+  fs.mkdirSync(skill, { recursive: true });
+  fs.copyFileSync(new URL('./trials.mjs', import.meta.url), script);
+  fs.writeFileSync(path.join(skill, 'source.json'), '{}');
+  const body = path.join(skill, 'SKILL.md');
+  fs.writeFileSync(body, 'original');
+  const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
+  assert.equal(run('--start', 'example', 'better', 'goal').status, 0);
+  const file = path.join(trials, 'trial.json');
+  const first = fs.readFileSync(file, 'utf8');
+  const hash = run('--snapshot', 'example').stdout.trim();
+  assert.equal(hash, versionOf(skill));
+  const improve = () => run('--improve', 'example', 'better', 'goal', hash);
+  assert.notEqual(improve().status, 0);
+  fs.writeFileSync(body, 'revised');
+  assert.equal(improve().status, 0);
+  assert.equal(fs.readFileSync(path.join(trials, 'versions', hash + '.json'), 'utf8'), first);
+  assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).baseline, hash);
+  assert.notEqual(improve().status, 0);
+  fs.writeFileSync(path.join(trials, 'versions', hash, 'SKILL.md'), 'edited');
+  assert.match(run('example').stdout, /blocked .*original snapshot changed/);
+});

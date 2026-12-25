@@ -72,7 +72,10 @@ export function assess(record, version, deps, hasEvidence = text) {
   if (record.version !== version) return { state: 'blocked', missing: ['changed version, retest'] };
   if (!Object.hasOwn(kinds, record.kind) || !Array.isArray(record.jobs) || !Array.isArray(record.issues))
     return { state: 'blocked', missing: ['invalid record'] };
-  const { jobs } = record;
+  const { jobs, baseline } = record;
+  const updating = Object.hasOwn(record, 'baseline');
+  if (updating && (!text(baseline) || !/^[a-f0-9]{64}$/.test(baseline) || baseline === version))
+    return { state: 'blocked', missing: ['need a distinct original version'] };
   const blockers = [...deps, ...record.issues];
   const missing = [];
   const passed = check => check?.passed === true && text(check.evidence) && hasEvidence(check.evidence);
@@ -83,13 +86,21 @@ export function assess(record, version, deps, hasEvidence = text) {
       else if (j.johnnyVerdict !== j.benefit) blockers.push('verdict mismatch: ' + j.task);
     }
   }
+  if (updating) {
+    for (const role of ['failure', 'transfer', 'regression']) {
+      const matches = jobs.filter(j => j?.role === role);
+      if (matches.length !== 1) missing.push('need one ' + role + ' case');
+      else if (role === 'failure' && matches[0].benefit !== 'win')
+        missing.push('show improvement on original failure');
+    }
+  }
   const good = jobs.filter(j => passed(j) && date(j.date) && text(j.task) &&
-    text(j.model) && text(j.effort) && text(j.without) && text(j.withSkill) &&
+    text(j.model) && text(j.effort) && text(updating ? j.before : j.without) && text(j.withSkill) &&
     j.verified === true && ['win', 'tie'].includes(j.benefit));
   const count = new Set(good.map(j => j.task.trim().toLowerCase())).size;
   if (!text(record.target)) missing.push('goal and pass criteria');
   if (!validCount(jobs.length) || count !== jobs.length)
-    missing.push(count + ' distinct passing comparisons, need 2 or 3 and all cases complete');
+    missing.push(count + ' distinct passing comparisons, need ' + (updating ? '3' : '2 or 3') + ' and all cases complete');
   if (!good.some(j => j.benefit === 'win')) missing.push('demonstrated benefit');
   if (jobs.some(j => j?.passed === false || j?.benefit === 'loss')) blockers.push('failed task or regression');
   if (!passed(record.scope)) missing.push('scope check');
@@ -118,10 +129,21 @@ function main(args) {
       skills.set(name, { dir, shelf, source: read(path.join(dir, 'source.json')) });
     }
   }
-  const [action, name, kind, target] = args;
-  const start = action === '--start';
-  if (start && (args.length !== 4 || !Object.hasOwn(kinds, kind) || !text(target)))
-    throw new Error('Usage: node scripts/trials.mjs --start <name> better|easier "<goal and pass criteria>"');
+  const [action, name, kind, target, baseline] = args;
+  const updating = action === '--improve';
+  if (action === '--snapshot') {
+    const skill = skills.get(name);
+    if (args.length !== 2 || !skill) throw new Error('Usage: --snapshot <skill>');
+    const version = versionOf(skill.dir);
+    const dest = path.join(trials, name, 'versions', version);
+    if (!fs.existsSync(dest)) fs.cpSync(skill.dir, dest, { recursive: true, errorOnExist: true, force: false });
+    if (versionOf(dest) !== version) throw new Error('Snapshot mismatch');
+    console.log(version);
+    return;
+  }
+  const start = action === '--start' || updating;
+  if (start && (args.length !== (updating ? 5 : 4) || !Object.hasOwn(kinds, kind) || !text(target)))
+    throw new Error('Usage: --start <name> better|easier "<goal>" or --improve <name> better|easier "<goal>" <original hash>');
   const names = start ? [name] : args.length ? args : [...skills.keys()].filter(n => skills.get(n).shelf === 'trial');
   const counts = {};
   for (const n of names) {
@@ -133,8 +155,22 @@ function main(args) {
       const record = { version, kind, target, jobs: [], issues: [],
         scope: { passed: false, evidence: '' }, group: { passed: false, evidence: '' },
         compatibility: Object.fromEntries(agents.map(a => [a, ''])) };
+      let replacing = false;
+      if (updating) {
+        if (!/^[a-f0-9]{64}$/.test(baseline) || baseline === version ||
+            versionOf(path.join(trials, n, 'versions', baseline)) !== baseline)
+          throw new Error('Expected a verified snapshot of a different version');
+        record.baseline = baseline;
+        if (fs.existsSync(file)) {
+          const previous = read(file);
+          if (previous.version !== baseline) throw new Error('Existing record does not match the snapshot');
+          const archive = path.join(trials, n, 'versions', baseline + '.json');
+          fs.copyFileSync(file, archive, fs.constants.COPYFILE_EXCL);
+          replacing = true;
+        }
+      }
       fs.mkdirSync(path.dirname(file), { recursive: true });
-      fs.writeFileSync(file, JSON.stringify(record, null, 2) + '\n', { flag: 'wx' });
+      fs.writeFileSync(file, JSON.stringify(record, null, 2) + '\n', { flag: replacing ? 'w' : 'wx' });
     }
     let record = null;
     if (fs.existsSync(file)) {
@@ -147,7 +183,14 @@ function main(args) {
         continue;
       }
     }
-    const result = assess(record, version, dependencyProblems(skill.source.needs, skills), localEvidence);
+    const problems = dependencyProblems(skill.source.needs, skills);
+    if (record && /^[a-f0-9]{64}$/.test(record.baseline)) {
+      try {
+        if (versionOf(path.join(trials, n, 'versions', record.baseline)) !== record.baseline)
+          problems.push('original snapshot changed');
+      } catch { problems.push('original snapshot unavailable'); }
+    }
+    const result = assess(record, version, problems, localEvidence);
     counts[result.state] = (counts[result.state] ?? 0) + 1;
     if (record || args.length) console.log(n + ' | ' + result.state + ' | ' +
       (result.missing.join(', ') || (record ? result.count + ' comparisons, needs Johnny’s decision' : 'no record')));

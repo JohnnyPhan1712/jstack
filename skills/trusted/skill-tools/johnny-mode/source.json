@@ -19,14 +19,15 @@
     "Added lucian-uxui to feature playbook step 4 and optional inspo/designtaste MCP references under Useful tools outside jstack",
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder",
     "Distinguish optional playbook helpers from required skills, and replay UI tasks at two widths before showing working previews",
-    "Resume work directly from available history and current files without a separate transfer step."
+    "Resume work directly from available history and current files without a separate transfer step.",
+    "Route adoption, creation and revision separately and compare edits against the saved original."
   ],
   "reviewed_at": "2026-12-24",
   "trust": {
-    "version": "7d6568cfffed5d1d50583165edf4b4a6a41edf982460b80ce4690ca3b93fb385",
+    "version": "6fde881bbbadcaa9e841896ab6392033bc491668659d593f378f772313d364e4",
     "kind": "easier",
     "outcome": "owner-use",
     "approved_at": "2026-12-26",
-    "summary": "Johnny approved this command after using it to coordinate work and resume tasks directly from project history."
+    "summary": "Johnny approved continued personal use of the router with separate adoption, creation and revision workflows subject to validation."
   }
 }

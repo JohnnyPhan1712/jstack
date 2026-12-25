@@ -13,7 +13,9 @@ Sources were read on 2026-12-24 unless dated otherwise. "Not read" says what is 
 Used in [entry comparisons](managing-skills.md#entry-comparison):
 
 - [Agent Skills](https://agentskills.io/skill-creation/evaluating-skills) — start with a few realistic tasks and compare individual results and costs.
-- [Anthropic Skill Creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) — run independent sessions with and without guidance together.
+- [Anthropic Skill Creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) — [compare new skills](managing-skills.md#entry-comparison) against no guidance and [revisions](managing-skills.md#changing-a-skill) against a saved original. Review traces before changing instructions.
+- [OpenAI Skill Creator](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md) — [create only necessary resources](managing-skills.md#creating-a-skill), run scripts and check metadata.
+- [Writing for Agents](../skills/trusted/skill-tools/writing-for-agents/SKILL.md) — give steps observable completion criteria and move branch-specific details behind pointers when [writing skills](managing-skills.md#creating-a-skill).
 - [Google Chrome](https://github.com/GoogleChrome/modern-web-guidance#evals-to-prove-this-works-well) — check the grader against working and failing examples, then inspect both code and behavior.
 
 ## Lauren Tan: pstack

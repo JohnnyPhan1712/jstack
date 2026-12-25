@@ -55,7 +55,8 @@ Bạn gõ `/johnny-mode` kèm mục tiêu cho bất kỳ việc thật nào. Đ�
 
 - **Nó làm ngay** những gì dễ hoàn tác, kể cả sửa file. Chỉ muốn nghe ý kiến thì thêm "chưa sửa gì".
 - **Nó hỏi trước** khi xóa dữ liệu, cài phần mềm, gửi tin, đăng, đẩy hay gộp code, tiêu tiền, hoặc đổi cài đặt tài khoản.
-- Khi [kiểm thử skill](../../../.agents/managing-skills.md#testing-for-trusted), agent chính soạn 2–3 đề. Mỗi đề có hai agent phụ chạy độc lập trên cùng model nhẹ, một bên dùng skill và một bên không. Agent chính kiểm tra phần kỹ thuật trước.
+- Khi thêm skill có sẵn hoặc tạo mới, agent chính [so sánh](../../../.agents/managing-skills.md#testing-for-trusted) 2–3 tình huống có và không có skill. Mỗi bên chạy độc lập trên cùng model nhẹ.
+- Khi [sửa skill](../../../.agents/managing-skills.md#changing-a-skill), agent lưu bản cũ rồi so với bản mới trên ba bài. Bản mới phải sửa được lỗi cũ, áp dụng được cho tình huống khác và giữ được hành vi từng chạy đúng.
 - Nếu cần biết giao diện nào hợp gu hoặc câu trả lời nào giúp bạn hiểu hơn, agent gom các cặp A/B để bạn xem một lần, giữ kín bên nào dùng skill. Bạn có thể chọn A, B, hòa, cả hai chưa đạt hoặc để sau. Agent chờ bạn đánh giá rồi mới đề nghị đưa skill lên `trusted`.
 
 ## Dấu hiệu chạy đúng
