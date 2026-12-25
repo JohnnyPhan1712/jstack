@@ -68,9 +68,12 @@ The main agent designs and checks the tests. Run `node scripts/trials.mjs` to se
 ### Entry comparison
 
 1. **Define the benefit.** Pick [two or three small, realistic requests](https://agentskills.io/skill-creation/evaluating-skills) that cover different situations without giving away the solution. Before running them, write down what improvement to look for and what must still work.
+   Choose a `judge` per request before seeing outputs. Use `agent` for observable criteria such as correct formulas, working controls or fewer steps. Use `johnny` whenever success depends on his taste, understanding or willingness to use the result. The same slide deck may need automated layout checks and Johnny's judgment about whether it tells the right story.
 2. **Check the test.** For automated checks, [try a known good and a known failing example](https://github.com/GoogleChrome/modern-web-guidance#evals-to-prove-this-works-well) when practical. Fix any check that cannot tell them apart before using it to judge a result.
 3. **Compare once per request.** Launch [two independent subagents in parallel](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) with fresh context and no answer key. Use the smallest available model capable of the task unless Johnny specifies one. Keep model, reasoning effort, prompt, inputs and tools identical. Only one side gets the candidate. Verify use and absence from logs. If parallelism is unavailable, use separate fresh sessions. Disclose gaps. Reuse matching pairs.
 4. **Check the outputs yourself.** For `better`, compare correctness and the intended improvement. For `easier`, compare steps, corrections or extra instructions needed for the same result. Report regressions separately. Keep failed originals. Record time and tokens when available. Limit conclusions to the tested model and cases.
+
+5. **Get Johnny's judgment where needed.** Finish technical checks first. Report broken outputs directly. Collect the remaining personal choices in one batch. Show the actual working previews, documents or full answers as A and B without revealing which used the skill. Ask one specific question per pair. Allow either choice, a tie, neither, or no decision. Keep the mapping private until he answers. Record his feedback in the evidence and set `johnnyVerdict` and `benefit` to the same result from the skill's perspective. Neither is a failed task. Leave an undecided verdict unset. Silence and final promotion approval cannot stand in for this judgment.
 
 ### Evidence
 

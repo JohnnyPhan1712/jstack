@@ -76,6 +76,13 @@ export function assess(record, version, deps, hasEvidence = text) {
   const blockers = [...deps, ...record.issues];
   const missing = [];
   const passed = check => check?.passed === true && text(check.evidence) && hasEvidence(check.evidence);
+  for (const j of jobs) {
+    if (!['agent', 'johnny'].includes(j?.judge)) missing.push('choose a judge for ' + (j?.task || 'comparison'));
+    else if (j.judge === 'johnny' && j.passed !== false) {
+      if (!['win', 'tie', 'loss'].includes(j.johnnyVerdict)) missing.push('waiting for Johnny: ' + j.task);
+      else if (j.johnnyVerdict !== j.benefit) blockers.push('verdict mismatch: ' + j.task);
+    }
+  }
   const good = jobs.filter(j => passed(j) && date(j.date) && text(j.task) &&
     text(j.model) && text(j.effort) && text(j.without) && text(j.withSkill) &&
     j.verified === true && ['win', 'tie'].includes(j.benefit));

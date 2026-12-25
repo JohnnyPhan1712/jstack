@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { assess, approvalErrors, dependencyProblems } from './trials.mjs';
 
 const job = (task) => ({ task, date: '2024-12-25', evidence: 'run ' + task, passed: true, model: 'small', effort: 'low',
-  without: 'manual steps', withSkill: 'automated steps', verified: true, benefit: 'win' });
+  without: 'manual steps', withSkill: 'automated steps', verified: true, benefit: 'win', judge: 'agent' });
 const common = {
   version: 'a'.repeat(64), kind: 'better', target: 'Find more confirmed bugs',
   jobs: [job('a'), job('b')], issues: [], scope: { passed: true, evidence: 'scope.md' },
@@ -28,6 +28,17 @@ for (const kind of ['better', 'easier']) test(kind + ' requires two or three ver
     { withSkill: '' }, { passed: false }, { benefit: 'loss' }, { evidence: '' }, { date: 'wrong' }])
     assert.notEqual(check([...common.jobs, { ...job('c'), ...patch }]), 'ready');
   assert.notEqual(state({ compatibility: {} }), 'ready');
+});
+
+test('personal comparisons wait for Johnny even when technical checks pass', () => {
+  const check = patch => state({ jobs: [job('a'), { ...job('b'), judge: 'johnny', ...patch }] });
+  assert.equal(check({ judge: undefined }), 'collecting');
+  assert.equal(check({}), 'collecting');
+  assert.equal(check({ johnnyVerdict: 'win' }), 'ready');
+  assert.equal(check({ johnnyVerdict: 'tie', benefit: 'tie' }), 'ready');
+  assert.equal(check({ johnnyVerdict: 'tie' }), 'blocked');
+  assert.equal(check({ johnnyVerdict: 'loss', benefit: 'loss' }), 'blocked');
+  assert.equal(check({ passed: false }), 'blocked');
 });
 
 test('missing, changed or blocked evidence cannot reach review', () => {
