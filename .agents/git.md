@@ -4,6 +4,8 @@ How changes to jstack are saved, shared, and undone.
 
 ## Saving work
 
+Before work, [match the task to open issues](issues.md#matching-work-to-issues). Preserve the reference in the final commit when squashing.
+
 - **Commit each finished piece on this computer without asking**, unless Johnny said to wait. A commit is easy to undo; a pile of unsaved work is not.
 - **One purpose per commit.** Split pieces that can pass checks and be reverted independently. Keep a skill with its required page, README row and routing. Separate adoption, improvements and later promotion when each step stands alone. Keep unrelated skills in separate commits.
 - **Look at `git status` first, and stage files by name.** Another agent may be working in the same folder. Leave its files alone.
@@ -12,6 +14,8 @@ How changes to jstack are saved, shared, and undone.
 - **Use a GitHub noreply address** for commits here. Check with `git config user.email`.
 
 ## Reporting finished work
+
+Report [related issue status](issues.md#matching-work-to-issues) with the Git result.
 
 After the last change, run `git status --short --branch` and `git log -1 --oneline`. Report the commits made for this task, any remaining edits and the total commits ahead of the upstream branch, including earlier work. A clean tree can still have unpublished commits. The [post-commit hook](../.githooks/post-commit) prints the local comparison on each commit.
 
@@ -26,7 +30,7 @@ The skills folders of all our agents link to the main copy of this repo, so **sw
 - **Push only when Johnny says so**, each time. First run `node scripts/check.mjs --links`, and show Johnny the list from `git log origin/main..main`.
 - **One review goal per pull request.** Group related commits that Johnny can review together. Separate unrelated goals. Johnny's small, low-risk edits can go directly to `main`. Use a PR for contributions from others, large workflow changes or risky changes. Choose the branch before starting. Write the PR with [`pr`](../skills/trusted/teamwork/pr/SKILL.md).
 - **Merge a pull request as one commit** (squash), then delete its branch.
-- After a push, look at the check on GitHub. If it fails, fixing it comes first.
+- After a push, look at the check on GitHub. If it fails, fixing it comes first. Then [reconcile the related issues](issues.md#matching-work-to-issues).
 
 ## Undoing
 

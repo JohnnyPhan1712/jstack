@@ -5,9 +5,16 @@ import { spawnSync } from 'node:child_process';
 import { versionOf, reviewDue } from './trials.mjs';
 import { prepare, summarize } from './no-prose.mjs';
 import { syncCatalog } from './sync-catalog.mjs';
+import { references } from './issue-status.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assess, approvalErrors, dependencyProblems } from './trials.mjs';
+
+test('issue review uses exact reference lines and the latest commit per issue', () => {
+  const log = 'abc1234\nTitle #2\n\nRefs: #18\nRefs: #1\0\ndef5678\nRefs: #1\nRefs: #4 extra\n\0';
+  assert.deepEqual([...references(log)], [[18, 'abc1234'], [1, 'abc1234']]);
+  assert.equal(references('').size, 0);
+});
 
 test('catalog sync repairs a moved skill without rewriting its description or neighbors', () => {
   const row = '| planning | [`setup-issues`](skills/trial/planning/setup-issues/SKILL.md) | Track work | Only you | trial | Original |';

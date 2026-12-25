@@ -6,7 +6,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 - To add, test, change, or remove a skill, follow [.agents/managing-skills.md](.agents/managing-skills.md). Only Johnny decides that a skill is needed or trusted.
 - Start with `node scripts/trials.mjs` and report [reviews due](.agents/managing-skills.md#looking-again-every-six-months). Use trial skills only in [isolated tests](.agents/managing-skills.md#testing-for-trusted). Leave review copies untouched. Bring Johnny only decisions that need him.
 - To commit, branch, push, undo or [report finished work](.agents/git.md#reporting-finished-work), follow the Git rules.
-- To find, record, or close open work, follow [.agents/issues.md](.agents/issues.md).
+- Before edits, [match open issues](.agents/issues.md#matching-work-to-issues). Follow [.agents/issues.md](.agents/issues.md) for updates and closure.
 - To write anything in `docs/`, follow [.agents/writing-docs.md](.agents/writing-docs.md).
 - Write `docs/` and issues in Vietnamese, because people read them. Write everything else in English, so skills stay easy to compare with their originals. Reply in the user's language, in plain words. Johnny uses Vietnamese.
 - Never write private details here: local paths, names of group members, internal projects and tools. Never write API keys, passwords, or tokens. This repo will be public.

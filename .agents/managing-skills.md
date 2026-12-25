@@ -62,7 +62,7 @@ Anyone can suggest a skill. Track suggestions as [issues](issues.md#a-skill-to-c
 
    Install nothing until Johnny chooses.
 2. **Check before running.** Complete the [checks](#what-the-agent-checks) regardless of publisher. Report blockers before executing candidate code.
-3. **Johnny: decide.** Only Johnny decides that a skill is needed (would I use it? is it a skill's job at all? — drawn from [Matt Pocock's rejected ideas](https://github.com/mattpocock/skills/tree/main/.out-of-scope)). A yes takes the skill straight to `trial/`. Close its issue with the decision.
+3. **Johnny: decide.** Only Johnny decides that a skill is needed (would I use it? is it a skill's job at all? — drawn from [Matt Pocock's rejected ideas](https://github.com/mattpocock/skills/tree/main/.out-of-scope)). A yes takes the skill straight to `trial/`. Follow [issue verification and closure](issues.md#a-skill-to-consider).
 4. **Agent: copy or move it into trial under its topic**, with its license and a [`source.json`](#sourcejson). Fix what stops it from working here, and list each fix in `changes`. If the check found a real problem, stop and tell Johnny.
 5. **Agent: document it.** Write its page in the user's language, following [writing-docs.md](writing-docs.md), so that nobody has to open an English file to use it. Update [README.md](../README.md). Add routing to [johnny-mode](../skills/trusted/skill-tools/johnny-mode/SKILL.md) only for approved skills, following the [change procedure](#changing-a-skill).
 6. **Start the [trial](#testing-for-trusted)** when Johnny asks to test. One session can cover testing and approval.

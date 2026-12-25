@@ -1,10 +1,10 @@
 // Checks that jstack follows its own rules. Changes nothing.
 //   node scripts/check.mjs [--links] [repo folder]
 // --links also opens every web link and reads the open issues, which needs the internet.
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { openIssues, compare } from './issue-status.mjs';
 import { approvalErrors, dependencyProblems, skillNames, versionOf, reviewDue } from './trials.mjs';
 
 const args = process.argv.slice(2);
@@ -159,10 +159,15 @@ for (const m of read(at('.agents/rejected.md')).matchAll(/^\| \[?`?([a-z0-9-]+)`
 if (checkWeb) {
   let suggestions = [];
   try {
-    const out = execFileSync('gh', ['issue', 'list', '--state', 'open', '--limit', '500', '--json', 'number,title,body'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 20000 });
-    suggestions = JSON.parse(out).filter((i) => i.title.startsWith('[Skill]'));
-  } catch {
-    notes.push('open issues not checked: gh is missing, not signed in, or cannot see this repo');
+    const issues = openIssues(root);
+    suggestions = issues.filter((i) => i.title.startsWith('[Skill]'));
+    const rows = compare(root, issues);
+    for (const row of rows.filter(r => r.linked))
+      notes.push(`open issue #${row.number} has related commits (${row.status}). Verify remaining work.`);
+    const unlinked = rows.filter(r => !r.linked).length;
+    if (unlinked) notes.push(`${unlinked} open issues without matching Refs in available history. Review with node scripts/issue-status.mjs`);
+  } catch (error) {
+    notes.push('issue comparison incomplete: ' + error.message);
   }
   for (const i of suggestions) {
     const first = i.body.split(/\r?\n/).find((l) => l.trim() && !l.startsWith('#')) ?? '';
@@ -171,7 +176,7 @@ if (checkWeb) {
       const { repo, path: from } = s.source ?? {};
       if (s.shelf === 'review' || !repo || !from) continue;
       if (urls.some((u) => u.startsWith(`${repo.replace(/\/$/, '')}/`) && `${u.split(/[?#]/)[0]}/`.includes(`/${from}/`)))
-        fail(`issue ${i.number}`, `suggests ${s.name}, which is already in ${s.shelf}; close it`);
+        notes.push(`issue #${i.number} includes ${s.name} already in ${s.shelf}. Verify all suggestions on GitHub before requesting closure.`);
     }
   }
 }

@@ -14,11 +14,18 @@ Made with [`setup-issues`](../skills/trusted/planning/setup-issues/SKILL.md), fr
 
 Creating, changing, and closing issues is seen by others. Show Johnny the list and get a yes first, unless Johnny already asked for it.
 
+## Matching work to issues
+
+1. Before changing the repo, run `node scripts/issue-status.mjs` to list open issues and related commits. Read the completion criteria and comments of likely matches, including general tasks and older issues without references. If offline, report that the match is pending and retry before sharing.
+2. For each related issue, put `Refs: #123` on its own line in the commit body with the actual number. A reference records work, never permission to close. Keep unrelated commits free of references.
+3. At handoff, report each match with evidence and remaining criteria. Distinguish partial, done locally awaiting push, and verified on GitHub. The script uses available history and local tracking refs. It cannot infer completion from a title or a commit.
+4. After a push or merge, verify the change on the default branch, re-read the issue and check dependencies. For a decision without code, verify the decision directly. Group proposed closures and updates for Johnny under the approval rule above. Never auto-close on a partial match. After authorized changes, read back the state and report newly unblocked work.
+
 ## A skill to consider
 
 - Title: `[Skill] <name>`. First line: `Link: <the original>`, with nothing else on it but other links to the same group.
 - Say what was tested and what came out. When Johnny is choosing between unmarked versions, do not say which side made which.
-- When Johnny decides, close it at once: a skill taken into `trial` as completed, a skill turned down as not planned, with its line in [rejected.md](rejected.md). `node scripts/check.mjs --links` finds the ones left open by mistake.
+- When Johnny decides, follow [the verification and approval steps](#matching-work-to-issues). Close an accepted skill as completed after it enters `trial`, or a rejected one as not planned with its line in [rejected.md](rejected.md). For a group, account for every suggestion first.
 
 ## Labels
 
