@@ -4,7 +4,7 @@
 
 Lệnh chính của jstack. Bạn đưa mục tiêu, nó **chọn cách làm và skill phù hợp, làm luôn, rồi cho xem bằng chứng**. Bạn không cần nhớ tên các skill khác.
 
-Nó mở đầu bằng vài dòng: nó hiểu mục tiêu là gì, sẽ làm theo cách nào, dùng skill nào. Rồi nó bắt đầu, không chờ bạn trả lời. Có chín cách làm sẵn:
+Nó nói ngắn gọn mục tiêu, cách làm và skill sẽ dùng, rồi bắt đầu mà không chờ bạn trả lời.
 
 | Bạn muốn | Cách làm |
 |---|---|
@@ -12,6 +12,8 @@ Nó mở đầu bằng vài dòng: nó hiểu mục tiêu là gì, sẽ làm the
 | Lập kế hoạch | plan |
 | Thêm hoặc đổi tính năng | feature |
 | Sửa lỗi | bug-fix |
+| Ngăn một lỗi cứ lặp lại | correct |
+| Kiểm tra hướng dẫn nào có thể rút gọn | no-prose |
 | Thử vài ý tưởng để chọn | prototype |
 | Tìm kết luận từ dữ liệu | data |
 | Làm tài liệu, slide, bảng tính | document |
@@ -52,6 +54,8 @@ Bạn gõ `/johnny-mode` kèm mục tiêu cho bất kỳ việc thật nào. Đ�
 | [DesignTaste MCP](https://designtaste.wtf/mcp/) (`designtaste`) | Tự tra font miễn phí kèm giấy phép, bảng màu có độ tương phản và tạo link moodboard | Miễn phí, cần đăng nhập GitHub lấy biến `DESIGNTASTE_MCP_TOKEN` (hạn 90 ngày) | Cấu hình endpoint `https://designtaste.wtf/api/mcp/` kèm header `Authorization: Bearer` đọc từ `DESIGNTASTE_MCP_TOKEN` (không lưu token trong repo hay chat). |
 
 ## Lưu ý
+
+- [Rà hướng dẫn](../../guide/improving-agent-work.md) có thể chỉ dừng ở bước đọc. Thử đầy đủ cần 9 lượt làm cho mỗi việc, chưa tính chấm.
 
 - **Nó làm ngay** những gì dễ hoàn tác, kể cả sửa file. Chỉ muốn nghe ý kiến thì thêm "chưa sửa gì".
 - **Nó hỏi trước** khi xóa dữ liệu, cài phần mềm, gửi tin, đăng, đẩy hay gộp code, tiêu tiền, hoặc đổi cài đặt tài khoản.

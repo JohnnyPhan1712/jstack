@@ -120,6 +120,16 @@ function localEvidence(ref) {
   } catch { return false; }
 }
 
+// Calendar months, clamped to the last day of the target month.
+export function reviewDue(reviewed, asOf = today) {
+  if (!date(reviewed)) return false;
+  const due = new Date(reviewed);
+  const day = due.getUTCDate();
+  due.setUTCMonth(due.getUTCMonth() + 7, 0);
+  due.setUTCDate(Math.min(day, due.getUTCDate()));
+  return due.toISOString().slice(0, 10) <= asOf;
+}
+
 function main(args) {
   const skills = new Map();
   for (const shelf of ['trial', 'trusted']) {
@@ -130,6 +140,10 @@ function main(args) {
     }
   }
   const [action, name, kind, target, baseline] = args;
+  if (!action) {
+    const due = [...skills].filter(([, s]) => reviewDue(s.source.reviewed_at));
+    console.log('Due for review: ' + (due.map(([n]) => n).join(', ') || 'none'));
+  }
   const updating = action === '--improve';
   if (action === '--snapshot') {
     const skill = skills.get(name);

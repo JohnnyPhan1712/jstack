@@ -43,7 +43,7 @@ Give your real judgment. Say no, or that something is not worth doing, when that
 - **Explain the number.** Before you report a number, know what limits it and what it really measured.
 - **Small steps with a check.** Finish and check one before starting the next.
 - **One writer per file.** Work done at the same time must not touch the same files.
-- **Second time, build a check.** A mistake that happens twice gets a test or a script, not another reminder.
+- **Second time, build a check.** Use [correct](playbooks/correct.md) for a recurring mistake.
 
 ## Johnny's agent preferences
 
@@ -60,6 +60,8 @@ Read the matching file in `playbooks/` before you start. When a goal needs two, 
 | Understand something, learn a topic, or get an answer | [investigate](playbooks/investigate.md) |
 | Plan a project or a large change | [plan](playbooks/plan.md) |
 | Design a screen, add or change something in software | [feature](playbooks/feature.md) |
+| Prevent a recurring mistake or run /correct | [correct](playbooks/correct.md) |
+| Audit agent instructions, reduce context or run /no-prose | [no-prose](playbooks/no-prose.md) |
 | Fix something broken | [bug-fix](playbooks/bug-fix.md) |
 | Choose between ideas by trying them | [prototype](playbooks/prototype.md) |
 | Get findings from data | [data](playbooks/data.md) |

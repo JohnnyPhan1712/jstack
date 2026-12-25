@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { approvalErrors, dependencyProblems, skillNames, versionOf } from './trials.mjs';
+import { approvalErrors, dependencyProblems, skillNames, versionOf, reviewDue } from './trials.mjs';
 
 const args = process.argv.slice(2);
 const checkWeb = args.includes('--links');
@@ -38,8 +38,6 @@ for (const shelf of dirs(at('skills'))) {
 }
 
 const realDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
-const sixMonthsAgo = new Date();
-sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
 
 for (const s of skills.values()) {
   const where = rel(s.dir);
@@ -75,7 +73,7 @@ for (const s of skills.values()) {
     for (const problem of approvalErrors(o.trust, versionOf(s.dir), s.name)) fail(where, problem);
     for (const problem of dependencyProblems(o.needs ?? [], skills)) fail(where, problem);
   } else if (o.trust != null) fail(where, 'only a trusted skill can carry an approval');
-  if (s.shelf !== 'review' && realDate(o.reviewed_at) && new Date(o.reviewed_at) < sixMonthsAgo) notes.push(`${s.name} is due for another look (last: ${o.reviewed_at})`);
+  if (s.shelf !== 'review' && reviewDue(o.reviewed_at)) notes.push(`${s.name} is due for another look (last: ${o.reviewed_at})`);
 }
 
 for (const s of skills.values()) {

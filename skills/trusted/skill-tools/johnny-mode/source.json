@@ -20,14 +20,15 @@
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder",
     "Distinguish optional playbook helpers from required skills, and replay UI tasks at two widths before showing working previews",
     "Resume work directly from available history and current files without a separate transfer step.",
-    "Route adoption, creation and revision separately and compare edits against the saved original."
+    "Route adoption, creation and revision separately and compare edits against the saved original.",
+    "Route repeated errors to correct and instruction audits to no-prose with isolated, blinded comparisons."
   ],
   "reviewed_at": "2026-12-24",
   "trust": {
-    "version": "6fde881bbbadcaa9e841896ab6392033bc491668659d593f378f772313d364e4",
+    "version": "0621f0f30609aea5a6a17573efc6b5567d76dc1a9b9e42079af17c219786ece3",
     "kind": "easier",
     "outcome": "owner-use",
     "approved_at": "2026-12-26",
-    "summary": "Johnny approved continued personal use of the router with separate adoption, creation and revision workflows subject to validation."
+    "summary": "Johnny approved continued personal use after routing checks for recurring mistakes, instruction audits and resuming prior work."
   }
 }

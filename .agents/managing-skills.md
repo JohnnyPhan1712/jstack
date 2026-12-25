@@ -139,6 +139,12 @@ At least these. Report anything else that looks wrong.
 - **Compatibility:** works in every agent named in [SCOPE.md](../SCOPE.md), with no Cursor-only tools, hardcoded models, or unadapted harness setup commands left behind.
 - **Who can start it:** only a person, or the agent too. A skill only a person can start cannot be called by another skill; the other skill can only open its file and follow it ([Matt Pocock's rules](https://github.com/mattpocock/skills/blob/main/.agents/invocation.md)). Person-only needs two marks: `disable-model-invocation: true` in `SKILL.md` for Claude Code, and `allow_implicit_invocation: false` in [`agents/openai.yaml`](https://learn.chatgpt.com/docs/build-skills) for ChatGPT, which ignored the first one when we tried it.
 
+## Auditing instructions
+
+Follow [correct](../skills/trusted/skill-tools/johnny-mode/playbooks/correct.md) for a repeated error and [no-prose](../skills/trusted/skill-tools/johnny-mode/playbooks/no-prose.md) for context reduction. Keep the task, frozen variants, rubric, traces, blind outputs and grades in ignored scratch space. A text audit does not replace the revision comparison or grant approval.
+
+For binary probes, run `node scripts/no-prose.mjs <scorecard.json>` per task. Set `probes` to ordered names and `threshold` to the minimum median advantage that justifies the full text. Each of nine `runs` has a unique `id`, an `arm` (full, domain or minimal) and a `bits` string with one 1 for each pass and 0 for each miss, in probe order. Mark `isolated`, `transcripts` and `independent` true only after verifying separation, reviewing all reads and confirming blind cross-provider grading. The report flags candidates only when no probe loses passes. Review the evidence before editing.
+
 ## Changing a skill
 
 1. Inspect the failed output, instructions and available trace. Separate a bad test from a missing or misplaced instruction. Before editing, run `node scripts/trials.mjs --snapshot <name>`. Keep the printed hash. The [original](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md#running-and-evaluating-test-cases) stays in `scratch/trials/<name>/versions/<hash>/`.

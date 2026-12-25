@@ -57,4 +57,4 @@ Hai lần sửa đều hỏng. Cả hai lần đã giả định điều gì? Ki
 
 ## Khi một lỗi cứ lặp lại
 
-Nhắc trong chat chỉ giúp được một lần. Nếu lỗi xảy ra hai lần, hãy thay đổi thứ gì đó để nó không thể xảy ra nữa: một bước kiểm tra báo lỗi, hoặc một mẫu có sẵn. Viết thêm luật là cách cuối cùng, vì không có gì ngăn agent bỏ qua luật. ([Thứ tự của Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md#fix-the-environment-with-correct))
+Nếu phải nhắc cùng một lỗi lần thứ hai, hãy [tìm cách ngăn lỗi ngay trong quy trình](improving-agent-work.md).

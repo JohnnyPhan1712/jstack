@@ -2,10 +2,47 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { versionOf } from './trials.mjs';
+import { versionOf, reviewDue } from './trials.mjs';
+import { summarize } from './no-prose.mjs';
+import { syncCatalog } from './sync-catalog.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assess, approvalErrors, dependencyProblems } from './trials.mjs';
+
+test('catalog sync repairs a moved skill without rewriting its description or neighbors', () => {
+  const row = '| planning | [`setup-issues`](skills/trial/planning/setup-issues/SKILL.md) | Track work | Only you | trial | Original |';
+  const other = row.replaceAll('setup-issues', 'other');
+  const locations = [['trusted', 'planning', 'setup-issues']];
+  const result = syncCatalog(row + '\r\n' + other, locations);
+  assert.equal(result, row.replaceAll('trial', 'trusted') + '\r\n' + other);
+  assert.equal(syncCatalog(result, locations), result);
+  assert.throws(() => syncCatalog(row, locations.concat(locations)));
+});
+
+test('review reminders start on the six-month anniversary, including month ends', () => {
+  assert.equal(reviewDue('2023-08-31', '2024-02-28'), false);
+  assert.equal(reviewDue('2023-08-31', '2024-02-29'), true);
+  assert.equal(reviewDue('2024-08-31', '2025-02-28'), true);
+  assert.equal(reviewDue(null), false);
+});
+
+test('instruction audits reject incomplete runs and block cuts on leaks or lost probes', () => {
+  const runs = ['full', 'domain', 'minimal'].flatMap(arm =>
+    [0, 1, 2].map(i => ({ id: arm + i, arm, bits: '11' })));
+  const card = { runs, probes: ['path', 'language'], threshold: 2,
+    isolated: true, transcripts: true, independent: true };
+  assert.equal(summarize(card).groups.domain.candidate, true);
+  for (const key of ['isolated', 'transcripts', 'independent'])
+    assert.equal(summarize({ ...card, [key]: false }).groups.domain.candidate, false);
+  runs[3].bits = '01';
+  const { domain } = summarize(card).groups;
+  assert.equal(domain.median, 2);
+  assert.deepEqual(domain.lost, ['path']);
+  assert.equal(domain.candidate, false);
+  assert.throws(() => summarize({ ...card, runs: runs.slice(1) }));
+  assert.throws(() => summarize({ ...card, runs: runs.map(r => ({ ...r, id: 'x' })) }));
+  assert.throws(() => summarize({ ...card, runs: runs.map(r => ({ ...r, arm: 'full' })) }));
+});
 
 const job = (task) => ({ task, date: '2024-12-25', evidence: 'run ' + task, passed: true, model: 'small', effort: 'low',
   without: 'manual steps', withSkill: 'automated steps', verified: true, benefit: 'win', judge: 'agent' });

@@ -4,7 +4,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 
 - Read [SCOPE.md](SCOPE.md) before proposing or changing anything. If a request conflicts with it, say so and let Johnny decide.
 - To add, test, change, or remove a skill, follow [.agents/managing-skills.md](.agents/managing-skills.md). Only Johnny decides that a skill is needed or trusted.
-- At the start of work, run `node scripts/trials.mjs`. Use trial skills only in [isolated tests](.agents/managing-skills.md#testing-for-trusted). Leave review copies untouched. Bring Johnny only decisions that need him.
+- Start with `node scripts/trials.mjs` and report [reviews due](.agents/managing-skills.md#looking-again-every-six-months). Use trial skills only in [isolated tests](.agents/managing-skills.md#testing-for-trusted). Leave review copies untouched. Bring Johnny only decisions that need him.
 - To commit, branch, push, or undo, follow [.agents/git.md](.agents/git.md).
 - To find, record, or close open work, follow [.agents/issues.md](.agents/issues.md).
 - To write anything in `docs/`, follow [.agents/writing-docs.md](.agents/writing-docs.md).
@@ -14,11 +14,10 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 - Keep each fact in one place and link to it. When a rule changes, edit it; do not keep both versions.
 - Do work that is easy to undo, then show it. Ask before anything hard to undo: deleting, publishing, sending, installing. Decisions that [SCOPE.md](SCOPE.md) and [managing-skills.md](.agents/managing-skills.md) give to Johnny are always asked.
 - After any change, run `node scripts/check.mjs` and fix every error. Before showing Johnny a finished change that adds web links, run it with `--links`.
-- When the same mistake happens twice, add a check that catches it. Write a rule only when no check can ([Lauren Tan's order](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md#fix-the-environment-with-correct)).
+- On the second occurrence, [prevent the mistake](skills/trusted/skill-tools/johnny-mode/playbooks/correct.md). Before cutting uncertain instructions, [test their value](.agents/managing-skills.md#auditing-instructions).
 - To improve how jstack works, start from [.agents/references.md](.agents/references.md).
 - Write an ADR in `.agents/adr/` only when a decision is hard to reverse, would puzzle a later reader, and had real alternatives ([Matt Pocock's test](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/ADR-FORMAT.md)).
-- Update the skill table in [README.md](README.md) whenever a skill enters, leaves, or changes shelf.
-- When you start work here, check each `reviewed_at` and tell Johnny which skills are [due for another look](.agents/managing-skills.md#looking-again-every-six-months).
+- Add or remove [README](README.md) rows on entry or exit. After a move run `node scripts/sync-catalog.mjs --apply`.
 
 ## Where does this go?
 
