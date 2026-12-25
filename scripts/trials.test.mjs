@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { versionOf, reviewDue } from './trials.mjs';
-import { summarize } from './no-prose.mjs';
+import { prepare, summarize } from './no-prose.mjs';
 import { syncCatalog } from './sync-catalog.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,12 +26,36 @@ test('review reminders start on the six-month anniversary, including month ends'
   assert.equal(reviewDue(null), false);
 });
 
+test('audit workspaces exclude parent rules, sibling variants and answer keys', t => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'jstack-test-'));
+  t.after(() => fs.rmSync(temp, { recursive: true }));
+  const input = path.join(temp, 'input');
+  fs.mkdirSync(input);
+  for (const f of ['task.txt', 'full.md', 'domain.md', 'minimal.md', 'answers.txt', 'AGENTS.md'])
+    fs.writeFileSync(path.join(input, f), f);
+  assert.throws(() => prepare(input, input), /Inherited project/);
+  const runs = prepare(input, temp);
+  assert.equal(new Set(runs.map(r => r.dir)).size, 9);
+  for (const { arm, dir } of runs) {
+    assert.deepEqual(fs.readdirSync(dir).sort(), ['AGENTS.md', 'task.txt']);
+    assert.equal(fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf8'), arm + '.md');
+    assert.equal(fs.readFileSync(path.join(dir, 'task.txt'), 'utf8'), 'task.txt');
+  }
+});
+
 test('instruction audits reject incomplete runs and block cuts on leaks or lost probes', () => {
   const runs = ['full', 'domain', 'minimal'].flatMap(arm =>
-    [0, 1, 2].map(i => ({ id: arm + i, arm, bits: '11' })));
+    [0, 1, 2].map(i => ({ id: arm + i, arm, bits: '11', inherited: false, crossRead: false })));
   const card = { runs, probes: ['path', 'language'], threshold: 2,
     isolated: true, transcripts: true, independent: true };
   assert.equal(summarize(card).groups.domain.candidate, true);
+  for (const field of ['inherited', 'crossRead']) {
+    for (const value of [true, undefined]) {
+      const result = summarize({ ...card, runs: [{ ...runs[0], [field]: value }, ...runs.slice(1)] });
+      assert.deepEqual(result.unverified, ['full0']);
+      assert.equal(result.groups.domain.candidate, false);
+    }
+  }
   for (const key of ['isolated', 'transcripts', 'independent'])
     assert.equal(summarize({ ...card, [key]: false }).groups.domain.candidate, false);
   runs[3].bits = '01';

@@ -145,6 +145,10 @@ Follow [correct](../skills/trusted/skill-tools/johnny-mode/playbooks/correct.md)
 
 For binary probes, run `node scripts/no-prose.mjs <scorecard.json>` per task. Set `probes` to ordered names and `threshold` to the minimum median advantage that justifies the full text. Each of nine `runs` has a unique `id`, an `arm` (full, domain or minimal) and a `bits` string with one 1 for each pass and 0 for each miss, in probe order. Mark `isolated`, `transcripts` and `independent` true only after verifying separation, reviewing all reads and confirming blind cross-provider grading. The report flags candidates only when no probe loses passes. Review the evidence before editing.
 
+For a root instruction comparison, put a common `task.txt` and three self-contained variants (`full.md`, `domain.md`, `minimal.md`) in a private input folder. Run `node scripts/no-prose.mjs --prepare <input-dir>`. Keep the printed mapping private. Start a fresh session rooted in each assigned temporary directory with only that directory accessible. The command stages files, not a sandbox or a model. Use identical project fixtures if the task needs them. Do not reuse a parent session that already loaded the source rules.
+
+For each run, inspect initial context and tool reads. Set `inherited` for extra project instructions and `crossRead` for access to history, other runs or grading materials. Set each to false only when verified absent. True or missing flags make the entire comparison exploratory. Keep outputs and traces privately, then follow local cleanup rules for temporary copies.
+
 ## Changing a skill
 
 1. Inspect the failed output, instructions and available trace. Separate a bad test from a missing or misplaced instruction. Before editing, run `node scripts/trials.mjs --snapshot <name>`. Keep the printed hash. The [original](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md#running-and-evaluating-test-cases) stays in `scratch/trials/<name>/versions/<hash>/`.
