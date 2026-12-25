@@ -1,0 +1,9 @@
+#!/bin/sh
+# Local tracking refs only. No network access or publication.
+if upstream=$(git rev-parse --symbolic-full-name '@{upstream}' 2>/dev/null) &&
+   counts=$(git rev-list --left-right --count "HEAD...$upstream"); then
+  set -- $counts
+  printf 'Local comparison with %s: %s ahead, %s behind.\n' "$upstream" "$1" "$2"
+else
+  printf 'Upstream comparison unavailable. Check git status --short --branch.\n'
+fi

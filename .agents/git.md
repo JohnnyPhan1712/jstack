@@ -5,11 +5,17 @@ How changes to jstack are saved, shared, and undone.
 ## Saving work
 
 - **Commit each finished piece on this computer without asking**, unless Johnny said to wait. A commit is easy to undo; a pile of unsaved work is not.
-- **One purpose per commit.** A skill comes in, or leaves, together with its page, its README row, and its mention in `johnny-mode`, because `check.mjs` compares them.
+- **One purpose per commit.** Split pieces that can pass checks and be reverted independently. Keep a skill with its required page, README row and routing. Separate adoption, improvements and later promotion when each step stands alone. Keep unrelated skills in separate commits.
 - **Look at `git status` first, and stage files by name.** Another agent may be working in the same folder. Leave its files alone.
 - **Title: `area: what changed`**, in English, such as `retro: name where its helper skill lives`. The area is a skill, `docs`, `rules`, `scripts`, or `github`. Add a short body when the reason is not obvious. The shape comes from [Matt Pocock's history](https://github.com/mattpocock/skills/commits/main/).
 - **Never skip the commit check** with `--no-verify`. Fix what it reports.
 - **Use a GitHub noreply address** for commits here. Check with `git config user.email`.
+
+## Reporting finished work
+
+After the last change, run `git status --short --branch` and `git log -1 --oneline`. Report the commits made for this task, any remaining edits and the total commits ahead of the upstream branch, including earlier work. A clean tree can still have unpublished commits. The [post-commit hook](../.githooks/post-commit) prints the local comparison on each commit.
+
+When there is no ahead count, distinguish an up-to-date branch from a missing upstream or detached HEAD. Report any behind count separately. Local tracking refs may be stale. Verify remote state when asked about GitHub. Never push just to clear the count.
 
 ## Working apart
 
@@ -18,7 +24,7 @@ The skills folders of all our agents link to the main copy of this repo, so **sw
 ## Sharing
 
 - **Push only when Johnny says so**, each time. First run `node scripts/check.mjs --links`, and show Johnny the list from `git log origin/main..main`.
-- **Johnny's own small changes go straight to `main`.** Everyone else's changes, and large or risky ones, go through a pull request that Johnny reads. Write its text with [`pr`](../skills/trusted/teamwork/pr/SKILL.md).
+- **One review goal per pull request.** Group related commits that Johnny can review together. Separate unrelated goals. Johnny's small, low-risk edits can go directly to `main`. Use a PR for contributions from others, large workflow changes or risky changes. Choose the branch before starting. Write the PR with [`pr`](../skills/trusted/teamwork/pr/SKILL.md).
 - **Merge a pull request as one commit** (squash), then delete its branch.
 - After a push, look at the check on GitHub. If it fails, fixing it comes first.
 
