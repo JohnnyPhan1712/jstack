@@ -13,7 +13,8 @@
   ],
   "changes": [
     "scripts/office/soffice.py: works on Windows, where Python has no AF_UNIX and the installer leaves soffice off PATH",
-    "SKILL.md: only a person can start it, because Claude Code already has a built-in skill for the same job"
+    "SKILL.md: only a person can start it, because Claude Code already has a built-in skill for the same job",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
   ],
   "reviewed_at": "2026-12-24"
 }

@@ -8,7 +8,8 @@
     "Skill: create-verification-skill"
   ],
   "changes": [
-    "Looks in Claude Code's and Antigravity's project skills folders"
+    "Looks in Claude Code's and Antigravity's project skills folders",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
   ],
   "reviewed_at": "2026-12-24"
 }

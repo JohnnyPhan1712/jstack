@@ -13,7 +13,7 @@ How changes to jstack are saved, shared, and undone.
 
 ## Working apart
 
-The skills folders of Claude Code and Antigravity link to the main copy of this repo, so **switching branches there changes the skills in use**. Keep the main copy on `main`. For a branch, use `git worktree add` in a folder outside the repo.
+The skills folders of all our agents link to the main copy of this repo, so **switching branches there changes the skills in use**. Keep the main copy on `main`. For a branch, use `git worktree add` in a folder outside the repo.
 
 ## Sharing
 

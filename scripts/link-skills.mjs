@@ -1,4 +1,4 @@
-// Links every skill in skills/trial and skills/trusted into Claude Code and Antigravity.
+// Links every skill in skills/trial and skills/trusted into Claude Code, Antigravity, and ChatGPT.
 // Shows a preview by default. Run with --apply to make the changes, or --check to fail if out of sync.
 // It never touches a real folder, or a link that points outside this repo.
 import fs from 'node:fs';
@@ -7,9 +7,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const home = (...p) => path.join(os.homedir(), ...p);
+// An agent counts as installed when its "app" folder exists.
+// The ChatGPT desktop app and Codex keep settings in ~/.codex but read skills from ~/.agents/skills.
 const targets = {
-  'Claude Code': path.join(os.homedir(), '.claude', 'skills'),
-  Antigravity: path.join(os.homedir(), '.gemini', 'config', 'skills'),
+  'Claude Code': { app: home('.claude'), dir: home('.claude', 'skills') },
+  Antigravity: { app: home('.gemini', 'config'), dir: home('.gemini', 'config', 'skills') },
+  ChatGPT: { app: home('.codex'), dir: home('.agents', 'skills') },
 };
 const check = process.argv.includes('--check');
 const apply = !check && process.argv.includes('--apply');
@@ -39,8 +43,8 @@ const inRepo = (p) => {
   return r !== '' && !r.startsWith('..') && !path.isAbsolute(r);
 };
 
-for (const [agent, dir] of Object.entries(targets)) {
-  if (!fs.existsSync(path.dirname(dir))) {
+for (const [agent, { app, dir }] of Object.entries(targets)) {
+  if (!fs.existsSync(app)) {
     console.log(`${agent}: not installed, skipped`);
     continue;
   }

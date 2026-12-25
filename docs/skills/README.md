@@ -4,6 +4,18 @@ Chưa biết chọn skill nào thì gõ [`/johnny-mode`](skill-tools/johnny-mode
 
 Muốn gọi thẳng một skill thì gõ `/` và tên của nó, ví dụ `/teach`. Skill nào agent được tự dùng thì trang của skill đó có ghi.
 
+## Gọi skill trong từng agent
+
+Các trang ở đây viết theo kiểu `/tên-skill`. ChatGPT dùng ký hiệu khác ([tài liệu của OpenAI](https://learn.chatgpt.com/docs/build-skills)):
+
+| Bạn đang dùng | Cách gọi |
+|---|---|
+| Claude Code, Antigravity | `/johnny-mode` kèm mục tiêu |
+| App ChatGPT trên máy tính | Gõ `@` rồi chọn `johnny-mode` |
+| Codex (dòng lệnh hoặc trong VS Code) | `$johnny-mode` kèm mục tiêu |
+
+**ChatGPT trên web và điện thoại** không đọc được skill nằm trên máy bạn. Ở đó bạn phải tự tải từng skill lên, và [OpenAI chỉ mở cho một số gói Business, Enterprise, Healthcare và Edu](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+
 ## Lên kế hoạch
 
 - [grilling](planning/grilling.md): hỏi bạn tới khi kế hoạch hết chỗ mơ hồ

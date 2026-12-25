@@ -9,7 +9,7 @@ jstack exists to **understand and control** the skills we use, and to **get bett
 - **Good skills that already exist.** Write a new one only when nothing fits. Others have already solved many of these problems well.
 - **Single skills**, or a small group that needs each other. Never a whole pack: it hides its flow, and packs clash with each other. See [ADR 0001](.agents/adr/0001-single-skills-not-packs.md).
 - **Skills useful across projects.** A project's own skills are installed in that project.
-- **Skills that work in Claude Code and Antigravity**, the agents Johnny uses every week.
+- **Skills that work in the agents Johnny uses:** Claude Code, Antigravity, and ChatGPT (the desktop app and Codex, which share one skills folder).
 - **Skills we may republish.** Each keeps its license and source from the day it is copied in.
 
 ## What does not

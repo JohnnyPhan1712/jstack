@@ -8,7 +8,7 @@ Nó cũng làm được sửa có theo dõi (Track Changes), ghi chú bên lề,
 
 ## Khi nào dùng
 
-Bạn gõ `/docx` khi cần file Word. Claude Code đã có sẵn một skill cho cùng việc này và tự dùng nó, nên bản này có ích nhất trong Antigravity.
+Bạn gõ `/docx` khi cần file Word. Claude Code và ChatGPT trên máy tính đã có sẵn skill cho cùng việc này và tự dùng nó, nên bản này có ích nhất trong Antigravity.
 
 ## Ví dụ
 

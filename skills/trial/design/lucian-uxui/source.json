@@ -10,7 +10,8 @@
   ],
   "changes": [
     "Added disable-model-invocation: true so Lucian elements are only pulled when asked or through johnny-mode",
-    "Adjusted step 3 so the project's visual system or impeccable stays in charge of colors, fonts, radii, and shadows instead of unconditionally preferring Lucian elements"
+    "Adjusted step 3 so the project's visual system or impeccable stays in charge of colors, fonts, radii, and shadows instead of unconditionally preferring Lucian elements",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
   ],
   "reviewed_at": "2026-12-25"
 }

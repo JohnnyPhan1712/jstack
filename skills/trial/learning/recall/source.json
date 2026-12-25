@@ -10,7 +10,8 @@
   ],
   "changes": [
     "Reads Claude Code and Antigravity chat history instead of Cursor's (verified Windows slug case, project memory folder, transcript_full.jsonl, and parent_conversation_id filter); points to johnny-mode's pick-up playbook",
-    "No subagents needed"
+    "No subagents needed",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder; reads local ChatGPT and Codex chat history"
   ],
   "reviewed_at": "2026-12-24"
 }

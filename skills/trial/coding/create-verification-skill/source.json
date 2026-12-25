@@ -8,7 +8,8 @@
     "Skill: maintain-verification-skill"
   ],
   "changes": [
-    "Writes into Claude Code's or Antigravity's project skills folder instead of Cursor's"
+    "Writes into Claude Code's or Antigravity's project skills folder instead of Cursor's",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex project skills folder"
   ],
   "reviewed_at": "2026-12-24"
 }

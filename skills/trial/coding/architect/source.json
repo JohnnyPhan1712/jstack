@@ -6,7 +6,8 @@
   "license": "MIT",
   "needs": [],
   "changes": [
-    "For a large design, the user picks between the two shapes, instead of several agents competing (arena)"
+    "For a large design, the user picks between the two shapes, instead of several agents competing (arena)",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
   ],
   "reviewed_at": "2026-12-24"
 }

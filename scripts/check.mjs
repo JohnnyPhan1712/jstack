@@ -52,6 +52,10 @@ for (const s of skills.values()) {
   if (name !== s.name) fail(where, `is called "${name ?? ''}" inside SKILL.md`);
   if (!/^description:\s*\S/m.test(head)) fail(where, 'SKILL.md has no description');
   s.onlyPerson = /^disable-model-invocation:\s*true\s*$/m.test(head);
+  // ChatGPT ignores the flag above and reads its own file instead.
+  const openai = path.join(s.dir, 'agents', 'openai.yaml');
+  const onlyPersonInChatGPT = fs.existsSync(openai) && /^\s+allow_implicit_invocation:\s*false\s*$/m.test(read(openai));
+  if (s.onlyPerson !== onlyPersonInChatGPT) fail(where, 'SKILL.md and agents/openai.yaml disagree on whether only a person can start it');
   if (!list(s.dir).some((e) => /^licen[sc]e/i.test(e.name))) fail(where, 'has no license file');
 
   try {

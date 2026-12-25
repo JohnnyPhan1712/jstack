@@ -8,7 +8,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 ## Steps
 
-1. Read the `writing-for-agents` skill for the style guide to steering files. It is in the skills folder of the agent you run in: `~/.claude/skills/writing-for-agents/SKILL.md` for Claude Code, `~/.gemini/config/skills/writing-for-agents/SKILL.md` for Antigravity.
+1. Read the `writing-for-agents` skill for the style guide to steering files. It is in the skills folder of the agent you run in: `~/.claude/skills/writing-for-agents/SKILL.md` for Claude Code, `~/.gemini/config/skills/writing-for-agents/SKILL.md` for Antigravity, `~/.agents/skills/writing-for-agents/SKILL.md` for ChatGPT and Codex.
 
 2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
 

@@ -30,6 +30,6 @@ App phải chạy được trên máy bạn. Nếu chưa chạy được, agent 
 
 ## Lưu ý
 
-Nó tạo file ngay trong dự án: `.claude/skills/` cho Claude Code, `.agents/skills/` cho Antigravity.
+Nó tạo file ngay trong dự án: `.claude/skills/` cho Claude Code, `.agents/skills/` cho Antigravity và ChatGPT.
 
 Bản gốc: [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md). Đã đổi chỗ lưu cho hợp với hai agent trên.

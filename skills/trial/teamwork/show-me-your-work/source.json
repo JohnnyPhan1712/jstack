@@ -11,7 +11,8 @@
   ],
   "changes": [
     "Finds this conversation in Claude Code and Antigravity instead of Cursor",
-    "The reviewer can be a fresh agent on any model, and the review is skipped openly when no subagent is allowed"
+    "The reviewer can be a fresh agent on any model, and the review is skipped openly when no subagent is allowed",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; finds this conversation there too"
   ],
   "reviewed_at": "2026-12-24"
 }

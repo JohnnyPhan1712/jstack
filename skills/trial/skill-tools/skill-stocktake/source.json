@@ -12,7 +12,8 @@
     "Only a person can start it, because a full run takes 20 to 30 minutes and uses subagents",
     "Saves results outside the skill folder, so they do not end up in this repo",
     "scan.sh and save-results.sh: work with jq on Windows, where they returned an empty list",
-    "scan.sh and quick-diff.sh: write paths the same way, so Quick Scan no longer sees every skill as new"
+    "scan.sh and quick-diff.sh: write paths the same way, so Quick Scan no longer sees every skill as new",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
   ],
   "reviewed_at": "2026-12-24"
 }

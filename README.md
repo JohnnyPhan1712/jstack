@@ -4,24 +4,24 @@ Agent skills for everyday work, collected by Johnny and shared with others. Most
 
 ## Skills
 
-Type [`/johnny-mode`](skills/trial/skill-tools/johnny-mode/SKILL.md) and your goal. It picks the skills below, does the work, and shows proof. It is based on Lauren Tan's [`poteto-mode`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md). You can also start any skill by its own name.
+Type [`/johnny-mode`](skills/trial/skill-tools/johnny-mode/SKILL.md) and your goal. It picks the skills below, does the work, and shows proof. It is based on Lauren Tan's [`poteto-mode`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md). You can also start any skill by its own name. ChatGPT uses another sign: `@johnny-mode` in the app, `$johnny-mode` in Codex.
 
-Skills in `trial` or `trusted` are ready to use. "Only you" means the agent will not start the skill by itself in Claude Code; `/johnny-mode` counts as you asking.
+Skills in `trial` or `trusted` are ready to use. "Only you" means the agent will not start the skill by itself in Claude Code or ChatGPT; `/johnny-mode` counts as you asking.
 
 | Topic | Skill | Use it when | Who starts it | Shelf | Source |
 |---|---|---|---|---|---|
 | planning | [`grilling`](skills/trial/planning/grilling/SKILL.md) | A plan or idea still has open questions | You or the agent | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md), changed |
-| planning | [`sharpen`](skills/trial/planning/sharpen/SKILL.md) | Your request gets shallow, general answers | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md) |
+| planning | [`sharpen`](skills/trial/planning/sharpen/SKILL.md) | Your request gets shallow, general answers | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md), changed |
 | planning | [`setup-issues`](skills/trial/planning/setup-issues/SKILL.md) | A project needs one place for open work that every agent can read | Only you | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md), changed |
 | documents | [`docx`](skills/trial/documents/docx/SKILL.md) | You need to make, read, or edit a Word file | Only you | trial | [Anthropic](https://github.com/anthropics/skills/tree/main/skills/docx), changed |
 | documents | [`pptx`](skills/trial/documents/pptx/SKILL.md) | You need to make, read, or edit a PowerPoint file | Only you | trial | [Anthropic](https://github.com/anthropics/skills/tree/main/skills/pptx), changed |
 | documents | [`xlsx`](skills/trial/documents/xlsx/SKILL.md) | You need to make, read, or fix a spreadsheet | Only you | trial | [Anthropic](https://github.com/anthropics/skills/tree/main/skills/xlsx), changed |
-| documents | [`unslop`](skills/trial/documents/unslop/SKILL.md) | Writing sounds like a machine wrote it | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md) |
+| documents | [`unslop`](skills/trial/documents/unslop/SKILL.md) | Writing sounds like a machine wrote it | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md), changed |
 | learning | [`how`](skills/trial/learning/how/SKILL.md) | You want to know how something works | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/how/SKILL.md), changed |
-| learning | [`why`](skills/trial/learning/why/SKILL.md) | You want to know why it was made that way | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md) |
+| learning | [`why`](skills/trial/learning/why/SKILL.md) | You want to know why it was made that way | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md), changed |
 | learning | [`teach`](skills/trial/learning/teach/SKILL.md) | You want something explained until you understand it | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/teach/SKILL.md), changed |
 | learning | [`course`](skills/trial/learning/course/SKILL.md) | You want to learn a topic over several sessions in its own folder | Only you | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md), changed |
-| learning | [`reframe`](skills/trial/learning/reframe/SKILL.md) | You do not know the expert words for what you are building | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md) |
+| learning | [`reframe`](skills/trial/learning/reframe/SKILL.md) | You do not know the expert words for what you are building | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md), changed |
 | learning | [`recall`](skills/trial/learning/recall/SKILL.md) | You forgot where your recent work stands | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/recall/SKILL.md), changed |
 | learning | [`ketchup`](skills/trial/learning/ketchup/SKILL.md) | You were away and want to know what changed in this chat | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/ketchup/SKILL.md), changed |
 | coding | [`architect`](skills/trial/coding/architect/SKILL.md) | A change touches several parts, or will be hard to change later | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md), changed |
@@ -30,7 +30,7 @@ Skills in `trial` or `trusted` are ready to use. "Only you" means the agent will
 | coding | [`improve-codebase-architecture`](skills/trial/coding/improve-codebase-architecture/SKILL.md) | A codebase feels tangled and you want to find places worth restructuring | Only you | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md), changed |
 | coding | [`blast-radius`](skills/trial/coding/blast-radius/SKILL.md) | A small change might break something elsewhere | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md), changed |
 | coding | [`two-axis-review`](skills/trial/coding/two-axis-review/SKILL.md) | You finished a change that has a written spec, and want it checked before merging | Only you | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md), changed |
-| coding | [`tdd`](skills/trial/coding/tdd/SKILL.md) | A bug can be caught by a cheap test | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/tdd/SKILL.md) |
+| coding | [`tdd`](skills/trial/coding/tdd/SKILL.md) | A bug can be caught by a cheap test | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/tdd/SKILL.md), changed |
 | coding | [`create-verification-skill`](skills/trial/coding/create-verification-skill/SKILL.md) | A project has no way for agents to test the real app | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md), changed |
 | coding | [`maintain-verification-skill`](skills/trial/coding/maintain-verification-skill/SKILL.md) | The app changed and its testing skill is out of date | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md), changed |
 | coding | [`retro`](skills/trial/coding/retro/SKILL.md) | An agent kept making avoidable mistakes in a session | Only you | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md), changed |
@@ -47,7 +47,7 @@ Skills in `trial` or `trusted` are ready to use. "Only you" means the agent will
 
 ## Using the skills
 
-Read the Vietnamese [guide](docs/guide/README.md) (working habits) and [skill pages](docs/skills/README.md) (one page per skill). To link the skills into Claude Code and Antigravity from a copy of this repo, run `node scripts/link-skills.mjs`, check the preview, then run it again with `--apply`.
+Read the Vietnamese [guide](docs/guide/README.md) (working habits) and [skill pages](docs/skills/README.md) (one page per skill). To link the skills into Claude Code, Antigravity, and ChatGPT (the desktop app and Codex) from a copy of this repo, run `node scripts/link-skills.mjs`, check the preview, then run it again with `--apply`.
 
 ## Suggesting or changing something
 

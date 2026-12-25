@@ -22,4 +22,4 @@ Khi quay lại, bạn có file `decisions.tsv` mở được bằng Excel, và p
 
 Bash để chạy script ghi nhật ký. Phần nhờ agent khác đọc lại chỉ chạy khi agent được phép gọi agent phụ; nếu không, nó sẽ nói là đã bỏ qua.
 
-Bản gốc: [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md). Đã đổi để chạy với Claude Code và Antigravity.
+Bản gốc: [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md). Đã đổi để chạy với Claude Code, Antigravity và ChatGPT.

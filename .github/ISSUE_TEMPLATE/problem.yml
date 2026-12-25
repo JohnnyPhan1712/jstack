@@ -21,6 +21,7 @@ body:
       options:
         - Claude Code
         - Antigravity
+        - ChatGPT or Codex
         - Another one
         - None
     validations:

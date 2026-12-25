@@ -48,14 +48,14 @@ The shelves are adapted from [Matt Pocock's folders](https://github.com/mattpoco
 
 Anyone can suggest a skill. Each suggestion is an [issue](issues.md#a-skill-to-consider) and starts at step 1.
 
-1. **Agent: find, read, and propose in one pass.** Read the skill's `SKILL.md` and every file it points to; never judge from a title or install count alone. Cross-check [SCOPE.md](../SCOPE.md), [rejected.md](rejected.md), existing skills, license, and compatibility with Claude Code and Antigravity. Tell Johnny:
+1. **Agent: find, read, and propose in one pass.** Read the skill's `SKILL.md` and every file it points to; never judge from a title or install count alone. Cross-check [SCOPE.md](../SCOPE.md), [rejected.md](rejected.md), existing skills, license, and compatibility with every agent named there. Tell Johnny:
    - **Needs:** other skills, tools, MCP servers, hooks, scripts, accounts, or API keys.
    - **Without them:** does it stop working, or only lose a part?
    - **Already here?** What is on this computer, and what must be installed.
    - **Verdict and choice:** **needed**, **not needed** (with concrete grounds), or **needs testing** (for overlaps or untested model-ability doubts), plus whether to take needed parts, trim a part, install outside jstack, or skip it.
 
    Install nothing until Johnny chooses.
-2. **Agent: check and test** outside the repo, and report any problems found. See [below](#what-the-agent-checks). Include a quick compatibility check for both Claude Code and Antigravity. When a skill overlaps something here or needs proof against working without it, run a blinded comparison (pilot baseline first, then two-pass swapped A/B judging; see the [skills playbook](../skills/trial/skill-tools/johnny-mode/playbooks/skills.md)) and say which one to keep.
+2. **Agent: check and test** outside the repo, and report any problems found. See [below](#what-the-agent-checks). Include a quick compatibility check for every agent named in [SCOPE.md](../SCOPE.md). When a skill overlaps something here or needs proof against working without it, run a blinded comparison (pilot baseline first, then two-pass swapped A/B judging; see the [skills playbook](../skills/trial/skill-tools/johnny-mode/playbooks/skills.md)) and say which one to keep.
 3. **Johnny: decide.** Only Johnny decides that a skill is needed (would I use it? is it a skill's job at all? — drawn from [Matt Pocock's rejected ideas](https://github.com/mattpocock/skills/tree/main/.out-of-scope)). A yes takes the skill straight to `trial/`. It goes to `review/` only when Johnny asks for that, to read it first. Close its issue with the decision.
 4. **Agent: copy it into its shelf and topic**, with its license and a [`source.json`](#sourcejson). Fix what stops it from working here, and list each fix in `changes`. If the check found a real problem, stop and tell Johnny.
 5. **Agent: explain it and link it.** Write its page in the user's language, following [writing-docs.md](writing-docs.md), so that nobody has to open an English file to use it. Update [johnny-mode](../skills/trial/skill-tools/johnny-mode/SKILL.md) (playbooks or direct-use list, plus `source.json`) and [README.md](../README.md). Then run [`scripts/link-skills.mjs`](../scripts/link-skills.mjs), which shows a preview first. If another copy is already installed, find what depends on it, such as a project's hooks, before replacing it.
@@ -65,7 +65,7 @@ Anyone can suggest a skill. Each suggestion is an [issue](issues.md#a-skill-to-c
 
 Johnny asks for the test, reads the report, and decides. All four must hold:
 
-1. **It runs here**, from start to end, on two jobs like the ones Johnny really does, checked for compatibility on both Claude Code and Antigravity (state clearly anything that could not be run live). Real use counts.
+1. **It runs here**, from start to end, on two jobs like the ones Johnny really does, checked for compatibility on every agent named in [SCOPE.md](../SCOPE.md) (state clearly anything that could not be run live). Real use counts.
 2. **It does what its page says**, and nothing outside that.
 3. **It passes the test for its kind**, below.
 4. **No serious problem is left.** After a fix to the skill, test again.
@@ -123,8 +123,8 @@ At least these. Report anything else that looks wrong.
 - **Safety:** scripts that delete files, send data out, or download and run code. Use [`skill-security`](../skills/trial/skill-tools/skill-security/SKILL.md). Its score alone is not a verdict: normal skills with scripts can score 100, so open each finding and say what it really is.
 - **License:** may we copy, change, and publish it?
 - **Dependencies:** everything it needs is on the list from step 1 and works here. Once the safety check passes, try it, because some needs only show up when it runs.
-- **Compatibility:** works in both Claude Code and Antigravity, with no Cursor-only tools, hardcoded models, or unadapted harness setup commands left behind.
-- **Who can start it:** only a person, or the agent too. A skill only a person can start cannot be called by another skill; the other skill can only open its file and follow it ([Matt Pocock's rules](https://github.com/mattpocock/skills/blob/main/.agents/invocation.md)).
+- **Compatibility:** works in every agent named in [SCOPE.md](../SCOPE.md), with no Cursor-only tools, hardcoded models, or unadapted harness setup commands left behind.
+- **Who can start it:** only a person, or the agent too. A skill only a person can start cannot be called by another skill; the other skill can only open its file and follow it ([Matt Pocock's rules](https://github.com/mattpocock/skills/blob/main/.agents/invocation.md)). Person-only needs two marks: `disable-model-invocation: true` in `SKILL.md` for Claude Code, and `allow_implicit_invocation: false` in [`agents/openai.yaml`](https://learn.chatgpt.com/docs/build-skills) for ChatGPT, which ignored the first one when we tried it.
 
 ## Changing a skill
 

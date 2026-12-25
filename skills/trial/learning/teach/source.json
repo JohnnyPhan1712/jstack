@@ -8,7 +8,8 @@
     "Skills: how, why, unslop"
   ],
   "changes": [
-    "Says where the other skills are; teach in the user's language"
+    "Says where the other skills are; teach in the user's language",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder"
   ],
   "reviewed_at": "2026-12-24"
 }

@@ -30,4 +30,4 @@ Git. Muốn xem được pull request thì cần thêm `gh`.
 
 Nó đọc lịch sử trò chuyện trên máy bạn, và chỉ của dự án đang mở, trừ khi bạn yêu cầu khác.
 
-Bản gốc: [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/recall/SKILL.md). Đã đổi để đọc lịch sử của Claude Code và Antigravity.
+Bản gốc: [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/recall/SKILL.md). Đã đổi để đọc lịch sử của Claude Code, Antigravity và ChatGPT. Với ChatGPT, nó chỉ đọc được các cuộc trò chuyện lưu trên máy (Codex và app máy tính), không đọc được chat trên web.

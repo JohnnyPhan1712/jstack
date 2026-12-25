@@ -69,7 +69,7 @@ If `skills.sh` returns few strong matches, also search GitHub (e.g. `gh search` 
 1. **Check surface signals** — install count (prefer 1K+; cautious under 100), source reputation (`vercel-labs`, `anthropics`, `microsoft`, known authors), and GitHub stars (<100 warrants extra care).
 2. **Read the actual `SKILL.md`** (and any files it points to) from its source repo.
 3. **Cross-check against jstack** before speaking:
-   - `SCOPE.md` (cross-project, single skill or small coupled set, works in Claude Code and Antigravity, republishable license).
+   - `SCOPE.md` (cross-project, single skill or small coupled set, works in the agents it names, republishable license).
    - `.agents/rejected.md` (already turned down, and whether the reason still holds).
    - Existing skills in `skills/` (does it overlap something we already have?).
    - `needs` (other skills, tools, MCP servers, accounts, API keys) and license.
@@ -79,7 +79,7 @@ If `skills.sh` returns few strong matches, also search GitHub (e.g. `gh search` 
 Present the vetted top 1–3 candidates once, in the user's language, with:
 
 1. Skill name, source link, install count/stars, and what it actually does (from reading `SKILL.md`).
-2. `needs`, license, and Claude Code + Antigravity compatibility.
+2. `needs`, license, and compatibility with the agents named in `SCOPE.md`.
 3. Overlap check against skills already in jstack.
 4. One clear verdict per candidate (matching `.agents/managing-skills.md`):
    - **needed** — fits scope, fills a clear gap, ready for Johnny to approve into `trial`.

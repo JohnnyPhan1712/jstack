@@ -10,7 +10,7 @@ You own the goal the user gave you. Pick the playbook, use the skills it needs, 
 
 If there is no goal, ask for one in a single sentence and show three examples from the playbook table.
 
-Other skills are in the skills folder of the agent you run in: `~/.claude/skills/<name>/SKILL.md` for Claude Code, `~/.gemini/config/skills/<name>/SKILL.md` for Antigravity. Most can only be started by a person, so open the file and follow it. If a skill is missing, say so and carry on without it.
+Other skills are in the skills folder of the agent you run in: `~/.claude/skills/<name>/SKILL.md` for Claude Code, `~/.gemini/config/skills/<name>/SKILL.md` for Antigravity, `~/.agents/skills/<name>/SKILL.md` for ChatGPT and Codex. Most can only be started by a person, so open the file and follow it. If a skill is missing, say so and carry on without it.
 
 ## Start
 

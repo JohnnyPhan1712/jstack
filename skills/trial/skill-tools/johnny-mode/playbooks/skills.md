@@ -4,7 +4,7 @@
 
 **Check one for safety:** use **skill-security**. Never run anything from the skill before this. Its score is a starting point: open each finding, then decide.
 
-**Check compatibility before adopting:** confirm the skill works in both Claude Code and Antigravity (paths, slash commands, tools, and subagents, with no Cursor-only or harness-locked leftovers). State clearly anything that could not be run live.
+**Check compatibility before adopting:** confirm the skill works in every agent named in jstack's `SCOPE.md` (paths, slash commands, tools, and subagents, with no Cursor-only or harness-locked leftovers). State clearly anything that could not be run live.
 
 **Take one into jstack:** follow `.agents/managing-skills.md` in the jstack repo.
 

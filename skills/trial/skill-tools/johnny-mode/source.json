@@ -15,7 +15,8 @@
     "Asks before sending, publishing, pushing, or installing, where poteto-mode goes ahead with some of these",
     "No Cursor tools, model choices, or required subagents",
     "Feature playbook step 4 clarifies using impeccable from the start and how to handle a chosen sample versus no sample without a second choosing round",
-    "Added lucian-uxui to feature playbook step 4 and optional inspo/designtaste MCP references under Useful tools outside jstack"
+    "Added lucian-uxui to feature playbook step 4 and optional inspo/designtaste MCP references under Useful tools outside jstack",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder"
   ],
   "reviewed_at": "2026-12-24"
 }

@@ -9,7 +9,8 @@
   ],
   "changes": [
     "For a wide change, offers one fresh agent instead of running arena on several models",
-    "Says where the other skills are"
+    "Says where the other skills are",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder"
   ],
   "reviewed_at": "2026-12-24"
 }

@@ -9,7 +9,8 @@
     "Internet, when you open the report: it loads Tailwind and Mermaid"
   ],
   "changes": [
-    "Says where the other skills are"
+    "Says where the other skills are",
+    "Names the ChatGPT and Codex skills folder"
   ],
   "reviewed_at": "2026-12-24"
 }

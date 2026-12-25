@@ -29,4 +29,4 @@ Dự án đã có skill `verify-<tên app>`.
 - Nó chỉ sửa hướng dẫn, không sửa app. Thấy app hỏng thì nó báo cho bạn.
 - Nó dùng một agent phụ cho mỗi tính năng để đọc code, nên app càng nhiều tính năng càng tốn token.
 
-Bản gốc: [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md). Đã đổi chỗ tìm cho hợp với Claude Code và Antigravity.
+Bản gốc: [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md). Đã đổi chỗ tìm cho hợp với Claude Code, Antigravity và ChatGPT.

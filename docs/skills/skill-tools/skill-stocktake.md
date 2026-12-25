@@ -26,6 +26,6 @@ Bash, Node.js, `jq`, và agent phải được phép gọi agent phụ.
 
 - Xem hết mất khoảng 20 đến 30 phút theo tác giả, và tốn nhiều token.
 - Nó không tự xóa. Bỏ hay gộp skill nào cũng phải hỏi bạn.
-- Nó không xem skill cài trong Antigravity.
+- Nó không xem skill cài trong Antigravity và ChatGPT.
 
 Bản gốc: [ECC](https://github.com/affaan-m/ECC/blob/main/skills/skill-stocktake/SKILL.md). Đã sửa để chạy trên Windows.

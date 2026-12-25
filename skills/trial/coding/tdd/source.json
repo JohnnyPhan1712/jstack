@@ -5,6 +5,8 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [],
-  "changes": [],
+  "changes": [
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
+  ],
   "reviewed_at": "2026-12-24"
 }
