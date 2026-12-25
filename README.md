@@ -41,7 +41,7 @@ Only `trusted` skills are ready for everyday use. Skills in `trial` are for isol
 | teamwork | [`pr`](skills/trusted/teamwork/pr/SKILL.md) | You are ready to write a GitHub pull request description | You or the agent | trusted | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) |
 | skill-tools | [`find-skills`](skills/trial/skill-tools/find-skills/SKILL.md) | You want to know if a skill exists for a job | You or the agent | trial | [Vercel](https://github.com/vercel-labs/skills/tree/main/skills/find-skills), changed |
 | skill-tools | [`skill-security`](skills/trial/skill-tools/skill-security/SKILL.md) | You want to know if a skill is safe | You or the agent | trial | [Superagent](https://github.com/superagent-ai/skills/tree/main/skills/skill-security) |
-| skill-tools | [`writing-for-agents`](skills/trial/skill-tools/writing-for-agents/SKILL.md) | You write or change a skill or an `AGENTS.md` | You or the agent | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) |
+| skill-tools | [`writing-for-agents`](skills/trusted/skill-tools/writing-for-agents/SKILL.md) | You write or change a skill or an `AGENTS.md` | You or the agent | trusted | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) |
 | skill-tools | [`skill-stocktake`](skills/trial/skill-tools/skill-stocktake/SKILL.md) | You want to find skills that overlap or are out of date | Only you | trial | [ECC](https://github.com/affaan-m/ECC/blob/main/skills/skill-stocktake/SKILL.md), changed |
 
 ## Using the skills

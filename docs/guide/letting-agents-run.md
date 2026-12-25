@@ -10,6 +10,8 @@ một việc, bạn ngồi xem  →  một việc, agent tự chạy  →  nhi�
 
 ## Trước khi để agent chạy một mình
 
+Khi viết `AGENTS.md`, bạn có thể dùng [writing-for-agents](../skills/skill-tools/writing-for-agents.md) để làm rõ việc nào cần bạn duyệt và cách kiểm tra khi làm xong.
+
 Cả bốn điều phải đúng:
 
 - [ ] Bạn đã tự làm loại việc này một lần, hoặc đã xem agent làm, nên biết thế nào là tốt.

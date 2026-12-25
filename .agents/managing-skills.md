@@ -136,7 +136,7 @@ At least these. Report anything else that looks wrong.
 Change the copy in jstack, never the original's installed files. Add a line to `changes` in its `source.json`. Edits to the change log, review date or approval alone preserve the tested version. For other changes to a trusted skill, return it to trial, remove its old `trust` record and repeat [testing](#testing-for-trusted). Check dependent skills before moving it.
 
 - **Keep personal settings in one section**, so an update does not overwrite them ([Rajiv Pant](https://rajiv.com/blog/2026/03/23/managing-ai-agent-skills-at-scale-three-repo-architecture/)).
-- **Write short.** Say what to do, not only what to avoid. Delete a sentence if the agent would do it anyway. When trusted, follow [`writing-for-agents`](../skills/trial/skill-tools/writing-for-agents/SKILL.md).
+- **Write short.** Say what to do, not only what to avoid. Delete a sentence if the agent would do it anyway. Follow [`writing-for-agents`](../skills/trusted/skill-tools/writing-for-agents/SKILL.md).
 - **One odd session is not a reason** to change a skill ([Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md#capture-a-sessions-lessons-with-reflect)).
 
 ## Taking a new version of the original
