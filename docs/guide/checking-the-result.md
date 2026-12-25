@@ -4,6 +4,8 @@
 
 ## Chọn bằng chứng hợp với việc
 
+Khi sửa lỗi, dùng [how](../skills/learning/how.md) để lần theo luồng xử lý, rồi dùng [tdd](../skills/coding/tdd.md) để xác nhận bài kiểm tra bắt được lỗi trước khi sửa. Khi gửi thay đổi để duyệt, [pr](../skills/teamwork/pr.md) giúp trình bày kết quả trước và sau cùng rủi ro nếu gộp mã.
+
 | Việc | Bằng chứng yếu | Bằng chứng tốt |
 |---|---|---|
 | App | "Chạy build được", "test qua hết" | Màn hình hoặc lệnh vừa sửa được dùng thật, kèm ảnh chụp hoặc kết quả in ra |

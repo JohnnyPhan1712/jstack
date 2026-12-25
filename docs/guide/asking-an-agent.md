@@ -51,6 +51,8 @@ Xong nghĩa là mỗi việc có một người phụ trách và một ngày, kh
 
 ## Khi chính bạn cũng chưa chắc
 
+Nếu cần làm rõ quyết định, dùng [grilling](../skills/planning/grilling.md). Nếu người khác có thông tin bạn cần, dùng [to-questionnaire](../skills/teamwork/to-questionnaire.md) để soạn câu hỏi gửi họ. Khi đã rõ mục tiêu, [sharpen](../skills/planning/sharpen.md) giúp viết lại yêu cầu để kiểm chứng được kết quả.
+
 | Tình huống | Nói |
 |---|---|
 | Bạn chưa tả rõ được điều mình muốn | "Hãy phỏng vấn tôi trước khi đề xuất. Mỗi lần chỉ hỏi một lượt câu hỏi." |

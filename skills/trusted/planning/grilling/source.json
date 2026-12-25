@@ -1,0 +1,20 @@
+{
+  "repo": "https://github.com/mattpocock/skills",
+  "path": "skills/productivity/grilling",
+  "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [],
+  "changes": [
+    "The agent looks facts up itself, instead of always starting a subagent"
+  ],
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "c7a04ed94825480161575b7e34b1fe834da2574a1bb53a4a4c320b425251c49c",
+    "kind": "better",
+    "jobs": 2,
+    "outcome": "improved",
+    "summary": "Two first-round interviews added recommendations and separated initial decisions from later details.",
+    "approved_at": "2026-12-26"
+  }
+}

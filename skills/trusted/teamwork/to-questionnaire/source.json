@@ -1,0 +1,18 @@
+{
+  "repo": "https://github.com/mattpocock/skills",
+  "path": "skills/productivity/to-questionnaire",
+  "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [],
+  "changes": [],
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "bf831f223d1a506f780b0e77dee603854f08a728dba4f245e2819b226b961c1a",
+    "kind": "better",
+    "jobs": 2,
+    "outcome": "improved",
+    "summary": "Two questionnaires included answer spaces, deadlines and the decisions the recipient could resolve.",
+    "approved_at": "2026-12-26"
+  }
+}

@@ -9,5 +9,13 @@
     "Neutral wording for the subagent step; answer in the user's language",
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
   ],
-  "reviewed_at": "2026-12-24"
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "86d796a5fde2030535570048b4662a3e47884adc8066011a2c01a41ebbf63dd4",
+    "kind": "better",
+    "jobs": 2,
+    "outcome": "improved",
+    "summary": "Two supplied call flows were explained correctly, with clearer ownership of validation in one.",
+    "approved_at": "2026-12-26"
+  }
 }

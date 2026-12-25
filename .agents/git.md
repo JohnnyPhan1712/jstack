@@ -18,7 +18,7 @@ The skills folders of all our agents link to the main copy of this repo, so **sw
 ## Sharing
 
 - **Push only when Johnny says so**, each time. First run `node scripts/check.mjs --links`, and show Johnny the list from `git log origin/main..main`.
-- **Johnny's own small changes go straight to `main`.** Everyone else's changes, and large or risky ones, go through a pull request that Johnny reads. Write its text with [`pr`](../skills/trial/teamwork/pr/SKILL.md).
+- **Johnny's own small changes go straight to `main`.** Everyone else's changes, and large or risky ones, go through a pull request that Johnny reads. Write its text with [`pr`](../skills/trusted/teamwork/pr/SKILL.md).
 - **Merge a pull request as one commit** (squash), then delete its branch.
 - After a push, look at the check on GitHub. If it fails, fixing it comes first.
 
