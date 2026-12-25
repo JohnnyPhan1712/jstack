@@ -9,6 +9,7 @@
     "gh for GitHub, or glab for GitLab, signed in. Local markdown needs neither"
   ],
   "changes": [
+    "Resolve the rules path before drafting. Only propose open backlog entries when migration is in scope.",
     "Renamed, because the original name is about Matt's whole pack",
     "Sets up issues only; the glossary and decision records are left to domain-modeling",
     "Always offers the five state labels; the original does so only when its triage skill is installed",

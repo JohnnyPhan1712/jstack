@@ -32,7 +32,7 @@ Mỗi dự án có danh sách việc riêng. Ví dụ, dự án A có thể dùn
 /setup-issues Dự án này để việc ở GitHub. Chuyển luôn các việc trong TODO.md.
 ```
 
-Agent xem dự án, hỏi vài câu, cho bạn xem bản nháp rồi mới tạo.
+Agent xem dự án rồi đưa bản nháp để bạn duyệt. Bản nháp ghi riêng nơi đặt quy tắc cho agent và nơi lưu issue. Nếu bạn muốn chuyển việc cũ, agent chỉ đề xuất việc chưa xong và chỉ ra nguồn của từng việc.
 
 ## Cần có sẵn
 

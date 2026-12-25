@@ -21,7 +21,7 @@ Read whatever exists; don't assume:
 - `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist? Do they already say where work is tracked, or where rules for agents live?
 - `docs/agents/`, or the folder the repo uses for agent rules: does this skill's prior output already exist?
 - `.scratch/`: a sign that local markdown issues are already in use.
-- `TODO` files, backlogs, or plans: open work that could move to the tracker.
+- Identify unfinished tasks in TODOs, backlogs and plans. Cite the open entry for each proposed ticket. Exclude completed items and standing instructions such as build steps. Ask about ambiguous entries before treating them as work.
 - The labels and open issues the tracker already has.
 
 ## 2. Present findings and ask
@@ -39,9 +39,11 @@ A GitHub or GitLab tracker needs a reachable repo. If no `git remote` points at 
 
 **Keep the default labels?** (recommended: **yes**) They are `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. Only if the user says no, usually because the tracker already uses other names, collect the names to use instead of creating duplicates.
 
-**Move the open work you found?** Only if step 1 found some. Show the list of issues you would create.
+**Move existing work?** Only offer migration for confirmed open entries. If the user wants existing work left in place, skip migration entirely.
 
 ## 3. Show the draft
+
+Resolve the rules path before drafting. Reuse the existing tracker rules file, otherwise put `issue-tracker.md` in the project’s agent rules folder (default `docs/agents/`). Use that path in both the draft and the pointer. Local `.scratch/` holds tickets and specs only.
 
 Show the user, and let them edit before you write:
 
@@ -53,7 +55,7 @@ Creating labels and issues is seen by everyone who can open the repo, so it need
 
 ## 4. Write
 
-**The rules file** goes in `docs/agents/issue-tracker.md`. If the repo already keeps agent rules in another folder, put it there. Start from the template and cut what this repo will not use:
+**The rules file** goes at the approved path from step 3. Start from the template and cut what this repo will not use:
 
 - [issue-tracker-github.md](./issue-tracker-github.md)
 - [issue-tracker-gitlab.md](./issue-tracker-gitlab.md)
@@ -70,7 +72,7 @@ If that file already lists where rules live, add a line there. Otherwise add thi
 ```markdown
 ## Issue tracker
 
-[one-line summary of where issues are tracked]. See `docs/agents/issue-tracker.md`.
+[one-line summary of where issues are tracked]. See `<resolved rules path>`.
 ```
 
 Don't overwrite user edits to the surrounding sections.
