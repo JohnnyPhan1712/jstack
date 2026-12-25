@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { approvalErrors, dependencyProblems, skillNames, versionOf } from './trials.mjs';
 
 const args = process.argv.slice(2);
 const checkWeb = args.includes('--links');
@@ -70,16 +71,18 @@ for (const s of skills.values()) {
   if (!realDate(o.copied_at)) fail(where, 'source.json has no valid "copied_at" date');
   for (const k of ['needs', 'changes']) if (!Array.isArray(o[k])) fail(where, `source.json needs a "${k}" list`);
   if (s.shelf !== 'review' && !realDate(o.reviewed_at)) fail(where, 'is in use but has no "reviewed_at" date');
+  if (s.shelf === 'trusted') {
+    for (const problem of approvalErrors(o.trust, versionOf(s.dir))) fail(where, problem);
+    for (const problem of dependencyProblems(o.needs ?? [], skills)) fail(where, problem);
+  } else if (o.trust != null) fail(where, 'only a trusted skill can carry an approval');
   if (realDate(o.reviewed_at) && new Date(o.reviewed_at) < sixMonthsAgo) notes.push(`${s.name} is due for another look (last: ${o.reviewed_at})`);
 }
 
 for (const s of skills.values()) {
-  for (const need of s.source?.needs ?? []) {
-    for (const n of need.match(/^Skills?:\s*(.+)$/)?.[1].split(',').map((x) => x.trim()) ?? []) {
-      const other = skills.get(n);
-      if (!other) fail(rel(s.dir), `needs the skill "${n}", which is not in jstack`);
-      else if (s.shelf !== 'review' && other.shelf === 'review') fail(rel(s.dir), `needs "${n}", which is still in review`);
-    }
+  for (const n of skillNames(s.source?.needs)) {
+    const other = skills.get(n);
+    if (!other) fail(rel(s.dir), `needs the skill "${n}", which is not in jstack`);
+    else if (s.shelf !== 'review' && other.shelf === 'review') fail(rel(s.dir), `needs "${n}", which is still in review`);
   }
   // Slipped through twice while adapting skills by hand.
   if (s.source?.repo === 'https://github.com/cursor/plugins' && s.shelf !== 'review')
@@ -123,9 +126,7 @@ if (mainSkill) {
     if (!jmUsed.has(s.name) && !jmDirect.has(s.name))
       fail(rel(mainSkill.dir), `${s.name} is in ${s.shelf} but not mentioned in ${MAIN} (playbooks or Direct-use skills)`);
   }
-  const jmNeeds = new Set(
-    (mainSkill.source?.needs ?? []).flatMap((n) => n.match(/^Skills?:\s*(.+)$/)?.[1].split(',').map((x) => x.trim()) ?? []),
-  );
+  const jmNeeds = new Set(skillNames(mainSkill.source?.needs));
   for (const n of jmUsed)
     if (!jmNeeds.has(n)) fail(`${rel(mainSkill.dir)}/source.json`, `needs is missing "${n}", which is used in ${MAIN}`);
   for (const n of jmNeeds)

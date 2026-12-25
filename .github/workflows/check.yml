@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Test trial and approval rules
+        run: node --test scripts/trials.test.mjs
       - name: Run repo checks
         if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
         run: node scripts/check.mjs

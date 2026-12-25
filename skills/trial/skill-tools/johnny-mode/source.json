@@ -5,7 +5,7 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Skills: architect, blast-radius, codebase-design, course, create-verification-skill, docx, domain-modeling, find-skills, grilling, handoff, how, impeccable, improve-codebase-architecture, ketchup, lucian-uxui, maintain-verification-skill, pptx, pr, recall, reframe, retro, show-me-your-work, skill-security, skill-stocktake, tdd, teach, to-questionnaire, two-axis-review, unslop, why, writing-for-agents, xlsx",
+    "Optional skills: architect, blast-radius, codebase-design, course, create-verification-skill, docx, domain-modeling, find-skills, grilling, handoff, how, impeccable, improve-codebase-architecture, ketchup, lucian-uxui, maintain-verification-skill, pptx, pr, recall, reframe, retro, show-me-your-work, skill-security, skill-stocktake, tdd, teach, to-questionnaire, two-axis-review, unslop, why, writing-for-agents, xlsx",
     "Optional, outside jstack: agent-reach",
     "Optional MCP servers, outside jstack: inspo (InspoMCP), designtaste (DesignTaste MCP)"
   ],
@@ -16,7 +16,8 @@
     "No Cursor tools, model choices, or required subagents",
     "Feature playbook step 4 clarifies using impeccable from the start and how to handle a chosen sample versus no sample without a second choosing round",
     "Added lucian-uxui to feature playbook step 4 and optional inspo/designtaste MCP references under Useful tools outside jstack",
-    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder"
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder",
+    "Record active trials during real work, distinguish optional playbook helpers from required skills, and replay UI tasks at two widths before showing working previews"
   ],
   "reviewed_at": "2026-12-24"
 }

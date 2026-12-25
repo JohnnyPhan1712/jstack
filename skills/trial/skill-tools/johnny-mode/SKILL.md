@@ -80,4 +80,6 @@ Work alone by default. Use another agent only when the user or your setup allows
 
 ## The reply
 
+When this skill resolves to a jstack checkout with an active trial, follow its [trial procedure](../../../../.agents/managing-skills.md#testing-for-trusted) for the skills actually used, including this one. Record only anonymous evidence in that checkout if writable. Otherwise give a brief handoff. Skip this step for standalone copies.
+
 Use the user's language and plain words. Lead with what changed or what you found. Then the proof, what you did not check, and any decision left for the user. Name each skill you used and what it changed. Mark a guess as a guess.

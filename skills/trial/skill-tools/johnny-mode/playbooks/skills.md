@@ -12,7 +12,7 @@
 
 **Look for skills that overlap or are out of date:** suggest **skill-stocktake** and let the user start it. It takes 20 to 30 minutes.
 
-**Test whether one really helps.** Only when the user asks. First agree with the user what the skill is for, because each kind has its own test:
+**Test whether one really helps.** In jstack, follow the [trial procedure](../../../../../.agents/managing-skills.md#testing-for-trusted). Use the agreed goal for the skill or batch. Elsewhere, agree on the goal before testing. Each kind has its own test:
 
 - **Better results**, such as fewer bugs or a safer check: run the comparison below.
 - **Easier work**, such as less to remember, type, or repeat: use the real-use check below.
@@ -24,13 +24,13 @@
 3. Run a one-shot unassisted pilot baseline first. If working without the skill already hits the ceiling, raise the task's difficulty before running the full trial.
 4. Run each task in fresh sessions, some with the skill and some without. Same task, same model. At least two of each. Do not mention a test. Save the exact prompts with the results.
 5. Confirm from the record of each run that the skill was read when it should be, and not read when it should not.
-6. Check facts first: does it work, is it right, how long did it take. Give the results, unmarked, to an agent that ran none of them, and judge across two passes with swapped A/B order (if the verdict flips when order swaps, count it as a tie). Watch for verbosity bias. For matters of taste or prose, let the user choose, also unmarked.
+6. Check facts first: does it work, is it right, how long did it take. Keep failed runs in the score. Give the results, unmarked, to an agent that ran none of them, and judge across two passes with swapped A/B order (if the verdict flips when order swaps, count it as a tie). Watch for verbosity bias. Only show the user working, unmarked options for taste or prose. Keep the originals and score any repairs separately.
 7. Read every result yourself. If the difference is no bigger than between two runs of the same kind, say it is not proven. Not proven is not the same as useless.
 
 **Real-use check, for easier work.**
 
 1. Use the skill on about three real jobs, as they come up. Do not invent jobs for it.
-2. After each one, note the date, the job, what the user had to repeat or correct, and what the user says about it. Do not mark a use as good yourself.
+2. After each one, record the date, job, proof, repeats or corrections, and any feedback already given. Leave missing feedback open for the final review. Silence never counts as approval.
 3. If the user also wants a comparison, give the side without the skill the short request they would normally type, not a carefully written one. Count how much they had to add or repeat.
 4. After about three uses, show the notes and ask whether they want to keep using it.
 

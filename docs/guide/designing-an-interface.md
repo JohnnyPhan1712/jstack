@@ -20,20 +20,26 @@ Chốt vẻ ngoài trước khi dựng bản chính. Bạn không cần rành th
 
 1. **Nói rõ sản phẩm và cảm giác muốn có:** ai dùng, họ cần làm gì đầu tiên, và kiểu cảm giác nào là "sai ý".
 2. **Để agent tự tìm tham khảo và đưa hai hoặc ba hướng khác hẳn nhau** (dùng nội dung thật hoặc mẫu gắn nhãn rõ). Bạn chỉ cần nhìn và chọn một lần trước khi dựng bản thật.
-3. **Xem trang đang chạy**, cả trên máy tính lẫn điện thoại. Xem thêm [cách kiểm tra kết quả](checking-the-result.md).
+3. **Xem các bản đã được [thử trực tiếp](#trước-khi-bạn-duyệt)** rồi chọn theo cảm giác và cách dùng.
 4. **Ưng rồi thì lưu phong cách vào `DESIGN.md`** của dự án, từ trang đã dựng xong. Các trang sau làm theo file đó.
 
 ### Cách 2: Đã chọn sẵn một mẫu
 
 1. **Chọn một mẫu chính.** Mẫu khác chỉ góp đúng một điểm (như một hiệu ứng hoặc bảng giá), và nói rõ điểm nào. Trộn nhiều mẫu ngang nhau thì trang dễ rời rạc.
 2. **Bảo agent nói lại nó sẽ lấy gì từ mẫu:** màu, chữ, bố cục, và thứ người xem thấy đầu tiên. Bạn gật đầu rồi nó mới làm.
-3. **Xem trang đang chạy** trên máy tính và điện thoại, rồi lưu lại vào `DESIGN.md` khi đã ưng.
+3. **Xem bản đã được [thử trực tiếp](#trước-khi-bạn-duyệt)** rồi lưu lại vào `DESIGN.md` khi đã ưng.
 
 ```text
 Làm trang chủ cho web học tiếng Anh, để người mới bấm vào học thử.
 Tôi chưa chọn mẫu sẵn: hãy tự tìm tham khảo phù hợp, đề xuất 2 đến 3 hướng khác hẳn nhau rồi chờ tôi chọn một hướng trước khi dựng bản thật.
 Xong nghĩa là trang mở được trên máy tính và điện thoại. Cho tôi xem ảnh cả hai.
 ```
+
+## Trước khi bạn duyệt
+
+Agent [thử việc chính trong trang đang chạy](checking-the-result.md) ở cả chiều rộng máy tính và điện thoại. Ví dụ, khi chạm vào một câu sai, phần nhận xét phải hiện ngay trong tầm nhìn. Agent thử cả bàn phím, nhập sai, sửa lần hai và đặt lại nếu có, rồi kiểm tra lỗi trình duyệt và tràn ngang.
+
+Bạn nhận ảnh hoặc bản chạy được, kèm phần chưa kiểm tra. Khi so sánh theo gu, agent ẩn tên công cụ, giữ bản gốc để chấm và ghi rõ bản nào đã sửa. Bạn chỉ cần chọn hướng hợp nhất hoặc nói các bản ngang nhau. Chọn một giao diện không đồng nghĩa với duyệt mọi công cụ đã dùng.
 
 ## Hiệu ứng
 

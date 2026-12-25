@@ -59,13 +59,22 @@ Anyone can suggest a skill. Each suggestion is an [issue](issues.md#a-skill-to-c
 3. **Johnny: decide.** Only Johnny decides that a skill is needed (would I use it? is it a skill's job at all? — drawn from [Matt Pocock's rejected ideas](https://github.com/mattpocock/skills/tree/main/.out-of-scope)). A yes takes the skill straight to `trial/`. It goes to `review/` only when Johnny asks for that, to read it first. Close its issue with the decision.
 4. **Agent: copy it into its shelf and topic**, with its license and a [`source.json`](#sourcejson). Fix what stops it from working here, and list each fix in `changes`. If the check found a real problem, stop and tell Johnny.
 5. **Agent: explain it and link it.** Write its page in the user's language, following [writing-docs.md](writing-docs.md), so that nobody has to open an English file to use it. Update [johnny-mode](../skills/trial/skill-tools/johnny-mode/SKILL.md) (playbooks or direct-use list, plus `source.json`) and [README.md](../README.md). Then run [`scripts/link-skills.mjs`](../scripts/link-skills.mjs), which shows a preview first. If another copy is already installed, find what depends on it, such as a project's hooks, before replacing it.
-6. **Move it to `trusted/`** once it passes [the test](#testing-for-trusted) and Johnny says yes to the report. Then link its page from each guide page it helps with.
+6. **Start the [trial](#testing-for-trusted)** and collect evidence as the skill is used.
 
 ## Testing for trusted
 
-Johnny asks for the test, reads the report, and decides. All four must hold:
+The agent owns the evidence. Johnny decides what becomes trusted. A request to test a workflow covers its skills together. Set each goal from the request or the skill page before seeing results. Ask once for the batch only if the intended benefit is unclear. [Permission limits](../AGENTS.md) still apply.
 
-1. **It runs here**, from start to end, on two jobs like the ones Johnny really does, checked for compatibility on every agent named in [SCOPE.md](../SCOPE.md) (state clearly anything that could not be run live). Real use counts.
+1. **Start or resume.** Run `node scripts/trials.mjs` for the board, or add skill names for details. For each new trial run `node scripts/trials.mjs --start <name> better|easier "<goal and pass criteria>"` with one kind. The [script](../scripts/trials.mjs) creates `scratch/trials/<name>/trial.json` and refuses to overwrite it. Keep raw evidence alongside it. After an edit, archive the previous record there and start again.
+2. **Collect while working.** After a relevant job, update the record. Reuse a run across checks. Count a job once even across devices, retries and sessions. Keep a workflow's results separate from proof of each skill's contribution. Record only what actually ran. Never copy private project data into jstack.
+3. **Check the result.** Run the [test for its kind](#evidence) and all four checks below. Reproduce failures, keep originals, fix in a copy where allowed and rerun. Report serious problems right away. If a check is unavailable, record the gap and finish the other checks.
+4. **Summarize.** Run the board again. `unstarted` means no record, `collecting` means evidence is missing, `blocked` means a problem needs work, and `ready` means ready for Johnny to review. These are progress labels inside `trial`. The board checks recorded evidence, never decides trust or moves files.
+
+### Evidence
+
+All four must hold:
+
+1. **It runs here** on two different representative jobs, start to finish. Check every agent in [SCOPE.md](../SCOPE.md). Record `live` or `static` for each and disclose the limits. In a clean copy, try the candidate with only trusted helpers available. Record what worked in `group`. A missing required skill blocks review. For optional helpers, check the fallback and name the unavailable features.
 2. **It does what its page says**, and nothing outside that.
 3. **It passes the test for its kind**, below.
 4. **No serious problem is left.** After a fix to the skill, test again.
@@ -75,18 +84,22 @@ Johnny asks for the test, reads the report, and decides. All four must hold:
 | **Better results** | `tdd`, `retro`, `skill-security` | It beats working without it in a blinded comparison, on a task hard enough to show a difference |
 | **Easier work** | `johnny-mode`, `handoff`, `grilling`, `sharpen` | Johnny has used it on about three real jobs, it did them right with little repeating, and Johnny wants to keep using it |
 
-The agent proposes the kind and Johnny confirms it before the test, never after seeing the result. If a skill fits both, choose by what Johnny mainly wants from it. The split and the number three are our own choices.
+Choose the main benefit if both apply. Our board uses three real jobs for easier work. Those jobs also count toward the first check.
 
-- **Better results:** the agent runs the comparison. The steps are in the [skills playbook](../skills/trial/skill-tools/johnny-mode/playbooks/skills.md), a short form of [Lauren Tan's Eval playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md).
-- **Easier work:** no comparison is required. After each real use, the agent notes the date, the job, what Johnny had to repeat or correct, and Johnny's own verdict. Only Johnny can say that a use went well.
+- **Better results** (`better`): follow the [skills playbook](../skills/trial/skill-tools/johnny-mode/playbooks/skills.md), adapted from [Lauren Tan's Eval playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md). Record the pilot, the minimum number of pairs per task, verified skill use, independent judging, both verdicts (`win`, `tie`, `loss`), whether the difference exceeds run variation, and the evidence. Only ask Johnny about taste, with labels hidden and technical faults already checked.
+- **Easier work** (`easier`): collect real uses as they arise. Leave Johnny's missing feedback for the final review. Only Johnny can confirm that the effort was low enough to keep using it.
 
-Keep raw results and notes in `scratch/trials/<skill>/`, without private details in anything that leaves it.
+Use one entry in `jobs` per task with `date` (YYYY-MM-DD), `task`, `evidence`, `passed` (technical checks), `real`, `repeats` (what Johnny had to repeat or correct, or "none") and any actual `verdict`. Do not count a rehearsal as real use. For `scope` and `group` also set `passed` and `evidence`. Each `evidence` value names a nonempty file relative to `scratch/trials/`. Verify its contents yourself. List unresolved serious problems in `issues`.
 
-The report gives one of three results, with the evidence and what was not tested:
+### Final review
 
-- **trusted**
-- **stay in trial**, and what is missing. A tie lands here.
-- **remove**, when it does worse than working without it, has a serious problem that cannot be fixed, or Johnny does not want it
+Send one short report for the batch. Give the recommendation, proof, limitations, and only the decisions Johnny must make. For a workflow, show what works on its own and list each skill separately.
+
+- **Recommend trusted** only when ready. Show real-use notes for Johnny to confirm or unmarked choices for taste. A design choice alone never approves a skill.
+- **Stay in trial** on a tie or missing proof. State what the agent will collect next. No routine approval needed.
+- **Recommend removal** if it does worse, cannot be fixed, or Johnny no longer wants it. Wait for his decision.
+
+After Johnny explicitly approves the tested version, add the [approval record](#sourcejson), move the skill, update README and all links, and link its page from the relevant guides. Preview the [skill links](../scripts/link-skills.mjs) before applying permitted changes. Run `node scripts/check.mjs` and `node scripts/link-skills.mjs --check`. Publishing is a separate decision.
 
 ## source.json
 
@@ -106,9 +119,10 @@ One file beside each `SKILL.md`, so the record moves with the skill.
 ```
 
 - `commit` is the exact version, never "latest". It lets us compare when both sides have changed.
-- `needs` is the list from step 2.
+- `needs` lists required skills as `Skills: a, b`. Use `Optional skills: c, d` only for helpers with a working fallback. List external requirements separately.
 - `changes` has one line for each thing we changed.
 - `reviewed_at` is the date of the last check, `YYYY-MM-DD`. It stays `null` until the first one.
+- Only a trusted skill has `trust`. Copy `version` and `kind` from the trial record, add `jobs` (distinct qualifying count), `outcome` (`blind-win` for better or `keep` for easier), a public-safe evidence `summary`, and Johnny's explicit `approved_at` date. The [checker](../scripts/check.mjs) checks the record against the skill contents. It cannot authenticate a conversation. Keep the actual decision privately with the evidence.
 
 Based on [Rajiv Pant's record](https://rajiv.com/blog/2026/03/23/managing-ai-agent-skills-at-scale-three-repo-architecture/). `license`, `changes`, and `reviewed_at` are our additions.
 
@@ -128,7 +142,7 @@ At least these. Report anything else that looks wrong.
 
 ## Changing a skill
 
-Change the copy in jstack, never the original's installed files. Add a line to `changes` in its `source.json`.
+Change the copy in jstack, never the original's installed files. Add a line to `changes` in its `source.json`. For a changed trusted skill, return it to trial, remove its old `trust` record and repeat [testing](#testing-for-trusted). Check dependent skills before moving it.
 
 - **Keep personal settings in one section**, so an update does not overwrite them ([Rajiv Pant](https://rajiv.com/blog/2026/03/23/managing-ai-agent-skills-at-scale-three-repo-architecture/)).
 - **Write short.** Say what to do, not only what to avoid. Delete a sentence if the agent would do it anyway. Follow [`writing-for-agents`](../skills/trial/skill-tools/writing-for-agents/SKILL.md).
@@ -150,7 +164,7 @@ Adapted from [awesome-copilot's six-month re-review](https://github.com/github/a
 
 ## When a trusted skill causes trouble
 
-Move it back to `trial/`, tell Johnny what happened, and fix or remove it.
+Tell Johnny what happened and follow the [change procedure](#changing-a-skill) to return it to trial. Fix it or propose removal.
 
 ## Removing a skill
 
