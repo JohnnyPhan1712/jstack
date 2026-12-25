@@ -43,6 +43,12 @@ Give your real judgment. Say no, or that something is not worth doing, when that
 - **One writer per file.** Work done at the same time must not touch the same files.
 - **Second time, build a check.** A mistake that happens twice gets a test or a script, not another reminder.
 
+## Johnny's agent preferences
+
+Prefer Codex or Claude Code for original work and refining jstack. Use their approved results as references for Antigravity. Stay in the current agent unless asked to switch. Never require a second agent to finish a task.
+
+On Antigravity, turn an available reference into observable checks for the task, compare your result against them, fix gaps and rerun. Follow the user's choices and project constraints first. Without a reference, use the brief and project checks. Report any unverified comparison.
+
 ## Playbooks
 
 Read the matching file in `playbooks/` before you start. When a goal needs two, run them in order.
@@ -51,7 +57,7 @@ Read the matching file in `playbooks/` before you start. When a goal needs two, 
 |---|---|
 | Understand something, learn a topic, or get an answer | [investigate](playbooks/investigate.md) |
 | Plan a project or a large change | [plan](playbooks/plan.md) |
-| Add or change something in software | [feature](playbooks/feature.md) |
+| Design a screen, add or change something in software | [feature](playbooks/feature.md) |
 | Fix something broken | [bug-fix](playbooks/bug-fix.md) |
 | Choose between ideas by trying them | [prototype](playbooks/prototype.md) |
 | Get findings from data | [data](playbooks/data.md) |

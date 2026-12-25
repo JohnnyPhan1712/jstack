@@ -17,6 +17,8 @@
 - **Better results**, such as fewer bugs or a safer check: run the comparison below.
 - **Easier work**, such as less to remember, type, or repeat: use the real-use check below.
 
+**When tuning jstack for Antigravity**, extract acceptance checks from an approved Codex or Claude Code result. Run the comparison below on Antigravity with the same brief, inputs and model, varying only the guidance under test. Report separately what improved over its own baseline and which reference checks still fail. Without live runs, leave the improvement unverified.
+
 **Comparison, for better results.** It takes several runs.
 
 1. Write down first: the task, what a good result looks like, and how much better is enough. Grade what the skill is meant to add, not only what any good answer has.
