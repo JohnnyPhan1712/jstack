@@ -6,4 +6,6 @@ Những thói quen làm việc với agent, không cần skill nào. Khi một s
 2. [Kiểm tra kết quả](checking-the-result.md): biết việc đã xong thật hay chưa.
 3. [Để agent tự chạy](letting-agents-run.md): giao việc dài hơn, rồi giao nhiều việc cùng lúc.
 
-Nên đọc theo thứ tự, vì trang sau dựa vào thói quen ở trang trước.
+Nên đọc ba trang trên theo thứ tự, vì trang sau dựa vào thói quen ở trang trước. Trang dưới đây thì đọc khi cần:
+
+- [Thiết kế giao diện](designing-an-interface.md): chọn mẫu ưng ý trước, rồi mới làm.
