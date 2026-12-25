@@ -40,7 +40,7 @@ The shelves are adapted from [Matt Pocock's folders](https://github.com/mattpoco
 - **Only two final verdicts:** **needed** (take into `trial`) or **not needed** (skip). Never "not yet" or "worth watching".
 - **Judge by effect, not token cost.** A skill earns its place by giving better results, or by making work easier for Johnny: less to remember, type, or repeat. Use the same [comparison](#entry-comparison) for both.
 - **A tie does not prove a skill useless.** It only says that this test showed no difference.
-- **Grounds for "not needed" without testing:** only when the skill cannot run in our environment (locked to Cursor or one harness, missing permission to republish, or outside [SCOPE.md](../SCOPE.md)), or when it is a one-time setup job rather than a repeatable skill.
+- **Grounds for "not needed" without testing:** only when the skill cannot run in our environment (locked to Cursor or one harness, missing permission to republish, or outside [SCOPE.md](../SCOPE.md)), or when the setup never needs repeating across projects. A setup used once per project counts as repeatable.
 - **Never guess on overlaps or model ability.** If the usual workflow might already do the job, report **needs testing** and use the [entry comparison](#entry-comparison).
 - **Keep [rejected.md](rejected.md) lean:** log only skills we read thoroughly or tested and turned down or removed, so later sessions do not suggest them again. Do not log items already excluded by [SCOPE.md](../SCOPE.md), and do not create a separate out-of-scope folder.
 

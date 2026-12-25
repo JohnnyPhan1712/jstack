@@ -22,6 +22,8 @@ Nó làm ba thứ:
 
 Bạn gõ `/setup-issues` **một lần cho mỗi dự án**, khi việc dở bắt đầu nằm rải rác hoặc nhiều agent cùng làm. Sau đó chỉ cần nói bình thường, ví dụ "còn việc gì agent làm được ngay?".
 
+Mỗi dự án có danh sách việc riêng. Ví dụ, dự án A có thể dùng GitHub Issues, còn dự án B lưu việc trong file Markdown. Thiết lập A không tự áp dụng cho B. Trong cùng dự án, chỉ cần chạy lại khi đổi nơi quản lý việc.
+
 Để làm tiếp việc đang dở ở phiên mới, dùng [pick-up trong johnny-mode](../skill-tools/johnny-mode.md#làm-tiếp-việc-cũ).
 
 ## Ví dụ
