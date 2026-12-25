@@ -66,6 +66,12 @@ You may override the number in either direction, but say so and say why. A singl
 
 ### 5. Report
 
+Account for every required file. Match each full read to a successful, untruncated tool result and cite its ID or transcript location. Separate indirect mentions, partial reads, failed opens and unverified files. Never infer a read from a summary, a previous draft or a directory listing.
+
+For local records, pipe JSON to `python scripts/read_receipts.py` from this skill's directory. Supply `{"required":["guide.md"],"events":[{"path":"guide.md","status":"full","ref":"R1"}]}`. Use exact paths and one of `full`, `partial`, `failed`, `indirect`. Exit 0 means all supplied paths have full receipts, 1 means gaps, 2 means invalid input. Verify the inventory and references against the original log. The helper checks consistency only. If unavailable, reconcile by hand.
+
+Label coverage complete or incomplete. With gaps, withhold clearance and name the missing evidence. Preserve any existing stop decision. Complete coverage alone says nothing about the verdict.
+
 Use this structure:
 
 ```
@@ -74,6 +80,9 @@ Use this structure:
 **Verdict: <LIKELY SAFE | REVIEW MANUALLY | DO NOT INSTALL>**  (score N/100, <severity>)
 
 <one or two sentences: the bottom line and the single most important reason>
+
+## File coverage
+<complete or incomplete, paths grouped by read status, evidence references and gaps>
 
 ## What it claims vs. what it does
 <the contract check in plain language — or "consistent" if they match>

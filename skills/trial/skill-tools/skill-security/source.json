@@ -8,6 +8,8 @@
     "Python",
     "Optional: yara for Python"
   ],
-  "changes": [],
+  "changes": [
+    "Reconcile file coverage with read receipts and withhold clearance when evidence is incomplete."
+  ],
   "reviewed_at": "2026-12-24"
 }
