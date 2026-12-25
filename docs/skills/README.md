@@ -26,6 +26,7 @@ Muốn gọi thẳng một skill thì gõ `/` và tên của nó, ví dụ `/tea
 ## Giao diện
 
 - [impeccable](design/impeccable.md): thiết kế, nhận xét và chỉnh màn hình
+- [lucian-uxui](design/lucian-uxui.md): tìm và ghép thành phần tương tác, hiệu ứng từ Lucian UX/UI Prompt
 
 ## Tài liệu
 

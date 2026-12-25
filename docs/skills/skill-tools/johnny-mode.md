@@ -28,6 +28,15 @@ Bạn gõ `/johnny-mode` kèm mục tiêu cho bất kỳ việc thật nào. Đ�
 /johnny-mode Danh sách công việc mở rất chậm khi có hơn 500 việc. Tìm nguyên nhân và sửa. Cho tôi xem thời gian mở trước và sau.
 ```
 
+## Cần có sẵn
+
+`johnny-mode` chạy được ngay mà không cần cài thêm MCP nào. Nếu muốn agent tự tìm mẫu giao diện, font và bảng màu thay vì bạn tự chọn thủ công, bạn có thể cài thêm các MCP tùy chọn ngoài jstack:
+
+| MCP | Để làm gì | Tài khoản | Cách cài |
+|---|---|---|---|
+| [InspoMCP](https://inspomcp.dev/mcp) (`inspo`) | Tự tra bố cục web thật, ảnh máy tính/điện thoại, `DESIGN.md` và component mẫu | Miễn phí, không cần tài khoản | Claude Code: `claude mcp add --scope user inspo -- npx -y inspo-mcp`. Antigravity: thêm mục `inspo` chạy `npx -y inspo-mcp` vào `~/.gemini/config/mcp_config.json`. |
+| [DesignTaste MCP](https://designtaste.wtf/mcp/) (`designtaste`) | Tự tra font miễn phí kèm giấy phép, bảng màu có độ tương phản và tạo link moodboard | Miễn phí, cần đăng nhập GitHub lấy biến `DESIGNTASTE_MCP_TOKEN` (hạn 90 ngày) | Cấu hình endpoint `https://designtaste.wtf/api/mcp/` kèm header `Authorization: Bearer` đọc từ `DESIGNTASTE_MCP_TOKEN` (không lưu token trong repo hay chat). |
+
 ## Lưu ý
 
 - **Nó làm ngay** những gì dễ hoàn tác, kể cả sửa file. Chỉ muốn nghe ý kiến thì thêm "chưa sửa gì".

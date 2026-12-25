@@ -71,6 +71,8 @@ These skills are intentionally started directly by the user rather than run mid-
 ## Useful tools outside jstack
 
 - `agent-reach`, when installed: reading posts, comments, and video subtitles from sites your own web tools cannot open.
+- `inspo` (InspoMCP), when installed: searching real website screens, layouts, `DESIGN.md` systems, and reference components before building UI.
+- `designtaste` (DesignTaste MCP), when installed: searching licensed free fonts, contrast-checked color palettes, and curated visual references.
 
 ## Helpers
 

@@ -5,15 +5,17 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Skills: architect, blast-radius, codebase-design, course, create-verification-skill, docx, domain-modeling, find-skills, grilling, handoff, how, impeccable, improve-codebase-architecture, ketchup, maintain-verification-skill, pptx, pr, recall, reframe, retro, show-me-your-work, skill-security, skill-stocktake, tdd, teach, to-questionnaire, two-axis-review, unslop, why, writing-for-agents, xlsx",
-    "Optional, outside jstack: agent-reach"
+    "Skills: architect, blast-radius, codebase-design, course, create-verification-skill, docx, domain-modeling, find-skills, grilling, handoff, how, impeccable, improve-codebase-architecture, ketchup, lucian-uxui, maintain-verification-skill, pptx, pr, recall, reframe, retro, show-me-your-work, skill-security, skill-stocktake, tdd, teach, to-questionnaire, two-axis-review, unslop, why, writing-for-agents, xlsx",
+    "Optional, outside jstack: agent-reach",
+    "Optional MCP servers, outside jstack: inspo (InspoMCP), designtaste (DesignTaste MCP)"
   ],
   "changes": [
     "Rewritten for Johnny's work, keeping poteto-mode's shape: one command, principles, when to ask, playbooks, proof",
     "Nine short playbooks instead of 22; data, document, and skills are new here, and skills includes a short form of its Eval playbook",
     "Asks before sending, publishing, pushing, or installing, where poteto-mode goes ahead with some of these",
     "No Cursor tools, model choices, or required subagents",
-    "Feature playbook step 4 clarifies using impeccable from the start and how to handle a chosen sample versus no sample without a second choosing round"
+    "Feature playbook step 4 clarifies using impeccable from the start and how to handle a chosen sample versus no sample without a second choosing round",
+    "Added lucian-uxui to feature playbook step 4 and optional inspo/designtaste MCP references under Useful tools outside jstack"
   ],
   "reviewed_at": "2026-12-24"
 }
