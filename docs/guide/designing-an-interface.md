@@ -1,29 +1,37 @@
 # Thiết kế giao diện
 
-Chọn vẻ ngoài trước, rồi mới làm. Bạn không cần rành thiết kế, chỉ cần chỉ ra mẫu mình thích và nói thích điểm nào. Các bước dưới đây là cách làm của chúng tôi, trừ chỗ có link nguồn.
+Chốt vẻ ngoài trước khi dựng bản chính. Bạn không cần rành thiết kế: có thể mô tả mục tiêu rồi để agent tự tìm mẫu và dựng bản xem trước cho bạn chọn, hoặc tự chỉ ra một mẫu bạn thích. Các bước dưới đây là cách làm của chúng tôi, trừ chỗ có link nguồn.
 
-## Chọn mẫu ở đâu
+## Chọn nguồn mẫu ở đâu
 
-| Cần chọn | Xem ở | Agent nhận được gì |
+| Cần làm gì | Xem ở | Miễn phí và cách agent dùng |
 |---|---|---|
-| Phong cách chung: màu, chữ, khoảng cách | [Refero Styles](https://styles.refero.design/) | File `DESIGN.md` tả phong cách, chép hoặc tải ngay trên trang của mẫu |
-| Từng món: nút, bảng giá, giỏ hàng, hiệu ứng | [Lucian UX/UI Prompt](https://lucianlabs.dev/en/uxui-prompt/) | Lời nhắc kèm code |
+| Phong cách và bố cục cả trang web *(nguồn chính)* | [InspoMCP](https://inspomcp.dev/screens) | Miễn phí, không cần tài khoản ([giấy phép MIT](https://github.com/Nutlope/inspo)). Tải `DESIGN.md` trên web hoặc cắm MCP `inspo` để agent tự tra bố cục và thông số. |
+| Phong cách màu, chữ của hãng lớn *(dự phòng)* | [Refero Styles](https://styles.refero.design/) | Miễn phí, không cần tài khoản ở trang con `styles.` (tải `DESIGN.md`). Trang chính `refero.design` giới hạn kho màn hình miễn phí. |
+| Từng món tương tác và hiệu ứng | [Lucian UX/UI Prompt](https://lucianlabs.dev/en/uxui-prompt/) | Miễn phí, [giấy phép MIT](https://github.com/Seokwoooo/lucian-uxui-prompt). Chép lời nhắc kèm code trên web, hoặc để agent tự tra trong kho 480 thành phần. |
+| Font có giấy phép rõ và bảng màu chuẩn tương phản *(phụ trợ)* | [DesignTaste](https://designtaste.wtf/fonts/) | Miễn phí ([giấy phép MIT](https://github.com/ethanplusai/designtaste)). Xem trực tiếp không cần tài khoản, hoặc cắm MCP kèm token đăng nhập GitHub. |
 
-- **Refero:** được dùng để tham khảo khi làm sản phẩm của mình, nhưng [không kèm quyền dùng lại ảnh, logo, phông chữ hay code của hãng](https://doc.refero.design/legal/terms-of-use). Hãy tự mở và chọn, vì họ cũng cấm thu thập tự động.
-- **Lucian:** code dùng [giấy phép MIT](https://github.com/Seokwoooo/lucian-uxui-prompt), tức được dùng và sửa miễn phí nếu giữ ghi chú bản quyền.
+- **Bản quyền khi tham khảo:** các kho mẫu đều dùng để học bố cục, tỉ lệ chữ và màu sắc, **không** kèm quyền dùng lại ảnh, logo, chữ viết hay phông chữ có bản quyền của hãng khác (ví dụ [điều khoản Refero](https://doc.refero.design/legal/terms-of-use) và ghi chú trên [InspoMCP](https://inspomcp.dev/about)).
+- **Lucian UX/UI Prompt:** mã thành phần dùng giấy phép MIT, được dùng và sửa miễn phí nếu giữ dòng ghi chú bản quyền ở đầu file.
 
-## Từ mẫu tới trang thật
+## Từ ý tưởng tới trang thật
 
-1. **Chọn một mẫu chính.** Mẫu khác chỉ góp đúng một điểm, và bạn nói rõ điểm nào. Trộn nhiều mẫu ngang nhau thì trang dễ rời rạc.
+### Cách 1: Chưa chọn mẫu sẵn (để agent đề xuất trước)
+
+1. **Nói rõ sản phẩm và cảm giác muốn có:** ai dùng, họ cần làm gì đầu tiên, và kiểu cảm giác nào là "sai ý".
+2. **Để agent tự tìm tham khảo và đưa hai hoặc ba hướng khác hẳn nhau** (dùng nội dung thật hoặc mẫu gắn nhãn rõ). Bạn chỉ cần nhìn và chọn một lần trước khi dựng bản thật.
+3. **Xem trang đang chạy**, cả trên máy tính lẫn điện thoại. Xem thêm [cách kiểm tra kết quả](checking-the-result.md).
+4. **Ưng rồi thì lưu phong cách vào `DESIGN.md`** của dự án, từ trang đã dựng xong. Các trang sau làm theo file đó.
+
+### Cách 2: Đã chọn sẵn một mẫu
+
+1. **Chọn một mẫu chính.** Mẫu khác chỉ góp đúng một điểm (như một hiệu ứng hoặc bảng giá), và nói rõ điểm nào. Trộn nhiều mẫu ngang nhau thì trang dễ rời rạc.
 2. **Bảo agent nói lại nó sẽ lấy gì từ mẫu:** màu, chữ, bố cục, và thứ người xem thấy đầu tiên. Bạn gật đầu rồi nó mới làm.
-3. **Chưa có mẫu thì xin hai hoặc ba bản khác hẳn nhau**, dùng nội dung thật. Chọn một lần, trước khi làm bản thật.
-4. **Xem trang đang chạy**, cả trên máy tính lẫn điện thoại. Xem thêm [cách kiểm tra kết quả](checking-the-result.md).
-5. **Ưng rồi thì lưu phong cách vào `DESIGN.md`** của dự án, theo trang đã làm xong. Các trang sau làm theo file đó.
+3. **Xem trang đang chạy** trên máy tính và điện thoại, rồi lưu lại vào `DESIGN.md` khi đã ưng.
 
 ```text
 Làm trang chủ cho web học tiếng Anh, để người mới bấm vào học thử.
-Phong cách theo file mẫu đính kèm: lấy màu, chữ và khoảng cách. Bố cục thì bạn đề xuất.
-Nói lại bạn sẽ lấy gì từ mẫu, chờ tôi đồng ý rồi mới làm.
+Tôi chưa chọn mẫu sẵn: hãy tự tìm tham khảo phù hợp, đề xuất 2 đến 3 hướng khác hẳn nhau rồi chờ tôi chọn một hướng trước khi dựng bản thật.
 Xong nghĩa là trang mở được trên máy tính và điện thoại. Cho tôi xem ảnh cả hai.
 ```
 
@@ -36,7 +44,7 @@ Mỗi hiệu ứng phải có việc để làm: báo kết quả, chỉ ra ch�
 
 ## Khi web cần nổi bật thương hiệu
 
-Web bán hàng thì trả lời các câu này trước khi chọn mẫu:
+Web bán hàng thì trả lời các câu này trước khi chốt phong cách:
 
 - Bán cho ai, và họ đang cần gì?
 - Bạn khác chỗ khác ở điểm nào?
