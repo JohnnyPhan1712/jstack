@@ -64,6 +64,8 @@ Hiểu sai ý là lỗi hay gặp nhất, và phỏng vấn là [cách Matt Poco
 
 ## Cần lập kế hoạch tới mức nào?
 
+Nếu nhiều phần mềm cùng tính tiền nhưng làm tròn khác nhau, dùng [codebase-design](../skills/coding/codebase-design.md) để thiết kế một hàm tính chung và kiểm tra xem từng nơi gọi có còn tự chọn cách làm tròn được không.
+
 Phần lớn việc không cần. Dựa trên [các mức của Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md#how-much-design-work-does-a-task-deserve), đã rút gọn:
 
 - **Việc nhỏ, dễ hoàn tác:** cứ giao luôn.

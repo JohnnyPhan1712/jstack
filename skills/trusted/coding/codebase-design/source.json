@@ -1,0 +1,18 @@
+{
+  "repo": "https://github.com/mattpocock/skills",
+  "path": "skills/engineering/codebase-design",
+  "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [],
+  "changes": [],
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "c800c3741f78593f43cfe3a640d76c93051e265021b82cacaa1da234893decba",
+    "kind": "better",
+    "jobs": 3,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "Two design comparisons tied. In the third, a shared invoice import operation kept rounding policy out of callers and isolated paid requests for offline tests."
+  }
+}
