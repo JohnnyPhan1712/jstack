@@ -18,5 +18,13 @@
     "Offers to move an existing to-do list into issues",
     "The templates say what goes in an issue, and leave out the parts for triage and wayfinder, which are not in jstack"
   ],
-  "reviewed_at": "2026-12-25"
+  "reviewed_at": "2026-12-25",
+  "trust": {
+    "version": "ec4c3e72cabfc60f76a51b230a7ad7130cd80340d6a78cfd6c0b4c2acf51e7ea",
+    "kind": "better",
+    "jobs": 3,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "The revision respected migration scope and the project rules directory in paired drafts. A separate GitHub simulation reused two issues and proposed only the missing work and labels."
+  }
 }

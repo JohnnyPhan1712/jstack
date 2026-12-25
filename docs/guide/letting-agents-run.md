@@ -12,6 +12,8 @@ một việc, bạn ngồi xem  →  một việc, agent tự chạy  →  nhi�
 
 Khi viết `AGENTS.md`, bạn có thể dùng [writing-for-agents](../skills/skill-tools/writing-for-agents.md) để làm rõ việc nào cần bạn duyệt và cách kiểm tra khi làm xong.
 
+Nếu dự án chưa có chỗ chung để theo dõi việc còn mở, dùng [setup-issues](../skills/planning/setup-issues.md) một lần cho dự án đó để các agent biết tìm và cập nhật việc ở đâu.
+
 Cả bốn điều phải đúng:
 
 - [ ] Bạn đã tự làm loại việc này một lần, hoặc đã xem agent làm, nên biết thế nào là tốt.
