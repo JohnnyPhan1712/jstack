@@ -179,6 +179,40 @@ test('link preview includes only trusted skills and respects named rollouts', t 
   assert.doesNotMatch(preview('trial-example').stdout, /\+ trusted-example/);
 });
 
+test('fresh install links only trusted skills in three app homes and is idempotent', t => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'jstack install '));
+  t.after(() => fs.rmSync(temp, { recursive: true }));
+  const home = path.join(temp, 'profile');
+  const repo = path.join(temp, 'repo');
+  const env = { ...process.env, HOME: home, USERPROFILE: home };
+  const run = (...args) => spawnSync(process.execPath, args, { env, encoding: 'utf8' });
+  assert.equal(run('-p', 'require("node:os").homedir()').stdout.trim(), home);
+  for (const app of ['.claude', '.gemini/config', '.codex'])
+    fs.mkdirSync(path.join(home, app), { recursive: true });
+  const script = path.join(repo, 'scripts/link-skills.mjs');
+  fs.mkdirSync(path.dirname(script), { recursive: true });
+  fs.copyFileSync(new URL('./link-skills.mjs', import.meta.url), script);
+  for (const shelf of ['trusted', 'trial', 'review']) {
+    const source = path.join(repo, 'skills', shelf, 'topic', shelf + '-example');
+    fs.mkdirSync(source, { recursive: true });
+    fs.writeFileSync(path.join(source, 'SKILL.md'), shelf);
+  }
+  const dirs = ['.claude/skills', '.gemini/config/skills', '.agents/skills'].map(p => path.join(home, p));
+  assert.equal(run(script).status, 0);
+  assert.ok(dirs.every(dir => !fs.existsSync(dir)));
+  assert.equal(run(script, '--check').status, 1);
+  assert.equal(run(script, '--apply').status, 0);
+  assert.equal(run(script, '--check').status, 0);
+  const again = run(script, '--apply');
+  assert.equal(again.status, 0);
+  assert.equal(again.stdout.match(/linked 0, removed 0 old, already right 1/g)?.length, 3);
+  for (const dir of dirs) {
+    assert.deepEqual(fs.readdirSync(dir), ['trusted-example']);
+    assert.equal(fs.realpathSync(path.join(dir, 'trusted-example')),
+      fs.realpathSync(path.join(repo, 'skills/trusted/topic/trusted-example')));
+  }
+});
+
 test('direct approval from use is limited to the versioned personal router', () => {
   const receipt = { kind: 'easier', outcome: 'owner-use', approved_at: '2025-01-01',
     version: common.version, summary: 'Used and approved by the owner' };

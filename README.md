@@ -46,7 +46,28 @@ Only `trusted` skills are ready for everyday use. Skills in `trial` are for isol
 
 ## Using the skills
 
-Read the Vietnamese [guide](docs/guide/README.md) (working habits) and [skill pages](docs/skills/README.md) (one page per skill). To link the skills into Claude Code, Antigravity, and ChatGPT (the desktop app and Codex) from a copy of this repo, run `node scripts/link-skills.mjs`, check the preview, then run it again with `--apply`.
+Read the Vietnamese [guide](docs/guide/README.md) and [skill pages](docs/skills/README.md).
+
+### Link trusted skills
+
+Keep a local copy of this repository in a stable folder. With Git, Node.js and access to this repo, start from a terminal in the parent folder. Skip the first two commands if you are already inside your copy.
+
+```sh
+git clone https://github.com/JohnnyPhan1712/jstack.git
+cd jstack
+node scripts/link-skills.mjs
+```
+
+Review the preview for Claude Code, Antigravity and ChatGPT (including Codex). The [linker](scripts/link-skills.mjs) selects only `skills/trusted`. It skips apps whose settings folders are missing. If an app is skipped, open it once and check the preview again. A line starting with `!` means a name is already taken. Inspect the existing folder before deciding which copy to use.
+
+```sh
+node scripts/link-skills.mjs --apply
+node scripts/link-skills.mjs --check
+```
+
+For each intended app, expect zero additions and removals and a positive “already right” count. Open a new session and check that `johnny-mode` is available. Links point into this copy, so moving or editing it affects the linked skills. After `git pull --ff-only`, repeat the preview, apply and check steps to pick up changes in membership.
+
+If using a separate installer, limit discovery to `skills/trusted`. The repo root also contains skills awaiting evaluation.
 
 ## Suggesting or changing something
 
