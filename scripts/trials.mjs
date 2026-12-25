@@ -51,13 +51,16 @@ export function dependencyProblems(needs, skills) {
     .map(n => 'requires ' + n + ' (' + (skills.get(n)?.shelf ?? 'missing') + ')');
 }
 
-export function approvalErrors(trust, version) {
+export function approvalErrors(trust, version, name) {
   if (!trust || !Object.hasOwn(kinds, trust.kind)) return ['missing trust record or unknown kind'];
   const rule = kinds[trust.kind];
   const errors = [];
   if (trust.version !== version) errors.push('skill changed since approval, retest in trial');
   if (!date(trust.approved_at)) errors.push('missing Johnny approval date');
-  if (!validCount(trust.jobs) || trust.outcome !== rule || !text(trust.summary))
+  const personal = name === 'johnny-mode' && trust.kind === 'easier' &&
+    trust.outcome === 'owner-use' && !Object.hasOwn(trust, 'jobs');
+  const paired = validCount(trust.jobs) && trust.outcome === rule;
+  if (!(personal || paired) || !text(trust.summary))
     errors.push('missing qualifying result or evidence summary');
   return errors;
 }

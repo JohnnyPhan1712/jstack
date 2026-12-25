@@ -4,7 +4,7 @@ Agent skills for everyday work, collected by Johnny and shared with others. Most
 
 ## Skills
 
-Once trusted and linked, type [`/johnny-mode`](skills/trial/skill-tools/johnny-mode/SKILL.md) and your goal. It picks available trusted skills, does the work, and shows proof. It is based on Lauren Tan's [`poteto-mode`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md). You can also start any installed skill by its own name. ChatGPT uses another sign: `@johnny-mode` in the app, `$johnny-mode` in Codex.
+Type [`/johnny-mode`](skills/trusted/skill-tools/johnny-mode/SKILL.md) and your goal. This command is `trusted`. It picks available trusted skills, does the work, and shows proof. It is based on Lauren Tan's [`poteto-mode`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md). You can also start any installed skill by its own name. ChatGPT uses another sign: `@johnny-mode` in the app, `$johnny-mode` in Codex.
 
 Only `trusted` skills are ready for everyday use. Skills in `trial` are for isolated tests. Copies in `review` are saved for later. See [how approval works](.agents/managing-skills.md#testing-for-trusted). "Only you" means the agent will not start the skill by itself in Claude Code or ChatGPT; `/johnny-mode` counts as you asking.
 
@@ -37,7 +37,6 @@ Only `trusted` skills are ready for everyday use. Skills in `trial` are for isol
 | design | [`impeccable`](skills/trial/design/impeccable/SKILL.md) | You design, review, or polish a screen | You or the agent | trial | [Paul Bakaus](https://github.com/pbakaus/impeccable) |
 | design | [`lucian-uxui`](skills/trial/design/lucian-uxui/SKILL.md) | You want ready-made interactive UI parts or motion from Lucian UX/UI Prompt | Only you | trial | [Seokwoooo](https://github.com/Seokwoooo/lucian-uxui/tree/main/skills/lucian-uxui), changed |
 | teamwork | [`show-me-your-work`](skills/trial/teamwork/show-me-your-work/SKILL.md) | An agent works long or alone, and you want to review its decisions later | Only you | trial | [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md), changed |
-| teamwork | [`handoff`](skills/trial/teamwork/handoff/SKILL.md) | Another agent must continue this conversation | Only you | trial | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md) |
 | teamwork | [`to-questionnaire`](skills/trusted/teamwork/to-questionnaire/SKILL.md) | Someone else holds the answers you need | Only you | trusted | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/to-questionnaire/SKILL.md) |
 | teamwork | [`pr`](skills/trusted/teamwork/pr/SKILL.md) | You are ready to write a GitHub pull request description | You or the agent | trusted | [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) |
 | skill-tools | [`find-skills`](skills/trial/skill-tools/find-skills/SKILL.md) | You want to know if a skill exists for a job | You or the agent | trial | [Vercel](https://github.com/vercel-labs/skills/tree/main/skills/find-skills), changed |

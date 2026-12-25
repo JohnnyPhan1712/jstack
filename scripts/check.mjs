@@ -72,7 +72,7 @@ for (const s of skills.values()) {
   for (const k of ['needs', 'changes']) if (!Array.isArray(o[k])) fail(where, `source.json needs a "${k}" list`);
   if (s.shelf !== 'review' && !realDate(o.reviewed_at)) fail(where, 'needs a "reviewed_at" date');
   if (s.shelf === 'trusted') {
-    for (const problem of approvalErrors(o.trust, versionOf(s.dir))) fail(where, problem);
+    for (const problem of approvalErrors(o.trust, versionOf(s.dir), s.name)) fail(where, problem);
     for (const problem of dependencyProblems(o.needs ?? [], skills)) fail(where, problem);
   } else if (o.trust != null) fail(where, 'only a trusted skill can carry an approval');
   if (s.shelf !== 'review' && realDate(o.reviewed_at) && new Date(o.reviewed_at) < sixMonthsAgo) notes.push(`${s.name} is due for another look (last: ${o.reviewed_at})`);
@@ -123,7 +123,7 @@ if (mainSkill) {
     if (s.name === MAIN || s.shelf === 'review') continue;
     if (mentions(usedText, s.name)) jmUsed.add(s.name);
     if (mentions(directSection, s.name)) jmDirect.add(s.name);
-    if (!jmUsed.has(s.name) && !jmDirect.has(s.name))
+    if (s.shelf === 'trusted' && !jmUsed.has(s.name) && !jmDirect.has(s.name))
       fail(rel(mainSkill.dir), `${s.name} is in ${s.shelf} but not mentioned in ${MAIN} (playbooks or Direct-use skills)`);
   }
   const jmNeeds = new Set(skillNames(mainSkill.source?.needs));

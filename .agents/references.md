@@ -26,7 +26,7 @@ Used in [entry comparisons](managing-skills.md#entry-comparison):
   - Proof that fits the work, a way to test each app, questions for numbers, two failed fixes → [checking-the-result.md](../docs/guide/checking-the-result.md)
   - Earn trust first, hand over clearly, ask only when hard to undo, a separate checker → [letting-agents-run.md](../docs/guide/letting-agents-run.md)
   - A check beats a written rule → [AGENTS.md](../AGENTS.md), [check.mjs](../scripts/check.mjs)
-  - One command that picks a playbook and does the work → [johnny-mode](../skills/trial/skill-tools/johnny-mode/SKILL.md)
+  - One command that picks a playbook and does the work → [johnny-mode](../skills/trusted/skill-tools/johnny-mode/SKILL.md)
   - Compare with and without a skill, one odd session is not a rule → [managing-skills.md](managing-skills.md)
 - **Skipped:** the whole pack ([ADR 0001](adr/0001-single-skills-not-packs.md)), parts tied to Cursor, model choice
 - **Not read:** most skills, and most of the [24 principles](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md) beyond their summaries

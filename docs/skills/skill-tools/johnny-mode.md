@@ -15,18 +15,22 @@ Nó mở đầu bằng vài dòng: nó hiểu mục tiêu là gì, sẽ làm the
 | Thử vài ý tưởng để chọn | prototype |
 | Tìm kết luận từ dữ liệu | data |
 | Làm tài liệu, slide, bảng tính | document |
-| Làm tiếp việc cũ, hoặc bàn giao | pick-up |
+| Làm tiếp việc cũ khi đổi phiên hoặc đổi agent | pick-up |
 | Tìm, kiểm tra hay thử một skill | skills |
+
+### Làm tiếp việc cũ
+
+Ví dụ, gõ `/johnny-mode pick-up phần sửa giỏ hàng`. Agent tìm lại cuộc trò chuyện hoặc lịch sử dự án mà nó đọc được, đối chiếu với các file hiện tại rồi làm tiếp phần còn dở. Bạn không cần tạo file trung gian.
 
 ### Khi thiết kế giao diện
 
 Agent giữ mẫu bạn đã chọn hoặc giao diện sẵn có. Nếu yêu cầu đã rõ, agent dựng thẳng. Nếu chưa rõ phong cách, agent tự phác hai hoặc ba hướng rồi chọn phương án phù hợp nhất. Bạn có thể yêu cầu xem phác thảo trước khi dựng. Agent chỉ dùng skill thiết kế khi bạn yêu cầu hoặc có vấn đề cụ thể cần xử lý.
 
-Mặc định bạn chỉ duyệt lần cuối. Agent tự thử thao tác trên điện thoại và máy tính, sửa lỗi rồi gửi bản chạy được, ảnh và kết quả [kiểm tra giao diện](../../../skills/trial/skill-tools/johnny-mode/playbooks/feature.md#screen-checks).
+Mặc định bạn chỉ duyệt lần cuối. Agent tự thử thao tác trên điện thoại và máy tính, sửa lỗi rồi gửi bản chạy được, ảnh và kết quả [kiểm tra giao diện](../../../skills/trusted/skill-tools/johnny-mode/playbooks/feature.md#screen-checks).
 
 ### Khi dùng nhiều công cụ
 
-Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jstack. Antigravity đối chiếu sản phẩm với mẫu đã duyệt nếu có, tự sửa và kiểm tra lại. Khi [thử thay đổi cho Antigravity](../../../skills/trial/skill-tools/johnny-mode/playbooks/skills.md), agent so hai lượt có và không có hướng dẫn trên cùng đề, rồi báo phần nào đã đạt mức của mẫu.
+Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jstack. Antigravity đối chiếu sản phẩm với mẫu đã duyệt nếu có, tự sửa và kiểm tra lại. Khi [thử thay đổi cho Antigravity](../../../skills/trusted/skill-tools/johnny-mode/playbooks/skills.md), agent so hai lượt có và không có hướng dẫn trên cùng đề, rồi báo phần nào đã đạt mức của mẫu.
 
 ## Khi nào dùng
 

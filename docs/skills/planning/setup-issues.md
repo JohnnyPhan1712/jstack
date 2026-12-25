@@ -22,7 +22,7 @@ Nó làm ba thứ:
 
 Bạn gõ `/setup-issues` **một lần cho mỗi dự án**, khi việc dở bắt đầu nằm rải rác hoặc nhiều agent cùng làm. Sau đó chỉ cần nói bình thường, ví dụ "còn việc gì agent làm được ngay?".
 
-Muốn bàn giao cuộc trò chuyện đang dở cho phiên mới thì dùng [handoff](../teamwork/handoff.md).
+Để làm tiếp việc đang dở ở phiên mới, dùng [pick-up trong johnny-mode](../skill-tools/johnny-mode.md#làm-tiếp-việc-cũ).
 
 ## Ví dụ
 

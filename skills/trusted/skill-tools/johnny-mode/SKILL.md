@@ -64,7 +64,7 @@ Read the matching file in `playbooks/` before you start. When a goal needs two, 
 | Choose between ideas by trying them | [prototype](playbooks/prototype.md) |
 | Get findings from data | [data](playbooks/data.md) |
 | Produce a document, slides, or a spreadsheet | [document](playbooks/document.md) |
-| Continue earlier work, or hand it over | [pick-up](playbooks/pick-up.md) |
+| Resume earlier work or switch agents | [pick-up](playbooks/pick-up.md) |
 | Find, check, or test a skill | [skills](playbooks/skills.md) |
 
 None fits? Write a short list of steps, each ending in a check, show it, and follow it.

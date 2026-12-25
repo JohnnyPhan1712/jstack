@@ -5,7 +5,7 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Optional skills: architect, blast-radius, codebase-design, course, create-verification-skill, docx, domain-modeling, find-skills, grilling, handoff, how, impeccable, improve-codebase-architecture, ketchup, lucian-uxui, maintain-verification-skill, pptx, pr, recall, reframe, retro, show-me-your-work, skill-security, skill-stocktake, tdd, teach, to-questionnaire, two-axis-review, unslop, why, writing-for-agents, xlsx",
+    "Optional skills: architect, blast-radius, codebase-design, course, create-verification-skill, docx, domain-modeling, find-skills, grilling, how, impeccable, improve-codebase-architecture, ketchup, lucian-uxui, maintain-verification-skill, pptx, pr, recall, reframe, retro, show-me-your-work, skill-security, skill-stocktake, tdd, teach, to-questionnaire, two-axis-review, unslop, why, writing-for-agents, xlsx",
     "Optional, outside jstack: agent-reach",
     "Optional MCP servers, outside jstack: inspo (InspoMCP), designtaste (DesignTaste MCP)"
   ],
@@ -18,7 +18,15 @@
     "Reuse approved designs, build directly or sketch when needed, and check screens before final review. Use approved Codex or Claude Code work to test and improve Antigravity guidance.",
     "Added lucian-uxui to feature playbook step 4 and optional inspo/designtaste MCP references under Useful tools outside jstack",
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder",
-    "Distinguish optional playbook helpers from required skills, and replay UI tasks at two widths before showing working previews"
+    "Distinguish optional playbook helpers from required skills, and replay UI tasks at two widths before showing working previews",
+    "Resume work directly from available history and current files without a separate transfer step."
   ],
-  "reviewed_at": "2026-12-24"
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "7d6568cfffed5d1d50583165edf4b4a6a41edf982460b80ce4690ca3b93fb385",
+    "kind": "easier",
+    "outcome": "owner-use",
+    "approved_at": "2026-12-26",
+    "summary": "Johnny approved this command after using it to coordinate work and resume tasks directly from project history."
+  }
 }

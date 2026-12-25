@@ -14,7 +14,7 @@ Nhắc lại **công việc gần đây của bạn đang ở đâu**. Agent đ�
 Bạn gõ `/recall` khi quay lại dự án và quên mình đang làm gì.
 
 - Chỉ vắng mặt trong cuộc trò chuyện này: [ketchup](ketchup.md)
-- Muốn giao việc cho phiên khác: [handoff](../teamwork/handoff.md)
+- Muốn làm tiếp một việc cụ thể ở phiên mới thì dùng [pick-up trong johnny-mode](../skill-tools/johnny-mode.md#làm-tiếp-việc-cũ).
 
 ## Ví dụ
 

@@ -99,3 +99,14 @@ test('link preview includes only trusted skills and respects named rollouts', t 
   assert.doesNotMatch(all.stdout, /\+ (review|trial)-example/);
   assert.doesNotMatch(preview('trial-example').stdout, /\+ trusted-example/);
 });
+
+test('direct approval from use is limited to the versioned personal router', () => {
+  const receipt = { kind: 'easier', outcome: 'owner-use', approved_at: '2025-01-01',
+    version: common.version, summary: 'Used and approved by the owner' };
+  const errors = (patch, name = 'johnny-mode') =>
+    approvalErrors({ ...receipt, ...patch }, common.version, name);
+  assert.deepEqual(errors({}), []);
+  assert.ok(errors({}, 'other').length);
+  for (const patch of [{ kind: 'better' }, { version: 'old' }, { jobs: 2 },
+    { approved_at: null }, { summary: '' }]) assert.ok(errors(patch).length);
+});

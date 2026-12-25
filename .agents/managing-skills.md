@@ -14,7 +14,7 @@ suggested  →  trial  →  trusted
 |---|---|---|
 | `skills/review/` | Saved for later, untouched | No |
 | `skills/trial/` | Cleared for testing, tests pending or incomplete | Tests only |
-| `skills/trusted/` | Passed tests and Johnny approved this version | Yes |
+| `skills/trusted/` | Johnny approved this version after evaluation | Yes |
 
 Inside each shelf, skills are grouped by topic: `skills/<shelf>/<topic>/<skill>/`.
 
@@ -58,7 +58,7 @@ Anyone can suggest a skill. Track suggestions as [issues](issues.md#a-skill-to-c
 2. **Check before running.** Complete the [checks](#what-the-agent-checks) regardless of publisher. Report blockers before executing candidate code.
 3. **Johnny: decide.** Only Johnny decides that a skill is needed (would I use it? is it a skill's job at all? — drawn from [Matt Pocock's rejected ideas](https://github.com/mattpocock/skills/tree/main/.out-of-scope)). A yes takes the skill straight to `trial/`. Close its issue with the decision.
 4. **Agent: copy or move it into trial under its topic**, with its license and a [`source.json`](#sourcejson). Fix what stops it from working here, and list each fix in `changes`. If the check found a real problem, stop and tell Johnny.
-5. **Agent: document it.** Write its page in the user's language, following [writing-docs.md](writing-docs.md), so that nobody has to open an English file to use it. Update [johnny-mode](../skills/trial/skill-tools/johnny-mode/SKILL.md) (playbooks or direct-use list, plus `source.json`) and [README.md](../README.md).
+5. **Agent: document it.** Write its page in the user's language, following [writing-docs.md](writing-docs.md), so that nobody has to open an English file to use it. Update [README.md](../README.md). Add routing to [johnny-mode](../skills/trusted/skill-tools/johnny-mode/SKILL.md) only for approved skills, following the [change procedure](#changing-a-skill).
 6. **Start the [trial](#testing-for-trusted)** when Johnny asks to test. One session can cover testing and approval.
 
 ## Testing for trusted
@@ -110,6 +110,7 @@ One file beside each `SKILL.md`, so the record moves with the skill.
 - `changes` has one line for each thing we changed.
 - `reviewed_at` is the date of the last check, `YYYY-MM-DD`. It stays `null` until the first one.
 - Only a trusted skill has `trust`. Copy `version` and `kind` from the trial record, add `jobs` (distinct qualifying count), `outcome` (`improved` for better or `simplified` for easier), a public-safe evidence `summary`, and Johnny's explicit `approved_at` date. The [checker](../scripts/check.mjs) checks the record against the skill contents. It cannot authenticate a conversation. Keep the actual decision privately with the evidence.
+- For [johnny-mode](../skills/trusted/skill-tools/johnny-mode/source.json) alone, Johnny approved the router from personal use. Its `easier` record uses `owner-use` without a paired job count. The version and approval date still apply.
 
 Based on [Rajiv Pant's record](https://rajiv.com/blog/2026/03/23/managing-ai-agent-skills-at-scale-three-repo-architecture/). `license`, `changes`, and `reviewed_at` are our additions.
 
