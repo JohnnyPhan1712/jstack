@@ -4,9 +4,9 @@ Agent skills for everyday work, collected by Johnny and shared with others. Most
 
 ## Skills
 
-Type [`/johnny-mode`](skills/trial/skill-tools/johnny-mode/SKILL.md) and your goal. It picks the skills below, does the work, and shows proof. It is based on Lauren Tan's [`poteto-mode`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md). You can also start any skill by its own name. ChatGPT uses another sign: `@johnny-mode` in the app, `$johnny-mode` in Codex.
+Once trusted and linked, type [`/johnny-mode`](skills/trial/skill-tools/johnny-mode/SKILL.md) and your goal. It picks available trusted skills, does the work, and shows proof. It is based on Lauren Tan's [`poteto-mode`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md). You can also start any installed skill by its own name. ChatGPT uses another sign: `@johnny-mode` in the app, `$johnny-mode` in Codex.
 
-Skills in `trial` or `trusted` are ready to use. "Only you" means the agent will not start the skill by itself in Claude Code or ChatGPT; `/johnny-mode` counts as you asking.
+Only `trusted` skills are ready for everyday use. Skills in `trial` are for isolated tests. Copies in `review` are saved for later. See [how approval works](.agents/managing-skills.md#testing-for-trusted). "Only you" means the agent will not start the skill by itself in Claude Code or ChatGPT; `/johnny-mode` counts as you asking.
 
 | Topic | Skill | Use it when | Who starts it | Shelf | Source |
 |---|---|---|---|---|---|

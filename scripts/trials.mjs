@@ -5,7 +5,8 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const kinds = { better: { jobs: 2, outcome: 'blind-win' }, easier: { jobs: 3, outcome: 'keep' } };
+const kinds = { better: 'improved', easier: 'simplified' };
+const validCount = n => n === 2 || n === 3;
 const agents = ['claude', 'antigravity', 'chatgpt', 'codex'];
 const text = v => typeof v === 'string' && v.trim().length > 0;
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
@@ -13,7 +14,7 @@ const date = v => /^\d{4}-\d\d-\d\d$/.test(v) && v <= today && Number.isFinite(D
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const folders = dir => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name) : [];
 
-// A shelf move or review date alone preserves the evidence. Local edits invalidate it.
+// Ignore shelf, approval and editorial history. Hash instructions, dependencies and origin.
 export function versionOf(dir) {
   const hash = createHash('sha256');
   function visit(sub) {
@@ -26,7 +27,7 @@ export function versionOf(dir) {
       if (!stat.isFile()) throw new Error('Unexpected link in skill: ' + file);
       let bytes;
       if (file === 'source.json') {
-        const { reviewed_at, trust, ...source } = read(full);
+        const { reviewed_at, trust, changes, ...source } = read(full);
         bytes = Buffer.from(JSON.stringify(source));
       } else bytes = fs.readFileSync(full);
       hash.update(JSON.stringify([file, bytes.length])).update(bytes);
@@ -56,34 +57,36 @@ export function approvalErrors(trust, version) {
   const errors = [];
   if (trust.version !== version) errors.push('skill changed since approval, retest in trial');
   if (!date(trust.approved_at)) errors.push('missing Johnny approval date');
-  if (!Number.isInteger(trust.jobs) || trust.jobs < rule.jobs || trust.outcome !== rule.outcome || !text(trust.summary))
+  if (!validCount(trust.jobs) || trust.outcome !== rule || !text(trust.summary))
     errors.push('missing qualifying result or evidence summary');
   return errors;
 }
 
 export function assess(record, version, deps, hasEvidence = text) {
   if (!record) return { state: 'unstarted', missing: deps };
+  if (record.comparison || (Array.isArray(record.jobs) && record.jobs.some(j => Object.hasOwn(j ?? {}, 'real'))))
+    return { state: 'blocked', missing: ['legacy evidence, archive before paired testing'] };
   if (record.version !== version) return { state: 'blocked', missing: ['changed version, retest'] };
   if (!Object.hasOwn(kinds, record.kind) || !Array.isArray(record.jobs) || !Array.isArray(record.issues))
     return { state: 'blocked', missing: ['invalid record'] };
-  const { jobs, kind, comparison: c } = record;
+  const { jobs } = record;
   const blockers = [...deps, ...record.issues];
-  const missing = [...blockers];
+  const missing = [];
   const passed = check => check?.passed === true && text(check.evidence) && hasEvidence(check.evidence);
   const good = jobs.filter(j => passed(j) && date(j.date) && text(j.task) &&
-    (kind === 'better' || (j.real === true && text(j.repeats))));
+    text(j.model) && text(j.effort) && text(j.without) && text(j.withSkill) &&
+    j.verified === true && ['win', 'tie'].includes(j.benefit));
   const count = new Set(good.map(j => j.task.trim().toLowerCase())).size;
-  const minimum = kinds[kind].jobs;
   if (!text(record.target)) missing.push('goal and pass criteria');
-  if (count < minimum) missing.push(count + '/' + minimum + (kind === 'better' ? ' jobs' : ' real jobs'));
+  if (!validCount(jobs.length) || count !== jobs.length)
+    missing.push(count + ' distinct passing comparisons, need 2 or 3 and all cases complete');
+  if (!good.some(j => j.benefit === 'win')) missing.push('demonstrated benefit');
+  if (jobs.some(j => j?.passed === false || j?.benefit === 'loss')) blockers.push('failed task or regression');
   if (!passed(record.scope)) missing.push('scope check');
   if (!passed(record.group)) missing.push('trusted-only run');
   for (const agent of agents)
     if (!['live', 'static'].includes(record.compatibility?.[agent])) missing.push('check ' + agent);
-  if (kind === 'better' && !(text(c?.pilot) && Number.isInteger(c.pairs) && c.pairs >= 2 &&
-    c.verified === true && c.independent === true && c.forward === 'win' && c.reverse === 'win' &&
-    c.aboveNoise === true && text(c.evidence) && hasEvidence(c.evidence))) missing.push('verified blind win in both orders');
-  return { state: blockers.length ? 'blocked' : missing.length ? 'collecting' : 'ready', missing, count };
+  return { state: blockers.length ? 'blocked' : missing.length ? 'collecting' : 'ready', missing: [...blockers, ...missing], count };
 }
 
 const trials = path.join(root, 'scratch', 'trials');
@@ -119,9 +122,7 @@ function main(args) {
     if (start) {
       const record = { version, kind, target, jobs: [], issues: [],
         scope: { passed: false, evidence: '' }, group: { passed: false, evidence: '' },
-        compatibility: Object.fromEntries(agents.map(a => [a, ''])),
-        ...(kind === 'better' && { comparison: { pilot: '', pairs: 0, verified: false, independent: false,
-          forward: '', reverse: '', aboveNoise: false, evidence: '' } }) };
+        compatibility: Object.fromEntries(agents.map(a => [a, ''])) };
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, JSON.stringify(record, null, 2) + '\n', { flag: 'wx' });
     }
@@ -139,7 +140,7 @@ function main(args) {
     const result = assess(record, version, dependencyProblems(skill.source.needs, skills), localEvidence);
     counts[result.state] = (counts[result.state] ?? 0) + 1;
     if (record || args.length) console.log(n + ' | ' + result.state + ' | ' +
-      (result.missing.join(', ') || (record ? result.count + ' jobs, needs Johnny’s decision' : 'no record')));
+      (result.missing.join(', ') || (record ? result.count + ' comparisons, needs Johnny’s decision' : 'no record')));
   }
   console.log(Object.entries(counts).map(([k, v]) => k + ': ' + v).join(', '));
 }

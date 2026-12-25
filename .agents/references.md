@@ -6,7 +6,15 @@ Skills do not go here. A skill's origin is in its own `source.json`, and skills 
 
 **Adding a source:** only if it has at least one idea worth taking. Write the point, never copy the article. **Keep the entry after an idea is used**, and move that idea from "Not used yet" to "Used" with the file it went to. Work to be done goes in an [issue](issues.md).
 
-All sources below were read on 2026-12-24, not always in full. "Not read" says what is left.
+Sources were read on 2026-12-24 unless dated otherwise. "Not read" says what is left.
+
+## Skill evaluation (2026-12-26)
+
+Used in [entry comparisons](managing-skills.md#entry-comparison):
+
+- [Agent Skills](https://agentskills.io/skill-creation/evaluating-skills) — start with a few realistic tasks and compare individual results and costs.
+- [Anthropic Skill Creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) — run independent sessions with and without guidance together.
+- [Google Chrome](https://github.com/GoogleChrome/modern-web-guidance#evals-to-prove-this-works-well) — check the grader against working and failing examples, then inspect both code and behavior.
 
 ## Lauren Tan: pstack
 
@@ -18,7 +26,7 @@ All sources below were read on 2026-12-24, not always in full. "Not read" says w
   - Proof that fits the work, a way to test each app, questions for numbers, two failed fixes → [checking-the-result.md](../docs/guide/checking-the-result.md)
   - Earn trust first, hand over clearly, ask only when hard to undo, a separate checker → [letting-agents-run.md](../docs/guide/letting-agents-run.md)
   - A check beats a written rule → [AGENTS.md](../AGENTS.md), [check.mjs](../scripts/check.mjs)
-  - One command that picks a playbook and does the work, and a blind test for skills → [johnny-mode](../skills/trial/skill-tools/johnny-mode/SKILL.md)
+  - One command that picks a playbook and does the work → [johnny-mode](../skills/trial/skill-tools/johnny-mode/SKILL.md)
   - Compare with and without a skill, one odd session is not a rule → [managing-skills.md](managing-skills.md)
 - **Skipped:** the whole pack ([ADR 0001](adr/0001-single-skills-not-packs.md)), parts tied to Cursor, model choice
 - **Not read:** most skills, and most of the [24 principles](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md) beyond their summaries
@@ -54,7 +62,7 @@ All sources below were read on 2026-12-24, not always in full. "Not read" says w
 
 - **Link:** [FAQ](https://www.thoughtworks.com/radar/faq)
 - **Good for:** deciding how far to trust something new
-- **Used:** trust levels, and trust only after real use → [managing-skills.md](managing-skills.md)
+- **Used:** trust levels → [managing-skills.md](managing-skills.md)
 - **Not read:** the radar itself
 
 ## GitHub: awesome-copilot

@@ -10,6 +10,8 @@ You own the goal the user gave you. Pick the playbook, use the skills it needs, 
 
 If there is no goal, ask for one in a single sentence and show three examples from the playbook table.
 
+For jstack skills, check the resolved path before use. Only use trusted copies for everyday work, including helpers. Open trial copies only as isolated test subjects. Skip review copies.
+
 Other skills are in the skills folder of the agent you run in: `~/.claude/skills/<name>/SKILL.md` for Claude Code, `~/.gemini/config/skills/<name>/SKILL.md` for Antigravity, `~/.agents/skills/<name>/SKILL.md` for ChatGPT and Codex. Most can only be started by a person, so open the file and follow it. If a skill is missing, say so and carry on without it.
 
 ## Start
@@ -45,7 +47,7 @@ Give your real judgment. Say no, or that something is not worth doing, when that
 
 ## Johnny's agent preferences
 
-Prefer Codex or Claude Code for original work and refining jstack. Use their approved results as references for Antigravity. Stay in the current agent unless asked to switch. Never require a second agent to finish a task.
+Prefer Codex or Claude Code for original work and refining jstack. Use their approved results as references for Antigravity. Stay in the current agent unless asked to switch. Use independent sessions for skill comparisons.
 
 On Antigravity, turn an available reference into observable checks for the task, compare your result against them, fix gaps and rerun. Follow the user's choices and project constraints first. Without a reference, use the brief and project checks. Report any unverified comparison.
 
@@ -71,7 +73,7 @@ None fits? Write a short list of steps, each ending in a check, show it, and fol
 
 These skills are intentionally started directly by the user rather than run mid-task by `johnny-mode`:
 
-- **sharpen**: rewrites your prompt deeper before you send it (returns only the prompt, does not execute the task).
+- **sharpen**: rewrites your prompt deeper before you send it (explains the improvements and returns a prompt without executing it).
 - **setup-issues**: sets up one place for a project's open work, once per project.
 
 ## Useful tools outside jstack
@@ -85,7 +87,5 @@ These skills are intentionally started directly by the user rather than run mid-
 Work alone by default. Use another agent only when the user or your setup allows it, and only for parts that do not depend on each other. Give it the goal, the files, the limits, and what done looks like. Check its work yourself.
 
 ## The reply
-
-When this skill resolves to a jstack checkout with an active trial, follow its [trial procedure](../../../../.agents/managing-skills.md#testing-for-trusted) for the skills actually used, including this one. Record only anonymous evidence in that checkout if writable. Otherwise give a brief handoff. Skip this step for standalone copies.
 
 Use the user's language and plain words. Lead with what changed or what you found. Then the proof, what you did not check, and any decision left for the user. Name each skill you used and what it changed. Mark a guess as a guess.

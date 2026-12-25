@@ -1,4 +1,4 @@
-// Links every skill in skills/trial and skills/trusted into Claude Code, Antigravity, and ChatGPT.
+// Links only skills in skills/trusted into Claude Code, Antigravity, and ChatGPT.
 // Shows a preview by default. Run with --apply to make the changes, or --check to fail if out of sync.
 // It never touches a real folder, or a link that points outside this repo.
 import fs from 'node:fs';
@@ -15,6 +15,12 @@ const targets = {
   Antigravity: { app: home('.gemini', 'config'), dir: home('.gemini', 'config', 'skills') },
   ChatGPT: { app: home('.codex'), dir: home('.agents', 'skills') },
 };
+// Limit a rollout to named skills without touching unrelated existing links.
+const selected = new Set(process.argv.slice(2).filter(a => !a.startsWith('--')));
+const include = name => !selected.size || selected.has(name);
+for (const arg of process.argv.slice(2)) {
+  if (arg.startsWith('--') && !['--check', '--apply'].includes(arg)) throw new Error('Unknown option: ' + arg);
+}
 const check = process.argv.includes('--check');
 const apply = !check && process.argv.includes('--apply');
 const folders = (d) =>
@@ -23,17 +29,18 @@ const folders = (d) =>
 const skills = new Map();
 let failed = false;
 let outOfSync = false;
-for (const shelf of ['trial', 'trusted'])
-  for (const topic of folders(path.join(repo, 'skills', shelf)))
-    for (const name of folders(path.join(repo, 'skills', shelf, topic))) {
-      const dir = path.join(repo, 'skills', shelf, topic, name);
-      if (!fs.existsSync(path.join(dir, 'SKILL.md'))) continue;
-      if (skills.has(name)) {
-        console.error(`Two skills are named ${name}`);
-        failed = true;
-      }
-      skills.set(name, dir);
+const shelf = 'trusted';
+for (const topic of folders(path.join(repo, 'skills', shelf)))
+  for (const name of folders(path.join(repo, 'skills', shelf, topic))) {
+    if (!include(name)) continue;
+    const dir = path.join(repo, 'skills', shelf, topic, name);
+    if (!fs.existsSync(path.join(dir, 'SKILL.md'))) continue;
+    if (skills.has(name)) {
+      console.error(`Two skills are named ${name}`);
+      failed = true;
     }
+    skills.set(name, dir);
+  }
 
 const stat = (p) => fs.lstatSync(p, { throwIfNoEntry: false });
 const same = (a, b) => path.relative(a, b) === '';
@@ -52,6 +59,7 @@ for (const [agent, { app, dir }] of Object.entries(targets)) {
   const add = [], remove = [], blocked = [];
   let kept = 0;
   for (const name of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+    if (!include(name)) continue;
     const p = path.join(dir, name);
     if (stat(p)?.isSymbolicLink() && inRepo(linkTarget(p)) && !(skills.has(name) && same(linkTarget(p), skills.get(name))))
       remove.push(p);

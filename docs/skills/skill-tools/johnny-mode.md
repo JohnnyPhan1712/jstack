@@ -51,7 +51,7 @@ Bạn gõ `/johnny-mode` kèm mục tiêu cho bất kỳ việc thật nào. Đ�
 
 - **Nó làm ngay** những gì dễ hoàn tác, kể cả sửa file. Chỉ muốn nghe ý kiến thì thêm "chưa sửa gì".
 - **Nó hỏi trước** khi xóa dữ liệu, cài phần mềm, gửi tin, đăng, đẩy hay gộp code, tiêu tiền, hoặc đổi cài đặt tài khoản.
-- Khi dùng bản liên kết với jstack, agent [ghi nhận những lần dùng thử](../../../.agents/managing-skills.md#testing-for-trusted) ngay trong công việc. Agent tự kiểm tra phần kỹ thuật, giữ kín tên các phương án khi cần bạn chọn theo gu và gom phần cần bạn quyết vào cuối đợt. Chỉ Johnny quyết định chuyển skill sang `trusted`.
+- Khi [kiểm thử skill](../../../.agents/managing-skills.md#testing-for-trusted), agent chính soạn 2–3 đề và tự kiểm tra kết quả. Mỗi đề có hai agent phụ chạy độc lập trên cùng model nhẹ, một bên dùng skill và một bên không. Johnny có thể duyệt ngay khi đạt. Bạn không cần ghi lại những lần dùng ở dự án khác.
 
 ## Dấu hiệu chạy đúng
 

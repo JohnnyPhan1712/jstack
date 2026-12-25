@@ -1,5 +1,7 @@
 # Các skill
 
+Xem [bảng trạng thái](../../README.md#skills) trước khi dùng. Chỉ cài và dùng hằng ngày các skill ở `trusted`. Skill ở `trial` chỉ dùng trong bài kiểm thử riêng. Bản ở `review` được lưu để xem sau.
+
 Chưa biết chọn skill nào thì gõ [`/johnny-mode`](skill-tools/johnny-mode.md) kèm mục tiêu, nó sẽ chọn giúp bạn.
 
 Muốn gọi thẳng một skill thì gõ `/` và tên của nó, ví dụ `/teach`. Skill nào agent được tự dùng thì trang của skill đó có ghi.

@@ -70,12 +70,12 @@ for (const s of skills.values()) {
   if (!/^[0-9a-f]{40}$/.test(o.commit ?? '')) fail(where, 'source.json needs the full commit id');
   if (!realDate(o.copied_at)) fail(where, 'source.json has no valid "copied_at" date');
   for (const k of ['needs', 'changes']) if (!Array.isArray(o[k])) fail(where, `source.json needs a "${k}" list`);
-  if (s.shelf !== 'review' && !realDate(o.reviewed_at)) fail(where, 'is in use but has no "reviewed_at" date');
+  if (s.shelf !== 'review' && !realDate(o.reviewed_at)) fail(where, 'needs a "reviewed_at" date');
   if (s.shelf === 'trusted') {
     for (const problem of approvalErrors(o.trust, versionOf(s.dir))) fail(where, problem);
     for (const problem of dependencyProblems(o.needs ?? [], skills)) fail(where, problem);
   } else if (o.trust != null) fail(where, 'only a trusted skill can carry an approval');
-  if (realDate(o.reviewed_at) && new Date(o.reviewed_at) < sixMonthsAgo) notes.push(`${s.name} is due for another look (last: ${o.reviewed_at})`);
+  if (s.shelf !== 'review' && realDate(o.reviewed_at) && new Date(o.reviewed_at) < sixMonthsAgo) notes.push(`${s.name} is due for another look (last: ${o.reviewed_at})`);
 }
 
 for (const s of skills.values()) {
@@ -239,7 +239,7 @@ const page = (s) => `${s.topic}/${s.name}.md`;
 const inUse = [...skills.values()].filter((s) => s.shelf !== 'review');
 const skillIndex = fs.existsSync(at('docs/skills/README.md')) ? read(at('docs/skills/README.md')) : '';
 for (const s of inUse) {
-  if (!fs.existsSync(at('docs/skills', page(s)))) fail(rel(s.dir), `is in use but has no page at docs/skills/${page(s)}`);
+  if (!fs.existsSync(at('docs/skills', page(s)))) fail(rel(s.dir), `has no page at docs/skills/${page(s)}`);
   if (!skillIndex.includes(`(${page(s)})`)) fail('docs/skills/README.md', `does not list ${s.name}`);
 }
 const pages = new Set([at('docs/skills/README.md'), ...inUse.map((s) => at('docs/skills', page(s)))]);

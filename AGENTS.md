@@ -4,7 +4,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 
 - Read [SCOPE.md](SCOPE.md) before proposing or changing anything. If a request conflicts with it, say so and let Johnny decide.
 - To add, test, change, or remove a skill, follow [.agents/managing-skills.md](.agents/managing-skills.md). Only Johnny decides that a skill is needed or trusted.
-- At the start of work, run `node scripts/trials.mjs`. When a trial skill helps with the job, [collect evidence](.agents/managing-skills.md#testing-for-trusted) as you work. Bring Johnny only decisions that need him.
+- At the start of work, run `node scripts/trials.mjs`. Use trial skills only in [isolated tests](.agents/managing-skills.md#testing-for-trusted). Leave review copies untouched. Bring Johnny only decisions that need him.
 - To commit, branch, push, or undo, follow [.agents/git.md](.agents/git.md).
 - To find, record, or close open work, follow [.agents/issues.md](.agents/issues.md).
 - To write anything in `docs/`, follow [.agents/writing-docs.md](.agents/writing-docs.md).

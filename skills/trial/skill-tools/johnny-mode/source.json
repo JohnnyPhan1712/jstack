@@ -10,6 +10,7 @@
     "Optional MCP servers, outside jstack: inspo (InspoMCP), designtaste (DesignTaste MCP)"
   ],
   "changes": [
+    "Use isolated paired comparisons for approval and trusted helpers for daily work. Clarify the sharpen output.",
     "Rewritten for Johnny's work, keeping poteto-mode's shape: one command, principles, when to ask, playbooks, proof",
     "Nine short playbooks instead of 22; data, document, and skills are new here, and skills includes a short form of its Eval playbook",
     "Asks before sending, publishing, pushing, or installing, where poteto-mode goes ahead with some of these",
@@ -17,7 +18,7 @@
     "Reuse approved designs, build directly or sketch when needed, and check screens before final review. Use approved Codex or Claude Code work to test and improve Antigravity guidance.",
     "Added lucian-uxui to feature playbook step 4 and optional inspo/designtaste MCP references under Useful tools outside jstack",
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder",
-    "Record active trials during real work, distinguish optional playbook helpers from required skills, and replay UI tasks at two widths before showing working previews"
+    "Distinguish optional playbook helpers from required skills, and replay UI tasks at two widths before showing working previews"
   ],
   "reviewed_at": "2026-12-24"
 }
