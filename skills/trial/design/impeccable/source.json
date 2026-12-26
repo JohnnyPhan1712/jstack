@@ -8,7 +8,8 @@
     "Its own engine program, downloaded from its GitHub releases on first use and checked against engine-checksums.txt"
   ],
   "changes": [
-    "Keep partial dates intact across screens and confirmations."
+    "Keep partial dates intact across screens and confirmations.",
+    "Restrict operational claims, including secondary copy and confirmation states, to supplied facts."
   ],
   "reviewed_at": "2026-12-24"
 }
