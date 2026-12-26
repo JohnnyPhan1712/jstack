@@ -30,7 +30,6 @@ Các trang ở đây viết theo kiểu `/tên-skill`. ChatGPT dùng ký hiệu 
 - [codebase-design](coding/codebase-design.md): chia code thành phần dễ dùng và dễ thử
 - [domain-modeling](coding/domain-modeling.md): thống nhất từ ngữ của dự án và ghi quyết định lớn
 - [improve-codebase-architecture](coding/improve-codebase-architecture.md): tìm chỗ code rối để sắp lại
-- [blast-radius](coding/blast-radius.md): tìm chỗ một thay đổi có thể làm hỏng
 - [tdd](coding/tdd.md): sửa lỗi kèm một test chứng minh
 - [retro](coding/retro.md): rút kinh nghiệm sau một phiên làm việc
 - [create-verification-skill](coding/create-verification-skill.md): cho agent cách tự thử app của bạn
