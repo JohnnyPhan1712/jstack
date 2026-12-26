@@ -13,5 +13,13 @@
     "Names the ChatGPT and Codex skills folder",
     "Use the specification as the expected result for intentional behavior corrections."
   ],
-  "reviewed_at": "2026-12-24"
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "0d370cb47ef4e1a1d87bbadf3828ddb7d8f17fa9d946eeff433dc8719fb76332",
+    "kind": "better",
+    "jobs": 3,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "The report now tests the corrected batch charge against the rounding rule instead of requiring the old, incorrect amount. The two other comparisons preserved half-up ticket pricing and separate file formats. The follow-up kept the agreed rule and both entry points."
+  }
 }

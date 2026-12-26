@@ -78,6 +78,8 @@ Khi nhiều phần của ứng dụng cùng xử lý một quy tắc, dùng [arc
 
 Nếu bạn mô tả được vấn đề nhưng chưa biết tên chuyên môn, dùng [reframe](../skills/learning/reframe.md) để tìm thuật ngữ và viết lại yêu cầu kèm ví dụ.
 
+Nếu cùng một lỗi cứ xuất hiện ở nhiều phần của dự án, dùng [improve-codebase-architecture](../skills/coding/improve-codebase-architecture.md) để xem sơ đồ trước và sau khi sửa, rồi chọn phần cần làm trước.
+
 ## Khi muốn làm tiếp ở phiên mới
 
 Nêu phần việc đang dở để agent đối chiếu lịch sử dự án với các file hiện tại. Nếu dùng [johnny-mode](../skills/skill-tools/johnny-mode.md#làm-tiếp-việc-cũ), bạn có thể gõ `/johnny-mode pick-up` kèm tên việc.
