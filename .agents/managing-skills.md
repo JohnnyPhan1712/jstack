@@ -171,7 +171,7 @@ A new version is new text, so approval of the old one does not cover it. Compare
 
 A skill in `trial/` or `trusted/` is due six months after its `reviewed_at`. An agent working in this repo names the skills that are due, and Johnny decides when to do them.
 
-For each one: do we still use it, does it still work, and does it still fit [SCOPE.md](../SCOPE.md)? Say whether the original has a newer version, but do not take it. Then Johnny chooses: keep, change, or remove. [`skill-stocktake`](../skills/trial/skill-tools/skill-stocktake/SKILL.md) can help find overlap and old content. Keeping it sets a new `reviewed_at`.
+For each one: do we still use it, does it still work, and does it still fit [SCOPE.md](../SCOPE.md)? Say whether the original has a newer version, but do not take it. Then Johnny chooses: keep, change, or remove. [`skill-stocktake`](../skills/trusted/skill-tools/skill-stocktake/SKILL.md) can help find overlap and old content. Keeping it sets a new `reviewed_at`.
 
 Adapted from [awesome-copilot's six-month re-review](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md), which a nightly job starts. Ours has no job yet.
 

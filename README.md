@@ -45,7 +45,7 @@ Only `trusted` skills are ready for everyday use. Skills in `trial` are for isol
 <tr><th colspan="5" align="left">Skill tools</th></tr>
 <tr><td><a href="skills/trusted/skill-tools/skill-security/SKILL.md"><code>skill-security</code></a></td><td>You want to know if a skill is safe</td><td>You or the agent</td><td>trusted</td><td><a href="https://github.com/superagent-ai/skills/tree/main/skills/skill-security">Superagent</a>, changed</td></tr>
 <tr><td><a href="skills/trusted/skill-tools/writing-for-agents/SKILL.md"><code>writing-for-agents</code></a></td><td>You write or change a skill or an <code>AGENTS.md</code></td><td>You or the agent</td><td>trusted</td><td><a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md">Matt Pocock</a></td></tr>
-<tr><td><a href="skills/trial/skill-tools/skill-stocktake/SKILL.md"><code>skill-stocktake</code></a></td><td>You want to find skills that overlap or are out of date</td><td>Only you</td><td>trial</td><td><a href="https://github.com/affaan-m/ECC/blob/main/skills/skill-stocktake/SKILL.md">ECC</a>, changed</td></tr>
+<tr><td><a href="skills/trusted/skill-tools/skill-stocktake/SKILL.md"><code>skill-stocktake</code></a></td><td>You want to find skills that overlap or are out of date</td><td>Only you</td><td>trusted</td><td><a href="https://github.com/affaan-m/ECC/blob/main/skills/skill-stocktake/SKILL.md">ECC</a>, changed</td></tr>
 </tbody>
 </table>
 

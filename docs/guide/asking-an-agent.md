@@ -80,6 +80,8 @@ Nếu bạn mô tả được vấn đề nhưng chưa biết tên chuyên môn,
 
 Nếu cùng một lỗi cứ xuất hiện ở nhiều phần của dự án, dùng [improve-codebase-architecture](../skills/coding/improve-codebase-architecture.md) để xem sơ đồ trước và sau khi sửa, rồi chọn phần cần làm trước.
 
+Khi cần rà lại các skill đã cài, dùng [skill-stocktake](../skills/skill-tools/skill-stocktake.md) và nêu tên agent cần xem. Kiểm tra lý do trước khi quyết định bỏ một skill.
+
 ## Khi muốn làm tiếp ở phiên mới
 
 Nêu phần việc đang dở để agent đối chiếu lịch sử dự án với các file hiện tại. Nếu dùng [johnny-mode](../skills/skill-tools/johnny-mode.md#làm-tiếp-việc-cũ), bạn có thể gõ `/johnny-mode pick-up` kèm tên việc.

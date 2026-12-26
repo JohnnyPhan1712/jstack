@@ -18,5 +18,13 @@
     "Select the requested inventory or original scan host before defaulting to the current agent.",
     "Require an actionable instruction or resource before recommending Keep."
   ],
-  "reviewed_at": "2026-12-24"
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "a995f57d85b1aee8da77014baafb1b38630121003120acc47003c1ac059a72b4",
+    "kind": "better",
+    "jobs": 3,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "A replay of a two-skill inventory flagged empty instructions previously marked Keep. The checklist rejected a placeholder and kept a useful one-line command. Full cache completion and an unchanged quick scan passed with isolated test data."
+  }
 }
