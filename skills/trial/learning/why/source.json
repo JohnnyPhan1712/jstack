@@ -6,7 +6,8 @@
   "license": "MIT",
   "needs": [],
   "changes": [
-    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex",
+    "Keep the source identifier beside each decision in the timeline."
   ],
   "reviewed_at": "2026-12-24"
 }

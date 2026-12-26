@@ -2,7 +2,7 @@
 
 ## Nó làm gì
 
-Trả lời câu hỏi "**vì sao nó được làm như vậy?**" dựa trên lịch sử: các commit, trao đổi trong pull request, và nguồn khác nếu chưa đủ. Nó trích lời người viết, đánh dấu chỗ nào là suy đoán, và nói rõ điều gì lịch sử không trả lời được.
+Trả lời câu hỏi "**vì sao nó được làm như vậy?**" dựa trên lịch sử: các commit, trao đổi trong pull request, và nguồn khác nếu chưa đủ. Mỗi quyết định, kể cả lựa chọn ban đầu, có mã commit, số pull request hoặc liên kết nguồn đi kèm. Agent trích lời người viết, đánh dấu chỗ nào là suy đoán, và nói rõ điều gì lịch sử không trả lời được.
 
 Không có nó, agent dễ nhìn code rồi tự nghĩ ra một lý do nghe hợp lý.
 
