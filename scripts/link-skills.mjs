@@ -1,4 +1,4 @@
-// Links only skills in skills/trusted into Claude Code, Antigravity, and ChatGPT.
+// Links skills in skills/trusted and skills/trial, never skills/review, into Claude Code, Antigravity, and ChatGPT.
 // Shows a preview by default. Run with --apply to make the changes, or --check to fail if out of sync.
 // It never touches a real folder, or a link that points outside this repo.
 import fs from 'node:fs';
@@ -29,8 +29,7 @@ const folders = (d) =>
 const skills = new Map();
 let failed = false;
 let outOfSync = false;
-const shelf = 'trusted';
-for (const name of folders(path.join(repo, 'skills', shelf))) {
+for (const shelf of ['trusted', 'trial']) for (const name of folders(path.join(repo, 'skills', shelf))) {
   if (!include(name)) continue;
   const dir = path.join(repo, 'skills', shelf, name);
   if (fs.existsSync(path.join(dir, 'SKILL.md'))) skills.set(name, dir);

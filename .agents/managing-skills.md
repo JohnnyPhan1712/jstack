@@ -13,7 +13,7 @@ suggested  →  trial  →  trusted
 | Shelf | Meaning | Can agents use it? |
 |---|---|---|
 | `skills/review/` | Saved for later, untouched | No |
-| `skills/trial/` | Cleared for testing, tests pending or incomplete | Tests only |
+| `skills/trial/` | Cleared for use, benefit not yet proven | Yes, as a trial |
 | `skills/trusted/` | This version passed [final review](#final-review) | Yes |
 
 Each skill sits directly in its shelf: `skills/<shelf>/<skill>/`. Topics group the [README](../README.md) table and the pages in `docs/skills/<topic>/`.
@@ -31,7 +31,7 @@ Each skill sits directly in its shelf: `skills/<shelf>/<skill>/`. Topics group t
 
 Create a topic heading and docs folder with its first skill. Add a topic only when a skill fits none of these.
 
-Only link trusted skills for everyday work. Keep trial copies isolated from normal agent discovery.
+Install both `trial` and `trusted`. Real use of a trial skill shows whether it earns its place. When both fit, prefer the trusted one, and say when a result relied on a trial skill. Never install `review`. In a [comparison](#entry-comparison), keep the installed copy away from the side that must not have it.
 
 The shelves are adapted from [Matt Pocock's folders](https://github.com/mattpocock/skills/tree/main/skills) and the levels in [Technology Radar](https://www.thoughtworks.com/radar/faq).
 

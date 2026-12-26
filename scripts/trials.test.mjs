@@ -159,7 +159,7 @@ test('only editorial changes preserve the tested version', t => {
   assert.notEqual(versionOf(dir), version);
 });
 
-test('link preview includes only trusted skills and respects named rollouts', t => {
+test('link preview includes trusted and trial skills and respects named rollouts', t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jstack-links-'));
   fs.mkdirSync(path.join(dir, 'scripts'));
   const script = path.join(dir, 'scripts', 'link-skills.mjs');
@@ -176,12 +176,12 @@ test('link preview includes only trusted skills and respects named rollouts', t 
   });
   const all = preview();
   assert.equal(all.status, 0);
-  assert.match(all.stdout, /\+ trusted-example/);
-  assert.doesNotMatch(all.stdout, /\+ (review|trial)-example/);
+  for (const shelf of ['trusted', 'trial']) assert.match(all.stdout, new RegExp('\\+ ' + shelf + '-example'));
+  assert.doesNotMatch(all.stdout, /\+ review-example/);
   assert.doesNotMatch(preview('trial-example').stdout, /\+ trusted-example/);
 });
 
-test('fresh install links only trusted skills in three app homes and is idempotent', t => {
+test('fresh install links trusted and trial skills in three app homes and is idempotent', t => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'jstack install '));
   t.after(() => fs.rmSync(temp, { recursive: true }));
   const home = path.join(temp, 'profile');
@@ -207,11 +207,12 @@ test('fresh install links only trusted skills in three app homes and is idempote
   assert.equal(run(script, '--check').status, 0);
   const again = run(script, '--apply');
   assert.equal(again.status, 0);
-  assert.equal(again.stdout.match(/linked 0, removed 0 old, already right 1/g)?.length, 3);
+  assert.equal(again.stdout.match(/linked 0, removed 0 old, already right 2/g)?.length, 3);
   for (const dir of dirs) {
-    assert.deepEqual(fs.readdirSync(dir), ['trusted-example']);
-    assert.equal(fs.realpathSync(path.join(dir, 'trusted-example')),
-      fs.realpathSync(path.join(repo, 'skills/trusted/trusted-example')));
+    assert.deepEqual(fs.readdirSync(dir), ['trial-example', 'trusted-example']);
+    for (const shelf of ['trial', 'trusted'])
+      assert.equal(fs.realpathSync(path.join(dir, shelf + '-example')),
+        fs.realpathSync(path.join(repo, 'skills', shelf, shelf + '-example')));
   }
 });
 

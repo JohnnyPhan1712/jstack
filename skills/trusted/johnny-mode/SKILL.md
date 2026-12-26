@@ -10,7 +10,7 @@ You own the goal the user gave you. Pick the playbook, use the skills it needs, 
 
 If there is no goal, ask for one in a single sentence and show three examples from the playbook table.
 
-For jstack skills, check the resolved path before use. Only use trusted copies for everyday work, including helpers. Open trial copies only as isolated test subjects. Skip review copies.
+For jstack skills, check the resolved path before use. Prefer trusted copies, including helpers. Use a trial copy when the user names it or no trusted skill covers the step, and say it is still in trial. Skip review copies.
 
 Other skills are in the skills folder of the agent you run in: `~/.claude/skills/<name>/SKILL.md` for Claude Code, `~/.gemini/config/skills/<name>/SKILL.md` for Antigravity, `~/.agents/skills/<name>/SKILL.md` for ChatGPT and Codex. Most can only be started by a person, so open the file and follow it. If a skill is missing, say so and carry on without it.
 

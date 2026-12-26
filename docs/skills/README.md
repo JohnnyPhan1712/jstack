@@ -1,6 +1,6 @@
 # Các skill
 
-Xem [bảng trạng thái](../../README.md#skills) trước khi dùng. Chỉ cài và dùng hằng ngày các skill ở `trusted`. Skill ở `trial` chỉ dùng trong bài kiểm thử riêng. Bản ở `review` được lưu để xem sau.
+Xem [bảng trạng thái](../../README.md#skills) trước khi dùng. Skill ở `trusted` đã qua kiểm thử. Skill ở `trial` cũng được cài để dùng thử, nhưng chưa chắc có ích, nên hãy xem kỹ kết quả hơn. Bản ở `review` được lưu để xem sau.
 
 Chưa biết chọn skill nào thì gõ [`/johnny-mode`](skill-tools/johnny-mode.md) kèm mục tiêu, nó sẽ chọn giúp bạn.
 

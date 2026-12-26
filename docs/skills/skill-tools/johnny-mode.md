@@ -40,7 +40,7 @@ Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jsta
 
 ## Khi nào dùng
 
-Một skill có thể được nhắc trong playbook khi còn ở `trial`. Agent chỉ dùng các skill của jstack trong công việc hằng ngày khi chúng đã lên `trusted`.
+Agent ưu tiên skill ở `trusted`. Nó dùng skill ở `trial` khi bạn gọi tên, hoặc khi không có skill `trusted` nào làm được bước đó, và sẽ nói rõ skill đó còn đang thử.
 
 Bạn gõ `/johnny-mode` kèm mục tiêu cho bất kỳ việc thật nào. Đã biết rõ mình cần skill nào thì gọi thẳng skill đó.
 

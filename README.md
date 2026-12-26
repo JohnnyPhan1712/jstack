@@ -4,9 +4,9 @@ Agent skills for everyday work, collected by Johnny and shared with others. Most
 
 ## Skills
 
-Type [`/johnny-mode`](skills/trusted/johnny-mode/SKILL.md) and your goal. This command is `trusted`. It picks available trusted skills, does the work, and shows proof. It is based on Lauren Tan's [`poteto-mode`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md). You can also start any installed skill by its own name. ChatGPT uses another sign: `@johnny-mode` in the app, `$johnny-mode` in Codex.
+Type [`/johnny-mode`](skills/trusted/johnny-mode/SKILL.md) and your goal. This command is `trusted`. It picks available skills, trusted ones first, does the work, and shows proof. It is based on Lauren Tan's [`poteto-mode`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md). You can also start any installed skill by its own name. ChatGPT uses another sign: `@johnny-mode` in the app, `$johnny-mode` in Codex.
 
-Only `trusted` skills are ready for everyday use. Skills in `trial` are for isolated tests. Copies in `review` are saved for later. See [how approval works](.agents/managing-skills.md#testing-for-trusted). "Only you" means the agent will not start the skill by itself in Claude Code or ChatGPT; `/johnny-mode` counts as you asking.
+`trusted` skills have passed our tests. `trial` skills are installed too, but their benefit is not proven yet, so check their results more closely. Copies in `review` are saved for later. See [how approval works](.agents/managing-skills.md#testing-for-trusted). "Only you" means the agent will not start the skill by itself in Claude Code or ChatGPT; `/johnny-mode` counts as you asking.
 
 <table>
 <thead><tr><th>Skill</th><th>Use it when</th><th>Who starts it</th><th>Shelf</th><th>Source</th></tr></thead>
@@ -54,7 +54,7 @@ Only `trusted` skills are ready for everyday use. Skills in `trial` are for isol
 
 Read the Vietnamese [guide](docs/guide/README.md) and [skill pages](docs/skills/README.md).
 
-### Link trusted skills
+### Link the skills
 
 Keep a local copy of this repository in a stable folder. With Git, Node.js and access to this repo, start from a terminal in the parent folder. Skip the first two commands if you are already inside your copy.
 
@@ -64,7 +64,7 @@ cd jstack
 node scripts/link-skills.mjs
 ```
 
-Review the preview for Claude Code, Antigravity and ChatGPT (including Codex). The [linker](scripts/link-skills.mjs) selects only `skills/trusted`. It skips apps whose settings folders are missing. If an app is skipped, open it once and check the preview again. A line starting with `!` means a name is already taken. Inspect the existing folder before deciding which copy to use.
+Review the preview for Claude Code, Antigravity and ChatGPT (including Codex). The [linker](scripts/link-skills.mjs) selects `skills/trusted` and `skills/trial`, never `skills/review`. It skips apps whose settings folders are missing. If an app is skipped, open it once and check the preview again. A line starting with `!` means a name is already taken. Inspect the existing folder before deciding which copy to use.
 
 ```sh
 node scripts/link-skills.mjs --apply
@@ -73,7 +73,7 @@ node scripts/link-skills.mjs --check
 
 For each intended app, expect zero additions and removals and a positive “already right” count. Open a new session and check that `johnny-mode` is available. Links point into this copy, so moving or editing it affects the linked skills. After `git pull --ff-only`, repeat the preview, apply and check steps to pick up changes in membership.
 
-If using a separate installer, limit discovery to `skills/trusted`. The repo root also contains skills awaiting evaluation.
+If using a separate installer, limit discovery to `skills/trusted` and `skills/trial`. The repo root can also contain skills awaiting evaluation.
 
 ## Suggesting or changing something
 

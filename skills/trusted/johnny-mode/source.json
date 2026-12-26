@@ -26,15 +26,16 @@
     "Route public source gaps and missing design references to optional tools in the relevant playbooks.",
     "Apply standing approval after final review and preserve owner-only judgments and removal decisions.",
     "Use existing project records and a short handoff for unattended work.",
-    "Check downstream behavior and written requirements directly. Compare skill candidates against the catalog and prior decisions."
+    "Check downstream behavior and written requirements directly. Compare skill candidates against the catalog and prior decisions.",
+    "Prefer trusted skills and allow trial skills with disclosure, as Johnny directed."
   ],
   "reviewed_at": "2026-12-26",
   "trust": {
-    "version": "19d18bf519feec0b7ca90125b392db6b951194c5ac5e6fc70c00d25093bf91fc",
+    "version": "f9e50a53a3549e225efb9b04e435723cef59066046908e7db33d593ffef0e1aa",
     "kind": "better",
     "jobs": 3,
     "outcome": "improved",
     "approved_at": "2026-12-26",
-    "summary": "Three routing comparisons replaced retired helper calls with downstream execution, written requirement checks and direct source comparison. Project verification and pull request guidance stayed intact."
+    "summary": "Three routing comparisons replaced retired helper calls with downstream execution, written requirement checks and direct source comparison. Project verification and pull request guidance stayed intact. Johnny then directed that trial skills be usable. That rule change was not compared."
   }
 }

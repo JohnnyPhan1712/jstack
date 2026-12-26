@@ -5,6 +5,6 @@
 3. Summarize what is done, what remains and the next step. Ask only if a missing decision changes what to do.
 4. Continue with the matching playbook. Preserve current edits and skip completed work.
 
-For several workstreams, use **recall** if trusted and available. For changes since the user stepped away from this chat, use **ketchup** if trusted and available. Otherwise summarize directly from accessible history.
+For several workstreams, use **recall** if available. For changes since the user stepped away from this chat, use **ketchup** if available. Otherwise summarize directly from accessible history.
 
 **Done when** the user can see where work resumed and what was verified.
