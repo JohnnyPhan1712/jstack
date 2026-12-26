@@ -2,7 +2,7 @@
 
 **Read a candidate:** When the built-in reader cannot get a public source, follow [source lookup](investigate.md#source-lookup). Keep the review incomplete until you can inspect the required files.
 
-**Find one:** use **find-skills**. It reads top candidates and compares them with existing skills, `SCOPE.md`, and `rejected.md` before proposing.
+**Find one:** Search the catalog first, then inspect the strongest external candidates and their required files. Compare them with existing skills, `SCOPE.md`, and `rejected.md` before proposing one.
 
 **Check one for safety:** use **skill-security**. Never run anything from the skill before this. Its score is a starting point: open each finding, then decide.
 

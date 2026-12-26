@@ -5,7 +5,7 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Optional skills: architect, blast-radius, codebase-design, course, create-verification-skill, docx, domain-modeling, find-skills, grilling, how, impeccable, improve-codebase-architecture, ketchup, lucian-uxui, maintain-verification-skill, pptx, pr, recall, reframe, retro, skill-security, skill-stocktake, tdd, teach, to-questionnaire, two-axis-review, why, writing-for-agents, xlsx",
+    "Optional skills: architect, codebase-design, course, create-verification-skill, docx, domain-modeling, grilling, how, impeccable, improve-codebase-architecture, ketchup, lucian-uxui, maintain-verification-skill, pptx, pr, recall, reframe, retro, skill-security, skill-stocktake, tdd, teach, to-questionnaire, why, writing-for-agents, xlsx",
     "Optional, outside jstack: agent-reach",
     "Optional MCP servers, outside jstack: inspo (InspoMCP), designtaste (DesignTaste MCP)"
   ],
@@ -25,15 +25,16 @@
     "Use plain language directly without a separate editing skill.",
     "Route public source gaps and missing design references to optional tools in the relevant playbooks.",
     "Apply standing approval after final review and preserve owner-only judgments and removal decisions.",
-    "Use existing project records and a short handoff for unattended work."
+    "Use existing project records and a short handoff for unattended work.",
+    "Check downstream behavior and written requirements directly. Compare skill candidates against the catalog and prior decisions."
   ],
   "reviewed_at": "2026-12-26",
   "trust": {
-    "version": "c32d4fef3669f1d60d218aeab9b78ce3babd805bb4559b9460134be4915a12b7",
+    "version": "f5c39b53993d4f8e3943b4ba3a15dd5d54fa421fc5e198fcfc0da48c3c477ce5",
     "kind": "better",
     "jobs": 3,
     "outcome": "improved",
     "approved_at": "2026-12-26",
-    "summary": "Two unattended routing tests reused existing project records without a second decision log. A third retained approval before pushing or publishing."
+    "summary": "Three routing comparisons replaced retired helper calls with downstream execution, written requirement checks and direct source comparison. Project verification and pull request guidance stayed intact."
   }
 }
