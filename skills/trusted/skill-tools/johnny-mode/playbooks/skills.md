@@ -1,5 +1,7 @@
 # Skills
 
+**Read a candidate:** When the built-in reader cannot get a public source, follow [source lookup](investigate.md#source-lookup). Keep the review incomplete until you can inspect the required files.
+
 **Find one:** use **find-skills**. It reads top candidates and compares them with existing skills, `SCOPE.md`, and `rejected.md` before proposing.
 
 **Check one for safety:** use **skill-security**. Never run anything from the skill before this. Its score is a starting point: open each finding, then decide.
@@ -14,4 +16,4 @@
 
 **When tuning jstack for Antigravity**, turn approved Codex or Claude Code work into observable checks. Compare both runs on Antigravity and report remaining gaps against the reference. Disclose missing live runs.
 
-**Done when** Johnny has one recommendation per skill with evidence and limits. A tie alone leaves the benefit unproven. Only Johnny approves promotion or removal.
+**Done when** Johnny has one recommendation per skill with evidence and limits. A tie alone leaves the benefit unproven. Use [final review](../../../../../.agents/managing-skills.md#final-review) to promote a fully verified version under Johnny’s standing approval without asking again. Wait for any required personal judgment. Only Johnny decides removal.

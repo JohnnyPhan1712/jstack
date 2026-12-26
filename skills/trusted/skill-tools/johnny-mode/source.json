@@ -5,7 +5,7 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Optional skills: architect, blast-radius, codebase-design, course, create-verification-skill, docx, domain-modeling, find-skills, grilling, how, impeccable, improve-codebase-architecture, ketchup, lucian-uxui, maintain-verification-skill, pptx, pr, recall, reframe, retro, show-me-your-work, skill-security, skill-stocktake, tdd, teach, to-questionnaire, two-axis-review, unslop, why, writing-for-agents, xlsx",
+    "Optional skills: architect, blast-radius, codebase-design, course, create-verification-skill, docx, domain-modeling, find-skills, grilling, how, impeccable, improve-codebase-architecture, ketchup, lucian-uxui, maintain-verification-skill, pptx, pr, recall, reframe, retro, show-me-your-work, skill-security, skill-stocktake, tdd, teach, to-questionnaire, two-axis-review, why, writing-for-agents, xlsx",
     "Optional, outside jstack: agent-reach",
     "Optional MCP servers, outside jstack: inspo (InspoMCP), designtaste (DesignTaste MCP)"
   ],
@@ -21,14 +21,18 @@
     "Distinguish optional playbook helpers from required skills, and replay UI tasks at two widths before showing working previews",
     "Resume work directly from available history and current files without a separate transfer step.",
     "Route adoption, creation and revision separately and compare edits against the saved original.",
-    "Route repeated errors to correct and instruction audits to no-prose with isolated, blinded comparisons."
+    "Route repeated errors to correct and instruction audits to no-prose with isolated, blinded comparisons.",
+    "Use plain language directly without a separate editing skill.",
+    "Route public source gaps and missing design references to optional tools in the relevant playbooks.",
+    "Apply standing approval after final review and preserve owner-only judgments and removal decisions."
   ],
-  "reviewed_at": "2026-12-24",
+  "reviewed_at": "2026-12-26",
   "trust": {
-    "version": "0621f0f30609aea5a6a17573efc6b5567d76dc1a9b9e42079af17c219786ece3",
-    "kind": "easier",
-    "outcome": "owner-use",
+    "version": "387288787d25be8fe420cc5a84b1c5fb3b3306fbd9b138854277ab3c99a7dfe4",
+    "kind": "better",
+    "jobs": 3,
+    "outcome": "improved",
     "approved_at": "2026-12-26",
-    "summary": "Johnny approved continued personal use after routing checks for recurring mistakes, instruction audits and resuming prior work."
+    "summary": "After separate tool routing checks, three simulated review decisions applied standing approval to both qualifying versions and preserved personal ratings and removal decisions."
   }
 }

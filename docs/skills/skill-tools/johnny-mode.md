@@ -32,9 +32,15 @@ Mặc định bạn chỉ duyệt lần cuối. Agent tự thử thao tác trên
 
 ### Khi dùng nhiều công cụ
 
+Khi tra cứu hoặc xem xét một skill, agent đọc nguồn công khai bằng công cụ có sẵn trước. Nếu thiếu nội dung bài viết, bình luận, tệp hoặc phụ đề, agent có thể dùng [Agent Reach](../../../skills/trusted/skill-tools/johnny-mode/playbooks/investigate.md#source-lookup) ở chế độ chỉ đọc. Nếu vẫn thiếu, agent báo rõ phần chưa kiểm chứng.
+
+Khi thiết kế, agent ưu tiên mẫu bạn đã chọn. Nếu thiếu mẫu, agent có thể [tra bố cục bằng InspoMCP hoặc tìm phông chữ và bảng màu bằng DesignTaste](../../../skills/trusted/skill-tools/johnny-mode/playbooks/feature.md#screen-design).
+
 Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jstack. Antigravity đối chiếu sản phẩm với mẫu đã duyệt nếu có, tự sửa và kiểm tra lại. Khi [thử thay đổi cho Antigravity](../../../skills/trusted/skill-tools/johnny-mode/playbooks/skills.md), agent so hai lượt có và không có hướng dẫn trên cùng đề, rồi báo phần nào đã đạt mức của mẫu.
 
 ## Khi nào dùng
+
+Một skill có thể được nhắc trong playbook khi còn ở `trial`. Agent chỉ dùng các skill của jstack trong công việc hằng ngày khi chúng đã lên `trusted`.
 
 Bạn gõ `/johnny-mode` kèm mục tiêu cho bất kỳ việc thật nào. Đã biết rõ mình cần skill nào thì gọi thẳng skill đó.
 
@@ -61,7 +67,7 @@ Bạn gõ `/johnny-mode` kèm mục tiêu cho bất kỳ việc thật nào. Đ�
 - **Nó hỏi trước** khi xóa dữ liệu, cài phần mềm, gửi tin, đăng, đẩy hay gộp code, tiêu tiền, hoặc đổi cài đặt tài khoản.
 - Khi thêm skill có sẵn hoặc tạo mới, agent chính [so sánh](../../../.agents/managing-skills.md#testing-for-trusted) 2–3 tình huống có và không có skill. Mỗi bên chạy độc lập trên cùng model nhẹ.
 - Khi [sửa skill](../../../.agents/managing-skills.md#changing-a-skill), agent lưu bản cũ rồi so với bản mới trên ba bài. Bản mới phải sửa được lỗi cũ, áp dụng được cho tình huống khác và giữ được hành vi từng chạy đúng.
-- Nếu cần biết giao diện nào hợp gu hoặc câu trả lời nào giúp bạn hiểu hơn, agent gom các cặp A/B để bạn xem một lần, giữ kín bên nào dùng skill. Bạn có thể chọn A, B, hòa, cả hai chưa đạt hoặc để sau. Agent chờ bạn đánh giá rồi mới đề nghị đưa skill lên `trusted`.
+- Nếu cần biết giao diện nào hợp gu hoặc câu trả lời nào giúp bạn hiểu hơn, agent gom các cặp A/B để bạn xem một lần, giữ kín bên nào dùng skill. Bạn có thể chọn A, B, hòa, cả hai chưa đạt hoặc để sau. Agent chờ bạn đánh giá các cặp này. Khi bản đã thử đạt đủ [điều kiện](../../../.agents/managing-skills.md#final-review), agent đưa lên `trusted` mà không hỏi lại.
 
 ## Dấu hiệu chạy đúng
 

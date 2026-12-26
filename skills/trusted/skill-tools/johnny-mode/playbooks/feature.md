@@ -13,6 +13,7 @@
 ## Screen design
 
 - Reuse the chosen sample or existing design system. Carry over type, colors, layout and the main action visible on entry. Skip reconfirmation.
+- If a reference is missing, use available tools for that gap only. Use **inspo** (InspoMCP) for real screen layouts and components, **designtaste** (DesignTaste MCP) for licensed fonts and contrast-checked palettes. Without them, use local examples and check contrast yourself.
 - With a clear brief and no established look, design directly. If the direction is unclear, sketch two or three distinct options locally. Compare them against the main task, pick the strongest and build it. Pause for a choice only if requested or if the goal itself needs clarification.
 - Use design skills only on request or for a specific gap. For example, use **impeccable** to resolve unclear hierarchy or **lucian-uxui** for a particular interaction. Preserve the chosen look.
 
