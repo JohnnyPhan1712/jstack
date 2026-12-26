@@ -10,7 +10,9 @@
   "changes": [
     "Says where the other skills are; teach in the user's language",
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder",
-    "Use plain language directly without a separate editing skill."
+    "Use plain language directly without a separate editing skill.",
+    "Explain which input or condition must remain the same across repeated actions.",
+    "Check elapsed time in examples against the actual expiry boundary."
   ],
   "reviewed_at": "2026-12-24"
 }
