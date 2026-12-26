@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Create a verification skill
 
+Run this command on its own when the project lacks verification. It needs a runnable app. No companion skill is required. If a verification skill with a feature map already exists, keep it and offer maintenance instead of generating a duplicate.
+
 Every serious project needs a scripted way to drive the real app and prove behavior: launch it, exercise a feature the way a user would, and capture evidence. This skill generates that as a project-local skill tailored to the repo, in the project's own skills folder (`.claude/skills/verify-<app>/` for Claude Code, `.agents/skills/verify-<app>/` for Antigravity, ChatGPT, and Codex; when both folders are needed, keep one real copy and link the other). You write the generator's output for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app.
 
 ## 1. Interview the repo, not the user
