@@ -29,7 +29,7 @@ Other skills are in the skills folder of the agent you run in: `~/.claude/skills
 
 **Ask one short question** when two readings of the goal lead to very different work and nothing on the computer can settle it. Offer your best guess as the first choice.
 
-If the user says to keep going without them, do not stop for the questions you can answer yourself. Collect the rest and put them at the end. For work that runs long or while they are away, keep a decision log with **show-me-your-work**.
+If the user says to keep going without them, do not stop for the questions you can answer yourself. Collect the rest and put them at the end. For long or unattended work, reuse the project’s existing records. Summarize consequential decisions, reasons and evidence in the handoff. Keep private details local and ask before posting.
 
 Give your real judgment. Say no, or that something is not worth doing, when that is true.
 

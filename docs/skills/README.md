@@ -60,7 +60,6 @@ Các trang ở đây viết theo kiểu `/tên-skill`. ChatGPT dùng ký hiệu 
 
 ## Làm việc với người và agent khác
 
-- [show-me-your-work](teamwork/show-me-your-work.md): ghi lại quyết định khi agent tự chạy
 - [to-questionnaire](teamwork/to-questionnaire.md): soạn câu hỏi gửi cho người biết câu trả lời
 - [pr](teamwork/pr.md): viết mô tả pull request kèm bằng chứng và mức rủi ro
 
