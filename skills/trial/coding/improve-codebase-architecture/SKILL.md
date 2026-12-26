@@ -47,7 +47,7 @@ For each candidate, render a card with:
 - **Files**: which files/modules are involved
 - **Problem**: why the current architecture is causing friction
 - **Solution**: plain English description of what would change
-- **Benefits**: explained in terms of locality and leverage, and how tests would improve
+- **Benefits**: explain locality, leverage and how tests improve. For a bug fix, compute expected values from the requirement. Show a failing input and its corrected result. Compare old and new outputs for equality only where behavior should stay unchanged.
 - **Before / After diagram**: side-by-side, custom-drawn, illustrating the shallowness and the deepening
 - **Recommendation strength**: one of `Strong`, `Worth exploring`, `Speculative`, rendered as a badge
 

@@ -10,7 +10,8 @@
   ],
   "changes": [
     "Says where the other skills are",
-    "Names the ChatGPT and Codex skills folder"
+    "Names the ChatGPT and Codex skills folder",
+    "Use the specification as the expected result for intentional behavior corrections."
   ],
   "reviewed_at": "2026-12-24"
 }
