@@ -5,6 +5,8 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [],
-  "changes": [],
+  "changes": [
+    "Keep proposed aliases and disputed meanings out of glossary edits until agreed."
+  ],
   "reviewed_at": "2026-12-24"
 }
