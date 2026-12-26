@@ -43,6 +43,8 @@ Cho tôi xem ảnh trước và sau, và kiểm tra trong cơ sở dữ liệu l
 
 **Khi app thay đổi.** Hướng dẫn sẽ cũ dần. Sau mỗi thay đổi lớn, bảo agent so lại hướng dẫn với app thật. Lauren Tan làm việc này ít nhất mỗi ngày một lần; với dự án nhỏ thì không cần tới mức đó (ý kiến của chúng tôi).
 
+Với Word, dùng [docx](../skills/documents/docx.md) để kiểm tra cấu trúc trước khi xuất. Đọc lại từng trang và so nội dung trong ô bảng, dấu đầu dòng với bản gốc.
+
 Với PowerPoint, dùng [pptx](../skills/documents/pptx.md) để xuất từng trang thành ảnh. So số liệu trên biểu đồ với nguồn và đọc thử kết luận ở kích thước trình chiếu.
 
 ## Dấu hiệu đáng ngờ

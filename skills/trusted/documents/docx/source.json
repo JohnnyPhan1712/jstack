@@ -18,5 +18,13 @@
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex",
     "Check generated Word tables for bare text runs and bullet definitions for literal Unicode escapes before rendering."
   ],
-  "reviewed_at": "2026-12-24"
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "4b38f18d1da6374617e4732bb51af3ada9f1ff4f581858c5ba0e6cc0692e79da",
+    "kind": "better",
+    "jobs": 3,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "The revised preflight caught an escaped bullet marker that passed schema validation. It also rejected bare table runs and accepted a valid list. Three paired Vietnamese Word renders preserved assignments, bullet points and a requested title change."
+  }
 }
