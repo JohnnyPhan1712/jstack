@@ -12,7 +12,7 @@ Slash command (`/skill-stocktake`) that audits all installed skills using a qual
 
 ## Scope
 
-Run from the project root. In every Bash invocation, set SCRIPTS to the absolute scripts directory beside this SKILL.md. Then run `source "$SCRIPTS/paths.sh" codex || exit 1`, replacing `codex` with the active host (`claude`, `antigravity`, `chatgpt` or `codex`). Stop if the host is unknown. This sets the global and project roots and RESULTS_JSON. Use only the selected inventory.
+Choose the inventory the user named, even when running from a different agent. When resuming a scan, use its original host. Only default to the current agent for a new scan with no named target. Set TARGET to `claude`, `antigravity`, `chatgpt` or `codex`. From the project root, set SCRIPTS to the absolute scripts directory beside this SKILL.md and run `source "$SCRIPTS/paths.sh" "$TARGET" || exit 1` in each Bash invocation. Stop if the host is unknown. This sets the global and project roots and RESULTS_JSON. Use only the selected inventory.
 
 **At the start of Phase 1, the command explicitly lists which paths were found and scanned.**
 
@@ -150,6 +150,7 @@ After all skills are evaluated, persist completion before proceeding to Phase 3:
 Each skill is evaluated against this checklist:
 
 ```
+- [ ] Check for an actionable instruction or working resource. Metadata, headings and placeholders alone cannot earn Keep, even with frequent use. A single verified command can be sufficient.
 - [ ] Content overlap with other skills checked
 - [ ] Overlap with MEMORY.md / CLAUDE.md checked
 - [ ] Freshness of technical references verified (use WebSearch if tool names / CLI flags / APIs are present)
