@@ -89,6 +89,11 @@ process_dir() {
     # jstack: a bare ~ here expands back to $HOME in newer Bash
     local tilde='~'
     dp="${file/#$HOME/$tilde}"
+    # Match the path conversion applied to scan.sh's jq --arg by Git Bash.
+    if [[ -n "${MSYSTEM:-}" && "$dp" == /* ]]; then
+      dp=$(jq -nr --arg path "$dp" '$path')
+      dp=${dp%$'\r'}
+    fi
     printf '%s\0%s\0' "$dp" "$mtime"
   done < "$find_out" >> "$inventory"
 }
