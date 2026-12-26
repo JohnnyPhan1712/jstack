@@ -8,7 +8,7 @@ Chốt vẻ ngoài trước khi dựng bản chính. Bạn không cần rành th
 |---|---|---|
 | Phong cách và bố cục cả trang web *(nguồn chính)* | [InspoMCP](https://inspomcp.dev/screens) | Miễn phí, không cần tài khoản ([giấy phép MIT](https://github.com/Nutlope/inspo)). Tải `DESIGN.md` trên web hoặc cắm MCP `inspo` để agent tự tra bố cục và thông số. |
 | Phong cách màu, chữ của hãng lớn *(dự phòng)* | [Refero Styles](https://styles.refero.design/) | Miễn phí, không cần tài khoản ở trang con `styles.` (tải `DESIGN.md`). Trang chính `refero.design` giới hạn kho màn hình miễn phí. |
-| Từng món tương tác và hiệu ứng | [Lucian UX/UI Prompt](https://lucianlabs.dev/en/uxui-prompt/) | Miễn phí, [giấy phép MIT](https://github.com/Seokwoooo/lucian-uxui-prompt). Chép lời nhắc kèm code trên web, hoặc để agent tự tra trong kho 480 thành phần. |
+| Từng món tương tác và hiệu ứng | [Lucian UX/UI Prompt](https://lucianlabs.dev/en/uxui-prompt/) | Miễn phí, [giấy phép MIT](https://github.com/Seokwoooo/lucian-uxui-prompt). Chép lời nhắc kèm code trên web, hoặc dùng [lucian-uxui](../skills/design/lucian-uxui.md) để agent tra thành phần. |
 | Font có giấy phép rõ và bảng màu chuẩn tương phản *(phụ trợ)* | [DesignTaste](https://designtaste.wtf/fonts/) | Miễn phí ([giấy phép MIT](https://github.com/ethanplusai/designtaste)). Xem trực tiếp không cần tài khoản, hoặc cắm MCP kèm token đăng nhập GitHub. |
 
 - **Bản quyền khi tham khảo:** các kho mẫu đều dùng để học bố cục, tỉ lệ chữ và màu sắc, **không** kèm quyền dùng lại ảnh, logo, chữ viết hay phông chữ có bản quyền của hãng khác (ví dụ [điều khoản Refero](https://doc.refero.design/legal/terms-of-use) và ghi chú trên [InspoMCP](https://inspomcp.dev/about)).
