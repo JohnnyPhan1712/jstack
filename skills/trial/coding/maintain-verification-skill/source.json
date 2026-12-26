@@ -5,11 +5,12 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Skill: create-verification-skill"
+    "Optional skill: create-verification-skill"
   ],
   "changes": [
     "Looks in Claude Code's and Antigravity's project skills folders",
-    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex",
+    "Classify the companion command as optional. The workflow only points users to it for a separate task."
   ],
   "reviewed_at": "2026-12-24"
 }
