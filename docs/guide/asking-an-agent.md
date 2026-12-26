@@ -76,6 +76,8 @@ Nếu hai nhóm dùng cùng một từ với hai nghĩa khác nhau, dùng [domai
 
 Khi nhiều phần của ứng dụng cùng xử lý một quy tắc, dùng [architect](../skills/coding/architect.md) để so sánh hai cách thiết kế và chọn nơi chịu trách nhiệm tính toán.
 
+Nếu bạn mô tả được vấn đề nhưng chưa biết tên chuyên môn, dùng [reframe](../skills/learning/reframe.md) để tìm thuật ngữ và viết lại yêu cầu kèm ví dụ.
+
 ## Khi muốn làm tiếp ở phiên mới
 
 Nêu phần việc đang dở để agent đối chiếu lịch sử dự án với các file hiện tại. Nếu dùng [johnny-mode](../skills/skill-tools/johnny-mode.md#làm-tiếp-việc-cũ), bạn có thể gõ `/johnny-mode pick-up` kèm tên việc.
