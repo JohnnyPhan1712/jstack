@@ -28,10 +28,10 @@ In Claude Code, transcripts live at `~/.claude/projects/<slug>/<session>.jsonl`,
 Lead with the capsule, then the thread status, then the problems, then the next move. Deeper detail goes below or gets cut.
 
 - **Capsule.** At most 5 bullets. What this work is and where it stands overall.
-- **Threads.** One line each, prefixed with exactly one status tag: `[merged #N]`, `[open PR #N]`, `[in flight <branch>]`, `[verified, uncommitted]`, `[reverted #N]`, or `[planned, not started]`. A thread with no tag is not done yet, so tag it.
+- **Threads.** One line each, prefixed with exactly one status tag: `[merged #N]`, `[open PR #N]`, `[in flight <branch>]`, `[verified, uncommitted]`, `[closed unmerged #N]`, `[reverted #N]`, `[unknown]`, or `[planned, not started]`. Use reverted only when a change was actually undone. A closed PR that never merged is closed unmerged. Keep test coverage and results separate. Report unrun cases as unrun and leave unstated outcomes unknown.
 - **Problems.** At most 5, the recurring ones. Include the symptoms users keep reporting and any fix that shipped and was reverted, so the next attempt starts where the last one failed.
 - **Next move.** The single most useful next action, concrete.
 
-An adjacent feature or ticket stays out unless it blocks this one. When the capsule and thread lines outgrow a screen, cut detail before you cut threads. Use plain language, cite chat findings by UUID and shared-record findings by their source (PR #, ticket ID, chat permalink, error-tracker issue), and sanitize private context before any public output.
+Before sending, drop excluded items entirely, even from scope notes. Include adjacent work only if it blocks the task. A merge or revert establishes repository state. Report production state only with deployment evidence, otherwise say it is unknown. When the capsule and thread lines outgrow a screen, cut detail before you cut threads. Use plain language, cite chat findings by UUID and shared-record findings by their source (PR #, ticket ID, chat permalink, error-tracker issue), and sanitize private context before any public output.
 
 **Reply:** the brief, to the contract above.
