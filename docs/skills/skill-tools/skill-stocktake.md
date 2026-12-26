@@ -2,7 +2,7 @@
 
 ## Nó làm gì
 
-**Kiểm kê mọi skill đang cài trong Claude Code**: cái nào trùng nhau, cũ, hay không còn đáng giữ. Mỗi skill nhận một kết luận kèm lý do: giữ, cải thiện, cập nhật, bỏ, hoặc gộp vào skill khác.
+**Kiểm kê các skill của agent đang dùng**: cái nào trùng nhau, cũ, hay không còn đáng giữ. Mỗi skill nhận một kết luận kèm lý do: giữ, cải thiện, cập nhật, bỏ, hoặc gộp vào skill khác.
 
 Có hai kiểu chạy. Lần đầu nó xem hết. Các lần sau nó chỉ xem skill vừa đổi, trừ khi bạn thêm `full`.
 
@@ -26,6 +26,6 @@ Bash, Node.js, `jq`, và agent phải được phép gọi agent phụ.
 
 - Xem hết mất khoảng 20 đến 30 phút theo tác giả, và tốn nhiều token.
 - Nó không tự xóa. Bỏ hay gộp skill nào cũng phải hỏi bạn.
-- Nó không xem skill cài trong Antigravity và ChatGPT.
+- Mỗi lần chỉ xem một agent. Claude Code, Antigravity, ChatGPT và Codex lưu kết quả riêng.
 
 Bản gốc: [ECC](https://github.com/affaan-m/ECC/blob/main/skills/skill-stocktake/SKILL.md). Đã sửa để chạy trên Windows.
