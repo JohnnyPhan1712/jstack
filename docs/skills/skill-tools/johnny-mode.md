@@ -28,15 +28,15 @@ Ví dụ, gõ `/johnny-mode pick-up phần sửa giỏ hàng`. Agent tìm lại 
 
 Agent giữ mẫu bạn đã chọn hoặc giao diện sẵn có. Nếu yêu cầu đã rõ, agent dựng thẳng. Nếu chưa rõ phong cách, agent tự phác hai hoặc ba hướng rồi chọn phương án phù hợp nhất. Bạn có thể yêu cầu xem phác thảo trước khi dựng. Agent chỉ dùng skill thiết kế khi bạn yêu cầu hoặc có vấn đề cụ thể cần xử lý.
 
-Mặc định bạn chỉ duyệt lần cuối. Agent tự thử thao tác trên điện thoại và máy tính, sửa lỗi rồi gửi bản chạy được, ảnh và kết quả [kiểm tra giao diện](../../../skills/trusted/skill-tools/johnny-mode/playbooks/feature.md#screen-checks).
+Mặc định bạn chỉ duyệt lần cuối. Agent tự thử thao tác trên điện thoại và máy tính, sửa lỗi rồi gửi bản chạy được, ảnh và kết quả [kiểm tra giao diện](../../../skills/trusted/johnny-mode/playbooks/feature.md#screen-checks).
 
 ### Khi dùng nhiều công cụ
 
-Khi tra cứu hoặc xem xét một skill, agent đọc nguồn công khai bằng công cụ có sẵn trước. Nếu thiếu nội dung bài viết, bình luận, tệp hoặc phụ đề, agent có thể dùng [Agent Reach](../../../skills/trusted/skill-tools/johnny-mode/playbooks/investigate.md#source-lookup) ở chế độ chỉ đọc. Nếu vẫn thiếu, agent báo rõ phần chưa kiểm chứng.
+Khi tra cứu hoặc xem xét một skill, agent đọc nguồn công khai bằng công cụ có sẵn trước. Nếu thiếu nội dung bài viết, bình luận, tệp hoặc phụ đề, agent có thể dùng [Agent Reach](../../../skills/trusted/johnny-mode/playbooks/investigate.md#source-lookup) ở chế độ chỉ đọc. Nếu vẫn thiếu, agent báo rõ phần chưa kiểm chứng.
 
-Khi thiết kế, agent ưu tiên mẫu bạn đã chọn. Nếu thiếu mẫu, agent có thể [tra bố cục bằng InspoMCP hoặc tìm phông chữ và bảng màu bằng DesignTaste](../../../skills/trusted/skill-tools/johnny-mode/playbooks/feature.md#screen-design).
+Khi thiết kế, agent ưu tiên mẫu bạn đã chọn. Nếu thiếu mẫu, agent có thể [tra bố cục bằng InspoMCP hoặc tìm phông chữ và bảng màu bằng DesignTaste](../../../skills/trusted/johnny-mode/playbooks/feature.md#screen-design).
 
-Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jstack. Antigravity đối chiếu sản phẩm với mẫu đã duyệt nếu có, tự sửa và kiểm tra lại. Khi [thử thay đổi cho Antigravity](../../../skills/trusted/skill-tools/johnny-mode/playbooks/skills.md), agent so hai lượt có và không có hướng dẫn trên cùng đề, rồi báo phần nào đã đạt mức của mẫu.
+Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jstack. Antigravity đối chiếu sản phẩm với mẫu đã duyệt nếu có, tự sửa và kiểm tra lại. Khi [thử thay đổi cho Antigravity](../../../skills/trusted/johnny-mode/playbooks/skills.md), agent so hai lượt có và không có hướng dẫn trên cùng đề, rồi báo phần nào đã đạt mức của mẫu.
 
 ## Khi nào dùng
 

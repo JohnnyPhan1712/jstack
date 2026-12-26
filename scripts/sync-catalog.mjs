@@ -21,41 +21,31 @@ export function catalogRows(text) {
   return rows;
 }
 
+// The README heading is the only record of a skill's topic, so rows never change group here.
 export function syncCatalog(text, locations) {
-  const byName = new Map();
-  for (const [shelf, topic, name] of locations) {
-    if (byName.has(name)) throw Error('Ambiguous skill: ' + name);
-    byName.set(name, { shelf, topic });
+  const shelves = new Map();
+  for (const [shelf, name] of locations) {
+    if (shelves.has(name)) throw Error('Ambiguous skill: ' + name);
+    shelves.set(name, shelf);
   }
   return text.replace(catalogBody, body => {
-    const newline = body.includes('\r\n') ? '\r\n' : '\n';
-    const rows = catalogRows(body);
-    const groups = new Map(rows.map(row => [row.topic, []]));
-    for (const { topic, name, cells } of rows) {
-      const entry = byName.get(name);
-      const target = entry?.topic ?? topic;
-      if (entry) {
-        cells[0] = `<a href="skills/${entry.shelf}/${target}/${name}/SKILL.md"><code>${name}</code></a>`;
-        cells[3] = entry.shelf;
-      }
-      if (!groups.has(target)) groups.set(target, []);
-      groups.get(target).push(`<tr><td>${cells.join('</td><td>')}</td></tr>`);
+    for (const { name, cells } of catalogRows(body)) {
+      const shelf = shelves.get(name);
+      if (!shelf) continue;
+      const next = [...cells];
+      next[0] = `<a href="skills/${shelf}/${name}/SKILL.md"><code>${name}</code></a>`;
+      next[3] = shelf;
+      body = body.replace(cells.join('</td><td>'), () => next.join('</td><td>'));
     }
-    const lines = ['<tbody>'];
-    for (const [topic, members] of groups) {
-      if (!members.length) continue;
-      const title = topic[0].toUpperCase() + topic.slice(1).replaceAll('-', ' ');
-      lines.push(`<tr><th colspan="5" align="left">${title}</th></tr>`, ...members);
-    }
-    return [...lines, '</tbody>'].join(newline);
+    return body;
   });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const file = path.join(root, 'README.md');
-  const locations = [...fs.globSync('skills/*/*/*/SKILL.md', { cwd: root })]
-    .map(f => f.split(/[\\/]/).slice(1, 4));
+  const locations = [...fs.globSync('skills/*/*/SKILL.md', { cwd: root })]
+    .map(f => f.split(/[\\/]/).slice(1, 3));
   const current = fs.readFileSync(file, 'utf8');
   const updated = syncCatalog(current, locations);
   if (updated === current) console.log('Catalog locations match.');

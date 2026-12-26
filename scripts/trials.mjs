@@ -134,8 +134,8 @@ function main(args) {
   const skills = new Map();
   for (const shelf of ['trial', 'trusted']) {
     const base = path.join(root, 'skills', shelf);
-    for (const topic of folders(base)) for (const name of folders(path.join(base, topic))) {
-      const dir = path.join(base, topic, name);
+    for (const name of folders(base)) {
+      const dir = path.join(base, name);
       skills.set(name, { dir, shelf, source: read(path.join(dir, 'source.json')) });
     }
   }

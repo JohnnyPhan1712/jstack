@@ -30,17 +30,11 @@ const skills = new Map();
 let failed = false;
 let outOfSync = false;
 const shelf = 'trusted';
-for (const topic of folders(path.join(repo, 'skills', shelf)))
-  for (const name of folders(path.join(repo, 'skills', shelf, topic))) {
-    if (!include(name)) continue;
-    const dir = path.join(repo, 'skills', shelf, topic, name);
-    if (!fs.existsSync(path.join(dir, 'SKILL.md'))) continue;
-    if (skills.has(name)) {
-      console.error(`Two skills are named ${name}`);
-      failed = true;
-    }
-    skills.set(name, dir);
-  }
+for (const name of folders(path.join(repo, 'skills', shelf))) {
+  if (!include(name)) continue;
+  const dir = path.join(repo, 'skills', shelf, name);
+  if (fs.existsSync(path.join(dir, 'SKILL.md'))) skills.set(name, dir);
+}
 
 const stat = (p) => fs.lstatSync(p, { throwIfNoEntry: false });
 const same = (a, b) => path.relative(a, b) === '';

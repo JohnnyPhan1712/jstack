@@ -9,7 +9,7 @@
 | `docs/guide/` | "I have this job. What do I do?" | Job, like [Lauren Tan's guide](https://github.com/cursor/plugins/tree/main/pstack/docs/guide) |
 | `docs/skills/<topic>/<skill>.md` | "What is this skill, and when do I use it?" | Topic, one page per skill, like [Matt Pocock's docs](https://github.com/mattpocock/skills/tree/main/docs) |
 
-Use the same [topics as the shelves](managing-skills.md). Create a topic folder with its first page.
+Use the same [topics as the README table](managing-skills.md). Create a topic folder with its first page.
 
 ## Limits
 

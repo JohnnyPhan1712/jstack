@@ -29,12 +29,9 @@ const topics = [...read(at('.agents/managing-skills.md')).matchAll(/^\| `([a-z-]
 const skills = new Map();
 for (const shelf of dirs(at('skills'))) {
   if (!SHELVES.includes(shelf)) fail(`skills/${shelf}`, 'is not one of the three shelves');
-  for (const topic of dirs(at('skills', shelf))) {
-    if (!topics.includes(topic)) fail(`skills/${shelf}/${topic}`, 'topic is not in the table in managing-skills.md');
-    for (const name of dirs(at('skills', shelf, topic))) {
-      if (skills.has(name)) fail(`skills/${shelf}/${topic}/${name}`, 'another skill has the same name');
-      skills.set(name, { name, shelf, topic, dir: at('skills', shelf, topic, name) });
-    }
+  for (const name of dirs(at('skills', shelf))) {
+    if (skills.has(name)) fail(`skills/${shelf}/${name}`, 'another skill has the same name');
+    skills.set(name, { name, shelf, dir: at('skills', shelf, name) });
   }
 }
 
@@ -135,6 +132,8 @@ if (mainSkill) {
 // --- README table ---
 const readme = read(at('README.md'));
 const rows = catalogRows(readme);
+for (const topic of new Set([...rows.map((r) => r.topic), ...dirs(at('docs/skills'))]))
+  if (!topics.includes(topic)) fail(topic, 'topic is not in the table in managing-skills.md');
 for (const s of skills.values()) {
   const mine = rows.filter(r => r.name === s.name);
   if (s.name === MAIN) {
@@ -147,7 +146,7 @@ for (const s of skills.values()) {
   }
   const { topic, cells: [link, , starts, shelf, source] } = mine[0];
   if (!link.includes(`href="${rel(s.dir)}/SKILL.md"`)) fail('README.md', `Wrong link for ${s.name}`);
-  if (topic !== s.topic) fail('README.md', `${s.name}: topic should be ${s.topic}`);
+  s.topic = topic;
   if (shelf !== s.shelf) fail('README.md', `${s.name}: shelf should be ${s.shelf}`);
   if ((starts === 'Only you') !== s.onlyPerson) fail('README.md', `${s.name}: "who starts it" does not match SKILL.md`);
   if (/, changed$/.test(source) !== (s.source?.changes ?? []).length > 0) fail('README.md', `${s.name}: "changed" does not match source.json`);
@@ -240,7 +239,8 @@ for (const f of md.filter((f) => rel(f).startsWith('docs/guide/')))
   for (const s of skills.values())
     if (s.shelf !== 'trusted' && new RegExp(`\`/?${s.name}\`|(^|[\\s(])/${s.name}\\b|skills/${s.shelf}/`, 'm').test(read(f)))
       fail(rel(f), `mentions ${s.name}, which is not trusted yet`);
-const page = (s) => `${s.topic}/${s.name}.md`;
+// The main skill has no table row, so its topic is fixed here.
+const page = (s) => `${s.topic ?? 'skill-tools'}/${s.name}.md`;
 const inUse = [...skills.values()].filter((s) => s.shelf !== 'review');
 const skillIndex = fs.existsSync(at('docs/skills/README.md')) ? read(at('docs/skills/README.md')) : '';
 for (const s of inUse) {

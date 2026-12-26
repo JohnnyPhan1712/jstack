@@ -16,7 +16,7 @@ suggested  →  trial  →  trusted
 | `skills/trial/` | Cleared for testing, tests pending or incomplete | Tests only |
 | `skills/trusted/` | This version passed [final review](#final-review) | Yes |
 
-Inside each shelf, skills are grouped by topic: `skills/<shelf>/<topic>/<skill>/`.
+Each skill sits directly in its shelf: `skills/<shelf>/<skill>/`. Topics group the [README](../README.md) table and the pages in `docs/skills/<topic>/`.
 
 | Topic | For |
 |---|---|
@@ -29,7 +29,7 @@ Inside each shelf, skills are grouped by topic: `skills/<shelf>/<topic>/<skill>/
 | `teamwork` | Passing work or questions to another person or agent |
 | `skill-tools` | Finding, checking, and choosing skills |
 
-Create a topic folder with its first skill. Add a topic only when a skill fits none of these.
+Create a topic heading and docs folder with its first skill. Add a topic only when a skill fits none of these.
 
 Only link trusted skills for everyday work. Keep trial copies isolated from normal agent discovery.
 
@@ -46,7 +46,7 @@ The shelves are adapted from [Matt Pocock's folders](https://github.com/mattpoco
 
 ## Creating a skill
 
-Only start when [scope](../SCOPE.md) allows it and Johnny wants a new skill. Collect real requests and define success. Use [Writing for Agents](../skills/trusted/skill-tools/writing-for-agents/SKILL.md) to write concise steps with observable outcomes. Keep the trigger and common workflow in SKILL.md. Add [resources](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md) only for repeated computations, optional reference material or reusable assets. Run changed scripts on examples. Check invocation settings with `node scripts/check.mjs` across supported hosts. A host-specific validator cannot override jstack's invocation rules.
+Only start when [scope](../SCOPE.md) allows it and Johnny wants a new skill. Collect real requests and define success. Use [Writing for Agents](../skills/trusted/writing-for-agents/SKILL.md) to write concise steps with observable outcomes. Keep the trigger and common workflow in SKILL.md. Add [resources](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md) only for repeated computations, optional reference material or reusable assets. Run changed scripts on examples. Check invocation settings with `node scripts/check.mjs` across supported hosts. A host-specific validator cannot override jstack's invocation rules.
 
 Develop the draft in isolation. Record its real origin and license, then follow [intake](#adding-a-skill) and compare against no skill. For an existing source, preserve upstream behavior unless a specific adaptation is needed.
 
@@ -63,8 +63,8 @@ Anyone can suggest a skill. Track suggestions as [issues](issues.md#a-skill-to-c
    Install nothing until Johnny chooses.
 2. **Check before running.** Complete the [checks](#what-the-agent-checks) regardless of publisher. Report blockers before executing candidate code.
 3. **Johnny: decide.** Only Johnny decides that a skill is needed (would I use it? is it a skill's job at all? — drawn from [Matt Pocock's rejected ideas](https://github.com/mattpocock/skills/tree/main/.out-of-scope)). A yes takes the skill straight to `trial/`. Follow [issue verification and closure](issues.md#a-skill-to-consider).
-4. **Agent: copy or move it into trial under its topic**, with its license and a [`source.json`](#sourcejson). Fix what stops it from working here, and list each fix in `changes`. If the check found a real problem, stop and tell Johnny.
-5. **Agent: document it.** Write its page in the user's language, following [writing-docs.md](writing-docs.md), so that nobody has to open an English file to use it. Update [README.md](../README.md). Add routing to [johnny-mode](../skills/trusted/skill-tools/johnny-mode/SKILL.md) only for approved skills, following the [change procedure](#changing-a-skill).
+4. **Agent: copy or move it into trial**, with its license and a [`source.json`](#sourcejson). Fix what stops it from working here, and list each fix in `changes`. If the check found a real problem, stop and tell Johnny.
+5. **Agent: document it.** Write its page in the user's language, following [writing-docs.md](writing-docs.md), so that nobody has to open an English file to use it. Update [README.md](../README.md). Add routing to [johnny-mode](../skills/trusted/johnny-mode/SKILL.md) only for approved skills, following the [change procedure](#changing-a-skill).
 6. **Start the [trial](#testing-for-trusted)** when Johnny asks to test. One session can cover testing and approval.
 
 ## Testing for trusted
@@ -121,7 +121,7 @@ One file beside each `SKILL.md`, so the record moves with the skill.
 - `changes` has one line for each thing we changed.
 - `reviewed_at` is the date of the last check, `YYYY-MM-DD`. It stays `null` until the first one.
 - Only a trusted skill has `trust`. Copy `version` and `kind` from the trial record, add `jobs` (distinct qualifying count), `outcome` (`improved` for better or `simplified` for easier), a public-safe evidence `summary`, and the date approval was applied as `approved_at`. The [checker](../scripts/check.mjs) checks the record against the skill contents. It cannot authenticate a conversation. Keep the basis for approval privately with the evidence.
-- For [johnny-mode](../skills/trusted/skill-tools/johnny-mode/source.json) alone, Johnny approved the router from personal use. Its `easier` record uses `owner-use` without a paired job count. The version and approval date still apply.
+- For [johnny-mode](../skills/trusted/johnny-mode/source.json) alone, Johnny approved the router from personal use. Its `easier` record uses `owner-use` without a paired job count. The version and approval date still apply.
 
 Based on [Rajiv Pant's record](https://rajiv.com/blog/2026/03/23/managing-ai-agent-skills-at-scale-three-repo-architecture/). `license`, `changes`, and `reviewed_at` are our additions.
 
@@ -133,7 +133,7 @@ At least these. Report anything else that looks wrong.
 
 - **Overlap:** same name, same job, or orders that conflict with a skill already here.
 - **Scope:** anything that goes against [SCOPE.md](../SCOPE.md).
-- **Safety:** scripts that delete files, send data out, or download and run code. Use a trusted or independently vetted copy of [`skill-security`](../skills/trusted/skill-tools/skill-security/SKILL.md). Its score alone is not a verdict: normal skills with scripts can score 100, so open each finding and say what it really is.
+- **Safety:** scripts that delete files, send data out, or download and run code. Use a trusted or independently vetted copy of [`skill-security`](../skills/trusted/skill-security/SKILL.md). Its score alone is not a verdict: normal skills with scripts can score 100, so open each finding and say what it really is.
 - **License:** may we copy, change, and publish it?
 - **Dependencies:** everything it needs is on the list from step 1 and works here. Once the safety check passes, try it, because some needs only show up when it runs.
 - **Compatibility:** works in every agent named in [SCOPE.md](../SCOPE.md), with no Cursor-only tools, hardcoded models, or unadapted harness setup commands left behind.
@@ -141,7 +141,7 @@ At least these. Report anything else that looks wrong.
 
 ## Auditing instructions
 
-Follow [correct](../skills/trusted/skill-tools/johnny-mode/playbooks/correct.md) for a repeated error and [no-prose](../skills/trusted/skill-tools/johnny-mode/playbooks/no-prose.md) for context reduction. Keep the task, frozen variants, rubric, traces, blind outputs and grades in ignored scratch space. A text audit does not replace the revision comparison or grant approval.
+Follow [correct](../skills/trusted/johnny-mode/playbooks/correct.md) for a repeated error and [no-prose](../skills/trusted/johnny-mode/playbooks/no-prose.md) for context reduction. Keep the task, frozen variants, rubric, traces, blind outputs and grades in ignored scratch space. A text audit does not replace the revision comparison or grant approval.
 
 For binary probes, run `node scripts/no-prose.mjs <scorecard.json>` per task. Set `probes` to ordered names and `threshold` to the minimum median advantage that justifies the full text. Each of nine `runs` has a unique `id`, an `arm` (full, domain or minimal) and a `bits` string with one 1 for each pass and 0 for each miss, in probe order. Mark `isolated`, `transcripts` and `independent` true only after verifying separation, reviewing all reads and confirming blind cross-provider grading. The report flags candidates only when no probe loses passes. Review the evidence before editing.
 
@@ -158,7 +158,7 @@ For each run, inspect initial context and tool reads. Set `inherited` for extra 
 Change the copy in jstack, never the original's installed files. Add a line to `changes` in its `source.json`. Edits to the change log, review date or approval alone preserve the tested version. For other changes to a trusted skill, return it to trial, remove its old `trust` record and repeat [testing](#testing-for-trusted). Check dependent skills before moving it.
 
 - **Keep personal settings in one section**, so an update does not overwrite them ([Rajiv Pant](https://rajiv.com/blog/2026/03/23/managing-ai-agent-skills-at-scale-three-repo-architecture/)).
-- **Write short.** Say what to do, not only what to avoid. Delete a sentence if the agent would do it anyway. Follow [`writing-for-agents`](../skills/trusted/skill-tools/writing-for-agents/SKILL.md).
+- **Write short.** Say what to do, not only what to avoid. Delete a sentence if the agent would do it anyway. Follow [`writing-for-agents`](../skills/trusted/writing-for-agents/SKILL.md).
 - **One odd session is not a reason** to change a skill ([Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md#capture-a-sessions-lessons-with-reflect)).
 
 ## Taking a new version of the original
@@ -171,7 +171,7 @@ A new version is new text, so approval of the old one does not cover it. Compare
 
 A skill in `trial/` or `trusted/` is due six months after its `reviewed_at`. An agent working in this repo names the skills that are due, and Johnny decides when to do them.
 
-For each one: do we still use it, does it still work, and does it still fit [SCOPE.md](../SCOPE.md)? Say whether the original has a newer version, but do not take it. Then Johnny chooses: keep, change, or remove. [`skill-stocktake`](../skills/trusted/skill-tools/skill-stocktake/SKILL.md) can help find overlap and old content. Keeping it sets a new `reviewed_at`.
+For each one: do we still use it, does it still work, and does it still fit [SCOPE.md](../SCOPE.md)? Say whether the original has a newer version, but do not take it. Then Johnny chooses: keep, change, or remove. [`skill-stocktake`](../skills/trusted/skill-stocktake/SKILL.md) can help find overlap and old content. Keeping it sets a new `reviewed_at`.
 
 Adapted from [awesome-copilot's six-month re-review](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md), which a nightly job starts. Ours has no job yet.
 

@@ -14,7 +14,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 - Keep each fact in one place and link to it. When a rule changes, edit it; do not keep both versions.
 - Do work that is easy to undo, then show it. Ask before anything hard to undo: deleting, publishing, sending, installing. Ask for decisions reserved to Johnny under [scope](SCOPE.md) and [skill management](.agents/managing-skills.md).
 - After any change, run `node scripts/check.mjs` and fix every error. Before showing Johnny a finished change that adds web links, run it with `--links`.
-- On the second occurrence, [prevent the mistake](skills/trusted/skill-tools/johnny-mode/playbooks/correct.md). Before cutting uncertain instructions, [test their value](.agents/managing-skills.md#auditing-instructions).
+- On the second occurrence, [prevent the mistake](skills/trusted/johnny-mode/playbooks/correct.md). Before cutting uncertain instructions, [test their value](.agents/managing-skills.md#auditing-instructions).
 - To improve how jstack works, start from [.agents/references.md](.agents/references.md).
 - Write an ADR in `.agents/adr/` only when a decision is hard to reverse, would puzzle a later reader, and had real alternatives ([Matt Pocock's test](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/ADR-FORMAT.md)).
 - Add or remove [README](README.md) rows on entry or exit. After a move run `node scripts/sync-catalog.mjs --apply`.

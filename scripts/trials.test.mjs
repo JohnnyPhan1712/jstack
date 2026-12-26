@@ -17,15 +17,13 @@ test('issue review uses exact reference lines and the latest commit per issue', 
 });
 
 test('catalog sync repairs a moved skill without rewriting its description or neighbors', () => {
-  const row = '<tr><td><a href="skills/trial/planning/setup-issues/SKILL.md"><code>setup-issues</code></a></td><td>Track work</td><td>Only you</td><td>trial</td><td>Original</td></tr>';
+  const row = '<tr><td><a href="skills/trial/setup-issues/SKILL.md"><code>setup-issues</code></a></td><td>Track work</td><td>Only you</td><td>trial</td><td>Original</td></tr>';
   const other = row.replaceAll('setup-issues', 'other');
   const heading = '<tr><th colspan="5" align="left">Planning</th></tr>';
   const table = (...lines) => ['<tbody>', heading, ...lines, '</tbody>'].join('\r\n');
-  const locations = [['trusted', 'planning', 'setup-issues']];
+  const locations = [['trusted', 'setup-issues']];
   const result = syncCatalog(table(row, other), locations);
   assert.equal(result, table(row.replaceAll('trial', 'trusted'), other));
-  assert.equal(syncCatalog(table(row, other), [['trial', 'coding', 'setup-issues']]),
-    table(other, heading.replace('Planning', 'Coding'), row.replace('planning', 'coding')));
   assert.equal(syncCatalog(result, locations), result);
   assert.throws(() => syncCatalog(row, locations.concat(locations)));
 });
@@ -168,7 +166,7 @@ test('link preview includes only trusted skills and respects named rollouts', t 
   fs.copyFileSync(new URL('./link-skills.mjs', import.meta.url), script);
   fs.mkdirSync(path.join(dir, '.codex'));
   for (const shelf of ['review', 'trial', 'trusted']) {
-    const target = path.join(dir, 'skills', shelf, 'topic', shelf + '-example');
+    const target = path.join(dir, 'skills', shelf, shelf + '-example');
     fs.mkdirSync(target, { recursive: true });
     fs.writeFileSync(path.join(target, 'SKILL.md'), 'example');
   }
@@ -197,7 +195,7 @@ test('fresh install links only trusted skills in three app homes and is idempote
   fs.mkdirSync(path.dirname(script), { recursive: true });
   fs.copyFileSync(new URL('./link-skills.mjs', import.meta.url), script);
   for (const shelf of ['trusted', 'trial', 'review']) {
-    const source = path.join(repo, 'skills', shelf, 'topic', shelf + '-example');
+    const source = path.join(repo, 'skills', shelf, shelf + '-example');
     fs.mkdirSync(source, { recursive: true });
     fs.writeFileSync(path.join(source, 'SKILL.md'), shelf);
   }
@@ -213,7 +211,7 @@ test('fresh install links only trusted skills in three app homes and is idempote
   for (const dir of dirs) {
     assert.deepEqual(fs.readdirSync(dir), ['trusted-example']);
     assert.equal(fs.realpathSync(path.join(dir, 'trusted-example')),
-      fs.realpathSync(path.join(repo, 'skills/trusted/topic/trusted-example')));
+      fs.realpathSync(path.join(repo, 'skills/trusted/trusted-example')));
   }
 });
 
@@ -245,7 +243,7 @@ test('revisions must fix the original failure, generalize and preserve working b
 test('snapshot and revision CLI preserve evidence and detect a modified baseline', t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jstack-revision-'));
   t.after(() => fs.rmSync(dir, { recursive: true }));
-  const skill = path.join(dir, 'skills/trial/topic/example');
+  const skill = path.join(dir, 'skills/trial/example');
   const trials = path.join(dir, 'scratch/trials/example');
   const script = path.join(dir, 'scripts/trials.mjs');
   fs.mkdirSync(path.dirname(script), { recursive: true });
