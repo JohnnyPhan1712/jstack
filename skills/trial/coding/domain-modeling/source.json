@@ -6,7 +6,8 @@
   "license": "MIT",
   "needs": [],
   "changes": [
-    "Keep proposed aliases and disputed meanings out of glossary edits until agreed."
+    "Keep proposed aliases and disputed meanings out of glossary edits until agreed.",
+    "Restrict glossary headings to terms explicitly agreed for this update."
   ],
   "reviewed_at": "2026-12-24"
 }
