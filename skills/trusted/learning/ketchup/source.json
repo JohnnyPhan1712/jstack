@@ -15,5 +15,13 @@
     "Distinguish dry runs, merges, staging and production in catch-up summaries.",
     "Keep routine checks out of the user decision list."
   ],
-  "reviewed_at": "2026-12-24"
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "a68e9256501f727301018a72a1796e1bc2bc7df1f7cb7e787142f8687775a4c1",
+    "kind": "better",
+    "jobs": 3,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "Three session summaries. The revision removed an invented testing approval while retaining the production decision. It kept two separate merge decisions, distinguished a dry run from a live change and asked for nothing on completed work."
+  }
 }

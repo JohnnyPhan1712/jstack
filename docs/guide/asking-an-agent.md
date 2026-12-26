@@ -80,6 +80,8 @@ Khi nhiều phần của ứng dụng cùng xử lý một quy tắc, dùng [arc
 
 Nêu phần việc đang dở để agent đối chiếu lịch sử dự án với các file hiện tại. Nếu dùng [johnny-mode](../skills/skill-tools/johnny-mode.md#làm-tiếp-việc-cũ), bạn có thể gõ `/johnny-mode pick-up` kèm tên việc.
 
+Nếu vẫn ở trong cùng cuộc trò chuyện, dùng [ketchup](../skills/learning/ketchup.md) để xem việc gì đã xong và quyết định nào đang chờ bạn.
+
 Khi công việc trải qua nhiều cuộc trò chuyện, dùng [recall](../skills/learning/recall.md) để đối chiếu các quyết định cũ với tình trạng hiện tại. Nêu rõ chủ đề và khoảng thời gian cần xem.
 
 Nếu bạn muốn học một chủ đề qua nhiều buổi, mở một thư mục riêng rồi gọi [course](../skills/learning/course.md) kèm điều bạn muốn tự làm được sau khóa học.
