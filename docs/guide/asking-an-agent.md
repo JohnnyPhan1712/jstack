@@ -72,6 +72,8 @@ Phần lớn việc không cần. Dựa trên [các mức của Lauren Tan](http
 - **Câu hỏi thử là biết:** bảo agent làm thử nhanh, đừng bàn luận.
 - **Việc khó hoàn tác, hoặc đụng nhiều phần:** yêu cầu một kế hoạch và duyệt trước khi bắt đầu.
 
+Khi nhiều phần của ứng dụng cùng xử lý một quy tắc, dùng [architect](../skills/coding/architect.md) để so sánh hai cách thiết kế và chọn nơi chịu trách nhiệm tính toán.
+
 ## Khi muốn làm tiếp ở phiên mới
 
 Nêu phần việc đang dở để agent đối chiếu lịch sử dự án với các file hiện tại. Nếu dùng [johnny-mode](../skills/skill-tools/johnny-mode.md#làm-tiếp-việc-cũ), bạn có thể gõ `/johnny-mode pick-up` kèm tên việc.

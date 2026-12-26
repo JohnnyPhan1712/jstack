@@ -10,5 +10,13 @@
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex",
     "Check that shared business rules have one implementation through the final write."
   ],
-  "reviewed_at": "2026-12-24"
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "56e3bedd5444b941f277b09b3013ed4732d3752e87bbca9eacbae2497a084f8d",
+    "kind": "better",
+    "jobs": 3,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "The revised cart design required web, mobile and checkout to call one implementation where the earlier design left client reuse optional. Two more comparisons retained a shared refund rule and one draft save path."
+  }
 }
