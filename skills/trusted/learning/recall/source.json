@@ -16,5 +16,13 @@
     "Separate closed PRs from reverts, tests run from tests passed, and repository state from deployment. Omit excluded topics throughout.",
     "Filter the source facts before drafting a public brief, including its scope and citations."
   ],
-  "reviewed_at": "2026-12-24"
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "3c3a4228f9adf9cdc7ed01d364d854433c3058b6e2d5d413c2bb09df4d3c9f86",
+    "kind": "better",
+    "jobs": 3,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "Across three supplied histories, the revision removed an excluded ticket and private scope notes, distinguished unrun checks from failures and kept a revert separate from the unknown deployment state."
+  }
 }
