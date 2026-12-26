@@ -36,6 +36,7 @@ Bạn nhận được điểm mạnh, điểm yếu theo mức quan trọng và 
 
 ## Lưu ý
 
+- Nếu có Node.js, agent có thể đối chiếu các con số trên màn hình với yêu cầu ban đầu. Agent vẫn phải kiểm tra những lời hứa như miễn phí đổi lịch hoặc giao hàng tự động.
 - **Nó tải một chương trình riêng về máy** ở lần chạy đầu, từ trang phát hành của tác giả, rồi so với mã kiểm tra đi kèm.
 - Nó có thể tạo `PRODUCT.md` và `DESIGN.md` trong dự án để nhớ sản phẩm và phong cách.
 - Nó có thể gắn một bước tự kiểm tra giao diện vào dự án. Tắt bằng `/impeccable hooks off`.

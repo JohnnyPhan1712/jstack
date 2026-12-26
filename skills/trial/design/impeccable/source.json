@@ -5,11 +5,13 @@
   "copied_at": "2026-12-24",
   "license": "Apache-2.0",
   "needs": [
-    "Its own engine program, downloaded from its GitHub releases on first use and checked against engine-checksums.txt"
+    "Its own engine program, downloaded from its GitHub releases on first use and checked against engine-checksums.txt",
+    "Optional: Node.js for checking numeric copy against the brief"
   ],
   "changes": [
     "Keep partial dates intact across screens and confirmations.",
-    "Restrict operational claims, including secondary copy and confirmation states, to supplied facts."
+    "Restrict operational claims, including secondary copy and confirmation states, to supplied facts.",
+    "Check visible numbers against the supplied brief locally and review claims in every state."
   ],
   "reviewed_at": "2026-12-24"
 }
