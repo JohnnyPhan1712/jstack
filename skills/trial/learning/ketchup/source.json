@@ -11,7 +11,8 @@
     "Writes in the user's language",
     "Does not name Cursor's chart command",
     "Describes its voice itself instead of pointing to bro, which jstack removed",
-    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex",
+    "Distinguish dry runs, merges, staging and production in catch-up summaries."
   ],
   "reviewed_at": "2026-12-24"
 }
