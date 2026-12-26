@@ -1,6 +1,7 @@
 // Checks that jstack follows its own rules. Changes nothing.
 //   node scripts/check.mjs [--links] [repo folder]
 // --links also opens every web link and reads the open issues, which needs the internet.
+import { catalogRows } from './sync-catalog.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -133,9 +134,9 @@ if (mainSkill) {
 
 // --- README table ---
 const readme = read(at('README.md'));
-const rows = readme.split('\n').filter((l) => /^\|.*\]\(skills\//.test(l)).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+const rows = catalogRows(readme);
 for (const s of skills.values()) {
-  const mine = rows.filter((r) => r[1]?.startsWith(`[\`${s.name}\`]`));
+  const mine = rows.filter(r => r.name === s.name);
   if (s.name === MAIN) {
     if (!readme.includes(`(${rel(s.dir)}/SKILL.md)`)) fail('README.md', `does not link to ${s.name}`);
     continue;
@@ -144,13 +145,14 @@ for (const s of skills.values()) {
     fail('README.md', `${s.name} has ${mine.length} rows in the skill table, not 1`);
     continue;
   }
-  const [topic, , , starts, shelf, source] = mine[0];
+  const { topic, cells: [link, , starts, shelf, source] } = mine[0];
+  if (!link.includes(`href="${rel(s.dir)}/SKILL.md"`)) fail('README.md', `Wrong link for ${s.name}`);
   if (topic !== s.topic) fail('README.md', `${s.name}: topic should be ${s.topic}`);
   if (shelf !== s.shelf) fail('README.md', `${s.name}: shelf should be ${s.shelf}`);
   if ((starts === 'Only you') !== s.onlyPerson) fail('README.md', `${s.name}: "who starts it" does not match SKILL.md`);
   if (/, changed$/.test(source) !== (s.source?.changes ?? []).length > 0) fail('README.md', `${s.name}: "changed" does not match source.json`);
 }
-for (const r of rows) if (!skills.has(r[1].match(/`(.+?)`/)?.[1])) fail('README.md', `row for a skill that is not here: ${r[1]}`);
+for (const r of rows) if (!skills.has(r.name)) fail('README.md', `Unknown skill: ${r.name}`);
 for (const m of read(at('.agents/rejected.md')).matchAll(/^\| \[?`?([a-z0-9-]+)`?/gm))
   if (skills.has(m[1])) fail('.agents/rejected.md', `${m[1]} is rejected but still in skills/`);
 
@@ -193,7 +195,7 @@ const anchors = (f) => new Set([...noCode(read(f)).matchAll(/^#{1,6}\s+(.+)$/gm)
 
 const web = new Map();
 for (const f of md) {
-  for (const [, link] of noCode(read(f)).replace(/`[^`\n]*`/g, '').matchAll(/\]\(\s*<?([^)\s>]+)/g)) {
+  for (const [, link] of noCode(read(f)).replace(/href="([^"]+)"/g, ']($1)').replace(/`[^`\n]*`/g, '').matchAll(/\]\(\s*<?([^)\s>]+)/g)) {
     if (/^https?:/.test(link)) {
       const url = link.split('#')[0];
       web.set(url, [...(web.get(url) ?? []), rel(f)]);

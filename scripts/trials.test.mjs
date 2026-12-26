@@ -17,11 +17,15 @@ test('issue review uses exact reference lines and the latest commit per issue', 
 });
 
 test('catalog sync repairs a moved skill without rewriting its description or neighbors', () => {
-  const row = '| planning | [`setup-issues`](skills/trial/planning/setup-issues/SKILL.md) | Track work | Only you | trial | Original |';
+  const row = '<tr><td><a href="skills/trial/planning/setup-issues/SKILL.md"><code>setup-issues</code></a></td><td>Track work</td><td>Only you</td><td>trial</td><td>Original</td></tr>';
   const other = row.replaceAll('setup-issues', 'other');
+  const heading = '<tr><th colspan="5" align="left">Planning</th></tr>';
+  const table = (...lines) => ['<tbody>', heading, ...lines, '</tbody>'].join('\r\n');
   const locations = [['trusted', 'planning', 'setup-issues']];
-  const result = syncCatalog(row + '\r\n' + other, locations);
-  assert.equal(result, row.replaceAll('trial', 'trusted') + '\r\n' + other);
+  const result = syncCatalog(table(row, other), locations);
+  assert.equal(result, table(row.replaceAll('trial', 'trusted'), other));
+  assert.equal(syncCatalog(table(row, other), [['trial', 'coding', 'setup-issues']]),
+    table(other, heading.replace('Planning', 'Coding'), row.replace('planning', 'coding')));
   assert.equal(syncCatalog(result, locations), result);
   assert.throws(() => syncCatalog(row, locations.concat(locations)));
 });
