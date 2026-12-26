@@ -8,7 +8,8 @@
     "Web access, to open and confirm each link"
   ],
   "changes": [
-    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex",
+    "Fit a single term, example and testable rewrite into a short brief."
   ],
   "reviewed_at": "2026-12-24"
 }
