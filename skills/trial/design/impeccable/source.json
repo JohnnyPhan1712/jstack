@@ -7,6 +7,8 @@
   "needs": [
     "Its own engine program, downloaded from its GitHub releases on first use and checked against engine-checksums.txt"
   ],
-  "changes": [],
+  "changes": [
+    "Keep partial dates intact across screens and confirmations."
+  ],
   "reviewed_at": "2026-12-24"
 }
