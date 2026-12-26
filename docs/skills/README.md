@@ -64,7 +64,6 @@ Các trang ở đây viết theo kiểu `/tên-skill`. ChatGPT dùng ký hiệu 
 ## Quản lý skill
 
 - [johnny-mode](skill-tools/johnny-mode.md): lệnh chính, tự chọn skill
-- [find-skills](skill-tools/find-skills.md): tìm skill có sẵn
 - [skill-security](skill-tools/skill-security.md): kiểm tra skill có an toàn không
 - [skill-stocktake](skill-tools/skill-stocktake.md): kiểm kê các skill đang cài
 - [writing-for-agents](skill-tools/writing-for-agents.md): viết skill và luật cho agent
