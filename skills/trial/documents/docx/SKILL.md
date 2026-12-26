@@ -24,8 +24,9 @@ A `.docx` is a ZIP archive of XML files. Choose your approach by task:
 - **Page size defaults to A4.** For US Letter set `page: { size: { width: 12240, height: 15840 } }` (DXA; 1440 = 1″).
 - **Landscape:** pass portrait dimensions and `orientation: PageOrientation.LANDSCAPE` — docx-js swaps width/height internally.
 - **Tables need dual widths:** set `columnWidths` on the table AND `width` on every cell, both in `WidthType.DXA` (PERCENTAGE breaks in Google Docs). Column widths must sum to the table width.
+- **Cell text:** use `new TableCell({ children: [new Paragraph({ children: [new TextRun(text)] })] })`. A direct TextRun under TableCell can disappear when rendered.
 - **Table shading:** use `ShadingType.CLEAR`, never `SOLID` (renders black).
-- **Lists:** never insert `•` literally; use a `numbering` config with `LevelFormat.BULLET`.
+- **Lists:** set `format: LevelFormat.BULLET, text: String.fromCodePoint(0x2022)` in the numbering level. Reference it from each paragraph. Keep the marker out of the paragraph text.
 - **`ImageRun` requires `type:`** (`"png"`, `"jpg"`, …).
 - **`PageBreak` must be inside a `Paragraph`.**
 - **Never use `\n`** — use separate `Paragraph` elements.
@@ -36,7 +37,7 @@ A `.docx` is a ZIP archive of XML files. Choose your approach by task:
 
 ## Verify the output
 
-After writing a `.docx`, render it and look at it:
+For generated files, run `python scripts/check_layout.py output.docx` and fix any cell or list errors. Render every page and compare the visible cell text and list markers with the source:
 
 ```bash
 zip -d output.docx '*/' >/dev/null || true   # drop the ZIP's folder entries: Word has refused a file that has them when opened through a cloud co-editing service
