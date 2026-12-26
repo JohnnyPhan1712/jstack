@@ -13,7 +13,8 @@
     "Renamed from code-review, because Claude Code already has a command with that name",
     "Only a person can start it, so it does not compete with that command",
     "Reads issues with gh or glab instead of asking for Matt's setup skill",
-    "Says what to do when sub-agents are not available"
+    "Says what to do when sub-agents are not available",
+    "Verify source attribution when combining review findings."
   ],
   "reviewed_at": "2026-12-25"
 }
