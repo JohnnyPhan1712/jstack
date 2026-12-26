@@ -12,7 +12,8 @@
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder",
     "Use plain language directly without a separate editing skill.",
     "Explain which input or condition must remain the same across repeated actions.",
-    "Check elapsed time in examples against the actual expiry boundary."
+    "Check elapsed time in examples against the actual expiry boundary.",
+    "Keep prior reasons visible when explaining changes and distinguish them from proof of an optimal value."
   ],
   "reviewed_at": "2026-12-24"
 }
