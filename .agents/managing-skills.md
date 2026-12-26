@@ -133,7 +133,7 @@ At least these. Report anything else that looks wrong.
 
 - **Overlap:** same name, same job, or orders that conflict with a skill already here.
 - **Scope:** anything that goes against [SCOPE.md](../SCOPE.md).
-- **Safety:** scripts that delete files, send data out, or download and run code. Use a trusted or independently vetted copy of [`skill-security`](../skills/trial/skill-tools/skill-security/SKILL.md). Its score alone is not a verdict: normal skills with scripts can score 100, so open each finding and say what it really is.
+- **Safety:** scripts that delete files, send data out, or download and run code. Use a trusted or independently vetted copy of [`skill-security`](../skills/trusted/skill-tools/skill-security/SKILL.md). Its score alone is not a verdict: normal skills with scripts can score 100, so open each finding and say what it really is.
 - **License:** may we copy, change, and publish it?
 - **Dependencies:** everything it needs is on the list from step 1 and works here. Once the safety check passes, try it, because some needs only show up when it runs.
 - **Compatibility:** works in every agent named in [SCOPE.md](../SCOPE.md), with no Cursor-only tools, hardcoded models, or unadapted harness setup commands left behind.

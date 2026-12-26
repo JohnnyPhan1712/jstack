@@ -47,6 +47,10 @@ Cho tôi xem ảnh trước và sau, và kiểm tra trong cơ sở dữ liệu l
 - **Con số đẹp quá mức.** Hỏi vì sao nó cao như thế, còn lý do nào khác không. Rồi yêu cầu đo lại. ([Các câu hỏi của Lauren Tan về số đo](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md#vet-a-measured-number-with-benchmark-checklist))
 - **Sửa nhiều hơn bạn yêu cầu.** Hỏi từng chỗ sửa thêm để làm gì, hoặc bảo bỏ đi.
 
+## Trước khi cài một skill
+
+Hãy yêu cầu agent chỉ ra những tệp đã đọc, những tệp còn thiếu và đoạn mã gây lo ngại. Có thể dùng [skill-security](../skills/skill-tools/skill-security.md) để đối chiếu. Đừng quyết định chỉ dựa vào điểm quét.
+
 ## Khi sửa mãi không được
 
 Sau hai lần sửa hỏng, đừng thử lần thứ ba theo cùng kiểu. Có lẽ cả hai lần đều dựa trên một giả định sai ([Attack the Premise](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md)):
