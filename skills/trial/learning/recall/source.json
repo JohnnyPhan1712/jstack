@@ -13,7 +13,8 @@
     "No subagents needed",
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder; reads local ChatGPT and Codex chat history",
     "Use plain language directly without a separate editing skill.",
-    "Separate closed PRs from reverts, tests run from tests passed, and repository state from deployment. Omit excluded topics throughout."
+    "Separate closed PRs from reverts, tests run from tests passed, and repository state from deployment. Omit excluded topics throughout.",
+    "Filter the source facts before drafting a public brief, including its scope and citations."
   ],
   "reviewed_at": "2026-12-24"
 }
