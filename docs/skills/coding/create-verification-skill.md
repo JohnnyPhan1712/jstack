@@ -10,7 +10,7 @@ Tạo cho một dự án **bộ hướng dẫn để agent tự mở và dùng t
 - cách dọn dẹp sau khi thử
 - danh sách 3 đến 5 tính năng chính, cách vào và dấu hiệu chạy đúng
 
-Cuối cùng nó phải tự làm theo hướng dẫn một lần từ đầu tới cuối. Chưa chạy thử thì chỉ là bản nháp.
+Cuối cùng nó phải tự làm theo hướng dẫn một lần từ đầu tới cuối. Sau đó nó làm hỏng từng quy tắc trong một bản sao của app, để chắc rằng bước kiểm tra thật sự báo lỗi. Chưa chạy thử thì chỉ là bản nháp.
 
 ## Khi nào dùng
 
