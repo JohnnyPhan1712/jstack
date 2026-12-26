@@ -1,0 +1,22 @@
+{
+  "repo": "https://github.com/mattpocock/skills",
+  "path": "skills/productivity/teach",
+  "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [
+    "Web search, to find and open sources"
+  ],
+  "changes": [
+    "Renamed from teach, because Lauren Tan's teach is already here"
+  ],
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "03515b69319e1589073db068a8d0c2992d407266635c1809ef03e9936dcdd954",
+    "kind": "better",
+    "jobs": 2,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "The reviewer preferred both interactive lessons on percentages and medians. Both gave correct feedback on mobile and desktop. These trials used supplied facts and did not test continuity between sessions."
+  }
+}

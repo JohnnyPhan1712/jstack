@@ -76,6 +76,8 @@ Phần lớn việc không cần. Dựa trên [các mức của Lauren Tan](http
 
 Nêu phần việc đang dở để agent đối chiếu lịch sử dự án với các file hiện tại. Nếu dùng [johnny-mode](../skills/skill-tools/johnny-mode.md#làm-tiếp-việc-cũ), bạn có thể gõ `/johnny-mode pick-up` kèm tên việc.
 
+Nếu bạn muốn học một chủ đề qua nhiều buổi, mở một thư mục riêng rồi gọi [course](../skills/learning/course.md) kèm điều bạn muốn tự làm được sau khóa học.
+
 ## Khi chuyển sang việc khác
 
 Mở phiên mới, hoặc nói "việc mới". Nếu không, agent có thể tưởng đó là bước tiếp theo của việc cũ.
