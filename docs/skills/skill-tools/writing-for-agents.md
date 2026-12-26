@@ -12,7 +12,7 @@ Dạy agent cách **viết tài liệu cho agent khác đọc**, như skill, `AG
 
 ## Khi nào dùng
 
-Agent tự dùng khi viết hoặc sửa những file đó. Bạn cũng có thể gõ `/writing-for-agents`. Bài viết cho người đọc thì dùng [unslop](../documents/unslop.md).
+Agent tự dùng khi viết hoặc sửa những file đó. Bạn cũng có thể gõ `/writing-for-agents`.
 
 ## Ví dụ
 

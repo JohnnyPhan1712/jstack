@@ -5,11 +5,12 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Skills: how, why, unslop"
+    "Skills: how, why"
   ],
   "changes": [
     "Says where the other skills are; teach in the user's language",
-    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder"
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder",
+    "Use plain language directly without a separate editing skill."
   ],
   "reviewed_at": "2026-12-24"
 }

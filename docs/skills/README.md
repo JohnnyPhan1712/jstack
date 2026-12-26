@@ -47,7 +47,6 @@ Các trang ở đây viết theo kiểu `/tên-skill`. ChatGPT dùng ký hiệu 
 - [docx](documents/docx.md): file Word
 - [pptx](documents/pptx.md): file PowerPoint
 - [xlsx](documents/xlsx.md): bảng tính
-- [unslop](documents/unslop.md): làm bài viết bớt giọng máy
 
 ## Tìm hiểu và ghi nhớ
 

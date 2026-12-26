@@ -5,12 +5,13 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Skills: how, why, unslop"
+    "Skills: how, why"
   ],
   "changes": [
     "For a wide change, offers one fresh agent instead of running arena on several models",
     "Says where the other skills are",
-    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder"
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder",
+    "Use plain language directly without a separate editing skill."
   ],
   "reviewed_at": "2026-12-24"
 }
