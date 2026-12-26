@@ -45,6 +45,8 @@ Cho tôi xem ảnh trước và sau, và kiểm tra trong cơ sở dữ liệu l
 
 Với Word, dùng [docx](../skills/documents/docx.md) để kiểm tra cấu trúc trước khi xuất. Đọc lại từng trang và so nội dung trong ô bảng, dấu đầu dòng với bản gốc.
 
+Với bảng tính, dùng [xlsx](../skills/documents/xlsx.md) để tính lại công thức sau khi sửa dữ liệu. Mở bản xem trước và kiểm tra tổng trước khi gửi.
+
 Với PowerPoint, dùng [pptx](../skills/documents/pptx.md) để xuất từng trang thành ảnh. So số liệu trên biểu đồ với nguồn và đọc thử kết luận ở kích thước trình chiếu.
 
 ## Dấu hiệu đáng ngờ

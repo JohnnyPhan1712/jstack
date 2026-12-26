@@ -13,5 +13,13 @@
     "SKILL.md: only a person can start it, because Claude Code already has a built-in skill for the same job",
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
   ],
-  "reviewed_at": "2026-12-24"
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "afd974e65290484640b20306ddfe81dc233f8cb8f1b35d67dfe6717b2c1bb867",
+    "kind": "better",
+    "jobs": 3,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "Three workbook comparisons preserved formula behavior after input changes. The assisted discount workbook also showed the correct cached total of 72 on first open while the control showed 76."
+  }
 }
