@@ -50,6 +50,14 @@ A lesson is the main thing you produce: the unit in which knowledge and skills r
 
 A lesson should be **beautiful**, with clean, readable typography and layout, since the user will return to these later to review. Think Tufte.
 
+For Vietnamese, include this rule at the end of the shared stylesheet or lesson CSS. A body font alone leaves headings in Georgia, which can separate tone marks on Windows.
+
+```css
+:lang(vi) :is(h1, h2, h3, h4, h5, h6, button, [role="status"]), body:lang(vi) { font-family: system-ui, sans-serif; }
+```
+
+Set `<html lang="vi">` and inspect headings and quiz feedback at phone and desktop widths for detached or clipped marks.
+
 The lesson should be short, and completable very quickly. Learners' working memory is very small, and we need to stay within it. But each lesson should give the user a single tangible win that they can build on. It should be directly tied to the mission, and should be in the user's zone of proximal development.
 
 If possible, open the lesson file for the user by running a CLI command.
