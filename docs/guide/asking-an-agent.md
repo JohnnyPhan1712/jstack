@@ -72,6 +72,8 @@ Phần lớn việc không cần. Dựa trên [các mức của Lauren Tan](http
 - **Câu hỏi thử là biết:** bảo agent làm thử nhanh, đừng bàn luận.
 - **Việc khó hoàn tác, hoặc đụng nhiều phần:** yêu cầu một kế hoạch và duyệt trước khi bắt đầu.
 
+Nếu hai nhóm dùng cùng một từ với hai nghĩa khác nhau, dùng [domain-modeling](../skills/coding/domain-modeling.md) để làm rõ điểm bất đồng và chỉ ghi nghĩa đã thống nhất vào bảng thuật ngữ.
+
 Khi nhiều phần của ứng dụng cùng xử lý một quy tắc, dùng [architect](../skills/coding/architect.md) để so sánh hai cách thiết kế và chọn nơi chịu trách nhiệm tính toán.
 
 ## Khi muốn làm tiếp ở phiên mới
