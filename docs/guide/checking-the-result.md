@@ -43,6 +43,8 @@ Cho tôi xem ảnh trước và sau, và kiểm tra trong cơ sở dữ liệu l
 
 **Khi app thay đổi.** Hướng dẫn sẽ cũ dần. Sau mỗi thay đổi lớn, bảo agent so lại hướng dẫn với app thật. Lauren Tan làm việc này ít nhất mỗi ngày một lần; với dự án nhỏ thì không cần tới mức đó (ý kiến của chúng tôi).
 
+Với PowerPoint, dùng [pptx](../skills/documents/pptx.md) để xuất từng trang thành ảnh. So số liệu trên biểu đồ với nguồn và đọc thử kết luận ở kích thước trình chiếu.
+
 ## Dấu hiệu đáng ngờ
 
 - **Rất tự tin nhưng không có bằng chứng.** Câu trả lời tốt sẽ nói "tôi chưa kiểm tra được chỗ này" khi đúng là vậy.
