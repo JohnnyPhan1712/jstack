@@ -2,6 +2,8 @@
 
 Bạn đã hai lần nhắc agent sửa bảng danh mục sau khi chuyển một thư mục. Lần tới, bạn muốn thao tác chuyển tự sửa bảng, hoặc ít nhất có bước báo chính xác dòng nào sai.
 
+Để tìm nguyên nhân từ cả phiên làm việc, dùng [retro](../skills/coding/retro.md) trước khi chọn cách ngăn lỗi lặp lại.
+
 ## Khi phải nhắc lần thứ hai
 
 Theo [cách xử lý lỗi lặp lại của Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md), hãy tìm hai lần sai cùng nguyên nhân rồi thử lần lượt, dừng khi có cách hiệu quả.
