@@ -129,7 +129,7 @@ test('a required dependency must be trusted, an optional route can be absent', (
   assert.deepEqual(dependencyProblems(['Skill: helper'], skills), []);
 });
 
-test('readiness never substitutes for an explicit, version-specific approval', () => {
+test('readiness still requires a version-specific approval record', () => {
   const receipt = { version: common.version, kind: 'better', jobs: 2, outcome: 'improved',
     approved_at: '2024-12-25', summary: 'Found more verified bugs on two cases' };
   assert.deepEqual(approvalErrors(receipt, common.version), []);

@@ -3,7 +3,7 @@
 Agent skills collected by Johnny and shared with others. These rules are for agents that edit this repo.
 
 - Read [SCOPE.md](SCOPE.md) before proposing or changing anything. If a request conflicts with it, say so and let Johnny decide.
-- To add, test, change, or remove a skill, follow [.agents/managing-skills.md](.agents/managing-skills.md). Only Johnny decides that a skill is needed or trusted.
+- To add, test, change, or remove a skill, follow [.agents/managing-skills.md](.agents/managing-skills.md). Johnny decides intake and removal. Apply [standing approval](.agents/managing-skills.md#final-review) for promotion.
 - Start with `node scripts/trials.mjs` and report [reviews due](.agents/managing-skills.md#looking-again-every-six-months). Use trial skills only in [isolated tests](.agents/managing-skills.md#testing-for-trusted). Leave review copies untouched. Bring Johnny only decisions that need him.
 - To commit, branch, push, undo or [report finished work](.agents/git.md#reporting-finished-work), follow the Git rules.
 - Before edits, [match open issues](.agents/issues.md#matching-work-to-issues). Follow [.agents/issues.md](.agents/issues.md) for updates and closure.
@@ -12,7 +12,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 - Never write private details here: local paths, names of group members, internal projects and tools. Never write API keys, passwords, or tokens. This repo will be public.
 - Put a link beside every claim taken from a source. Say when something is your own inference.
 - Keep each fact in one place and link to it. When a rule changes, edit it; do not keep both versions.
-- Do work that is easy to undo, then show it. Ask before anything hard to undo: deleting, publishing, sending, installing. Decisions that [SCOPE.md](SCOPE.md) and [managing-skills.md](.agents/managing-skills.md) give to Johnny are always asked.
+- Do work that is easy to undo, then show it. Ask before anything hard to undo: deleting, publishing, sending, installing. Ask for decisions reserved to Johnny under [scope](SCOPE.md) and [skill management](.agents/managing-skills.md).
 - After any change, run `node scripts/check.mjs` and fix every error. Before showing Johnny a finished change that adds web links, run it with `--links`.
 - On the second occurrence, [prevent the mistake](skills/trusted/skill-tools/johnny-mode/playbooks/correct.md). Before cutting uncertain instructions, [test their value](.agents/managing-skills.md#auditing-instructions).
 - To improve how jstack works, start from [.agents/references.md](.agents/references.md).

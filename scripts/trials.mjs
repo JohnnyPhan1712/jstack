@@ -207,7 +207,7 @@ function main(args) {
     const result = assess(record, version, problems, localEvidence);
     counts[result.state] = (counts[result.state] ?? 0) + 1;
     if (record || args.length) console.log(n + ' | ' + result.state + ' | ' +
-      (result.missing.join(', ') || (record ? result.count + ' comparisons, needs Johnny’s decision' : 'no record')));
+      (result.missing.join(', ') || (record ? result.count + ' comparisons, verify evidence before promotion' : 'no record')));
   }
   console.log(Object.entries(counts).map(([k, v]) => k + ': ' + v).join(', '));
 }

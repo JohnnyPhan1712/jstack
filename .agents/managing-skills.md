@@ -14,7 +14,7 @@ suggested  →  trial  →  trusted
 |---|---|---|
 | `skills/review/` | Saved for later, untouched | No |
 | `skills/trial/` | Cleared for testing, tests pending or incomplete | Tests only |
-| `skills/trusted/` | Johnny approved this version after evaluation | Yes |
+| `skills/trusted/` | This version passed [final review](#final-review) | Yes |
 
 Inside each shelf, skills are grouped by topic: `skills/<shelf>/<topic>/<skill>/`.
 
@@ -93,11 +93,11 @@ Reuse those runs to check documented scope (`scope`) and the candidate in isolat
 
 Run [the board](../scripts/trials.mjs) again. It reports unstarted, collecting, blocked or ready. Send one report with proof, limits and a recommendation per skill.
 
-- **Recommend trusted** when all two or three cases pass, at least one shows a gain, none regress and the other checks pass. Johnny may approve immediately. No extra blind rounds or reports from other projects are required.
+- **Promote under Johnny’s standing approval** without asking again when the exact version is ready and you have verified the evidence. All two or three cases must pass, at least one must improve, none may regress, and all other checks must pass. For revisions, verify the [three required cases](#changing-a-skill). A ready label alone is insufficient. Complete any required personal judgments first.
 - **Stay in trial** for missing proof, ties without a win or fixable defects. State the gap and stop. Run more cases only on request.
 - **Recommend removal** for persistent harm or skills no longer needed. Wait for Johnny's decision.
 
-Only after Johnny explicitly approves the tested version, add the [approval record](#sourcejson), move the skill, update README and affected links, and link its page from relevant guides. Run `node scripts/check.mjs`. Preview [skill links](../scripts/link-skills.mjs), apply only authorized changes and verify with `--check`. Publishing is separate. Later reports can trigger a [retest](#when-a-trusted-skill-causes-trouble).
+After verifying the tested version, add the [approval record](#sourcejson), move the skill, update README and affected links, and link its page from relevant guides. Run `node scripts/check.mjs`. Preview [skill links](../scripts/link-skills.mjs), apply only authorized changes and verify with `--check`. Publishing is separate. Later reports can trigger a [retest](#when-a-trusted-skill-causes-trouble).
 
 ## source.json
 
@@ -120,7 +120,7 @@ One file beside each `SKILL.md`, so the record moves with the skill.
 - `needs` lists required skills as `Skills: a, b`. Use `Optional skills: c, d` only for helpers with a working fallback. List external requirements separately.
 - `changes` has one line for each thing we changed.
 - `reviewed_at` is the date of the last check, `YYYY-MM-DD`. It stays `null` until the first one.
-- Only a trusted skill has `trust`. Copy `version` and `kind` from the trial record, add `jobs` (distinct qualifying count), `outcome` (`improved` for better or `simplified` for easier), a public-safe evidence `summary`, and Johnny's explicit `approved_at` date. The [checker](../scripts/check.mjs) checks the record against the skill contents. It cannot authenticate a conversation. Keep the actual decision privately with the evidence.
+- Only a trusted skill has `trust`. Copy `version` and `kind` from the trial record, add `jobs` (distinct qualifying count), `outcome` (`improved` for better or `simplified` for easier), a public-safe evidence `summary`, and the date approval was applied as `approved_at`. The [checker](../scripts/check.mjs) checks the record against the skill contents. It cannot authenticate a conversation. Keep the basis for approval privately with the evidence.
 - For [johnny-mode](../skills/trusted/skill-tools/johnny-mode/source.json) alone, Johnny approved the router from personal use. Its `easier` record uses `owner-use` without a paired job count. The version and approval date still apply.
 
 Based on [Rajiv Pant's record](https://rajiv.com/blog/2026/03/23/managing-ai-agent-skills-at-scale-three-repo-architecture/). `license`, `changes`, and `reviewed_at` are our additions.
@@ -153,7 +153,7 @@ For each run, inspect initial context and tool reads. Set `inherited` for extra 
 
 1. Inspect the failed output, instructions and available trace. Separate a bad test from a missing or misplaced instruction. Before editing, run `node scripts/trials.mjs --snapshot <name>`. Keep the printed hash. The [original](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md#running-and-evaluating-test-cases) stays in `scratch/trials/<name>/versions/<hash>/`.
 2. Choose three requests before editing. Replay the failure (`failure`), try a different example of the same problem (`transfer`), and preserve a previously working behavior (`regression`). Make the smallest general correction. Check affected scripts, references and invocation settings.
-3. Run `node scripts/trials.mjs --improve <name> better|easier "<goal>" <hash>` after editing in trial. It archives the matching old record beside the snapshot. Keep raw outputs in separate folders. Follow the [comparison](#entry-comparison) with the snapshot and revision. Use `role` for the case names above and `before` instead of `without`. The failure must improve, all three must pass and none may regress. Stop after the three pairs for Johnny's decision.
+3. Run `node scripts/trials.mjs --improve <name> better|easier "<goal>" <hash>` after editing in trial. It archives the matching old record beside the snapshot. Keep raw outputs in separate folders. Follow the [comparison](#entry-comparison) with the snapshot and revision. Use `role` for the case names above and `before` instead of `without`. The failure must improve, all three must pass and none may regress. After the three pairs, follow [final review](#final-review).
 
 Change the copy in jstack, never the original's installed files. Add a line to `changes` in its `source.json`. Edits to the change log, review date or approval alone preserve the tested version. For other changes to a trusted skill, return it to trial, remove its old `trust` record and repeat [testing](#testing-for-trusted). Check dependent skills before moving it.
 
