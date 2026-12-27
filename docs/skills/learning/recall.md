@@ -2,7 +2,7 @@
 
 ## Nó làm gì
 
-Nhắc lại **công việc gần đây của bạn đang ở đâu**. Agent đọc các cuộc trò chuyện cũ của dự án (mặc định 7 ngày gần nhất), xem thêm lịch sử code và các nguồn liên quan, rồi so với trạng thái thật lúc này. Kết quả gồm:
+Nhắc lại **công việc gần đây của bạn đang ở đâu**. Agent đọc các cuộc trò chuyện cũ của dự án (mặc định 3 ngày gần nhất, tính lùi đúng 72 giờ), xem thêm lịch sử code và các nguồn liên quan, rồi so với trạng thái thật lúc này. Kết quả gồm:
 
 - tóm tắt nhiều nhất 5 ý
 - từng việc kèm trạng thái: đã gộp, đang làm, chưa bắt đầu...
@@ -19,7 +19,7 @@ Bạn gõ `/recall` khi quay lại dự án và quên mình đang làm gì.
 ## Ví dụ
 
 ```text
-/recall phần thông báo, trong hai tuần gần đây
+/recall phần thông báo
 ```
 
 ## Cần có sẵn
@@ -27,6 +27,8 @@ Bạn gõ `/recall` khi quay lại dự án và quên mình đang làm gì.
 Git. Muốn xem được pull request thì cần thêm `gh`.
 
 ## Lưu ý
+
+Giới hạn áp dụng cho từng thao tác. Dù bạn vừa mở lại một phiên cũ, agent vẫn bỏ qua những thao tác quá hạn. Bạn có thể yêu cầu rõ một khoảng thời gian khác.
 
 Nó đọc lịch sử trò chuyện trên máy bạn, và chỉ của dự án đang mở, trừ khi bạn yêu cầu khác.
 
