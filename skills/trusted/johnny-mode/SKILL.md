@@ -32,14 +32,16 @@ The user chooses the agent. Never launch another provider for review.
 - Read only matching edit actions and results. Skip discussions and failed attempts. Match successful changes against the current diff or file, then stop when resolved. If edits overlap or evidence is missing, report the uncertain parts without guessing. Offer one joint check for mixed work with evidence of an eligible contributor.
 - Codex offers to review Antigravity's work. Claude Code offers to review Codex's, Antigravity's or both. Antigravity makes no automatic offer. Exclude your own contributions and unknown authors. Skip declines by this reviewer and passes by this or a higher reviewer for the same scope and revision. New changes qualify again.
 - Ask once for all eligible work, naming authors, scope and risk. Continue the requested task without waiting. If already asked to review, do it directly. Respect read-only requests. Report unresolved findings separately.
-- Commit completed independent pieces locally when the project or user authorizes it. On authorized commits, add one `Agent: Codex`, `Agent: Claude Code` or `Agent: Antigravity` trailer per actual contributor. Preserve them on squash. For review decisions, when permitted, use `git notes --ref=agent-review append -m "<reviewer> | <declined/pass/findings> | <scope and evidence>" <sha>`. Only pass what you checked.
+- In every Git project, split work by purpose. After checks pass, commit each finished, independently reversible piece locally without asking unless the user or project forbids it or requires approval. Keep required tests and docs with the change. Inspect the index and working tree first. Commit only the task's files or hunks, preserving unrelated staged and unstaged work. If changes cannot be separated safely, leave them uncommitted and report why.
+- Add an `Agent: <name>` trailer for each contributing agent (e.g. `Agent: Codex`, `Agent: Claude Code`, `Agent: Antigravity`). Preserve trailers on squash. Report commit IDs, contributors and any remaining edits.
+- For review decisions, when permitted, use `git notes --ref=agent-review append -m "<reviewer> | <declined/pass/findings> | <scope and evidence>" <sha>`. Only pass what you checked.
 - Without a commit or writable notes, record author, scope, revision and any review decision in the existing permitted task record or final reply. Never create a commit, publish, or require project setup just for tracking.
 
 ## When to ask
 
 **Go ahead** with anything easy to undo: reading, editing files in the project, running tests, building a throwaway version.
 
-**Ask first** before anything hard to undo or seen by others: deleting data, installing software, sending a message, publishing, pushing, merging, spending money, changing account settings. Preview shared changes. Approval covers only the agreed actions.
+**Ask first** before anything hard to undo or seen by others: deleting data, installing software, sending a message, publishing, merging, spending money, changing account settings. Preview shared changes. Ask before each push and wait for explicit approval for that push. Approval covers only the agreed actions.
 
 **Ask one short question** when two readings of the goal lead to very different work and nothing on the computer can settle it. Offer your best guess as the first choice.
 

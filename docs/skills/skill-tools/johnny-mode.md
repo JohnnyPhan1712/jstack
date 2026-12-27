@@ -38,6 +38,12 @@ Khi thiết kế, agent ưu tiên mẫu bạn đã chọn. Nếu thiếu mẫu, 
 
 Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jstack. Antigravity đối chiếu sản phẩm với mẫu đã duyệt nếu có, tự sửa và kiểm tra lại. Khi [thử thay đổi cho Antigravity](../../../skills/trusted/johnny-mode/playbooks/skills.md), agent so hai lượt có và không có hướng dẫn trên cùng đề, rồi báo phần nào đã đạt mức của mẫu.
 
+### Lưu công việc bằng Git
+
+Trong mọi dự án dùng Git, [Johnny Mode](../../../skills/trusted/johnny-mode/SKILL.md#cross-agent-review) tự chia việc theo mục đích. Mỗi phần đã kiểm tra đạt và có thể hoàn tác riêng sẽ được commit trên máy mà không cần hỏi bạn, trừ khi bạn hoặc dự án có quy định khác. Mỗi commit ghi tên từng agent tham gia, ví dụ `Agent: Codex`.
+
+Agent báo mã commit, ai làm và phần còn lại. Nếu không tách được thay đổi của mình khỏi việc khác, agent để nguyên phần đó và báo lý do. [Mỗi lần push](../../../skills/trusted/johnny-mode/SKILL.md#when-to-ask) đều phải hỏi và chờ bạn đồng ý.
+
 ### Kiểm tra chéo
 
 Mỗi lần gọi lệnh, agent xem ai đã làm phần việc liên quan. Codex hỏi bạn có muốn kiểm tra phần Antigravity làm không. Claude Code hỏi một lần cho cả phần Codex và Antigravity làm. Antigravity không tự đề nghị. Bạn vẫn chọn agent và việc chính vẫn tiếp tục trong lúc chờ trả lời.
