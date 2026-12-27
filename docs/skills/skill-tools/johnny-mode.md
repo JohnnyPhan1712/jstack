@@ -42,6 +42,8 @@ Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jsta
 
 Mỗi lần gọi lệnh, agent xem ai đã làm phần việc liên quan. Codex hỏi bạn có muốn kiểm tra phần Antigravity làm không. Claude Code hỏi một lần cho cả phần Codex và Antigravity làm. Antigravity không tự đề nghị. Bạn vẫn chọn agent và việc chính vẫn tiếp tục trong lúc chờ trả lời.
 
+Với việc chưa commit, agent xem thay đổi hiện tại và bản ghi công việc trước. Nếu chưa rõ ai làm, nó tìm từ phiên mới nhất trong cùng dự án, theo [giới hạn 3 ngày của recall](../learning/recall.md#lưu-ý). Nó đối chiếu thao tác sửa thành công với nội dung còn lại rồi dừng khi đủ bằng chứng. Nếu hai agent sửa chồng lên nhau, nó nêu phần chưa rõ và đề nghị kiểm tra chung.
+
 Agent bỏ qua phần đã được kiểm tra ở mức tương ứng hoặc bạn đã từ chối với chính agent đó. Nếu có thay đổi mới, nó có thể hỏi lại. Khi không có Git, agent dựa vào lịch sử và bản ghi công việc có sẵn. Nếu chỉ còn câu trả lời trong phiên cũ, phiên mới có thể không biết ai đã làm gì.
 
 ## Khi nào dùng

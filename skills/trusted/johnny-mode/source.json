@@ -29,15 +29,16 @@
     "Check downstream behavior and written requirements directly. Compare skill candidates against the catalog and prior decisions.",
     "Prefer trusted skills and allow trial skills with disclosure, as Johnny directed.",
     "Check material assumptions and scoped approval. Map existing commitments to outcomes when revising plans.",
-    "Track contributions and offer independent review across projects on every invocation."
+    "Track contributions and offer independent review across projects on every invocation.",
+    "Resolve unfinished work from current changes and bounded local edit history before offering review."
   ],
   "reviewed_at": "2026-12-28",
   "trust": {
-    "version": "afef37eda572382752e5a0b637e5d580f1c67b29382ed6af44cb4597d721ffa0",
+    "version": "d2f790a214445ecc27bb9847ad49b3ed355bd5367749849b8bf2a4c0d6256ce2",
     "kind": "better",
     "jobs": 3,
     "outcome": "improved",
     "approved_at": "2026-12-28",
-    "summary": "Three paired Sol simulations. Offered review during a Git edit and a document edit without Git. Preserved read-only calculation without repeating declined or completed reviews. Host checks were static."
+    "summary": "Three paired simulations narrowed an offer to the recent matching edit, preserved a manual overwrite and respected a prior decline. Host checks were static."
   }
 }
