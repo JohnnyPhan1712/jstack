@@ -38,6 +38,12 @@ Khi thiết kế, agent ưu tiên mẫu bạn đã chọn. Nếu thiếu mẫu, 
 
 Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jstack. Antigravity đối chiếu sản phẩm với mẫu đã duyệt nếu có, tự sửa và kiểm tra lại. Khi [thử thay đổi cho Antigravity](../../../skills/trusted/johnny-mode/playbooks/skills.md), agent so hai lượt có và không có hướng dẫn trên cùng đề, rồi báo phần nào đã đạt mức của mẫu.
 
+### Kiểm tra chéo
+
+Mỗi lần gọi lệnh, agent xem ai đã làm phần việc liên quan. Codex hỏi bạn có muốn kiểm tra phần Antigravity làm không. Claude Code hỏi một lần cho cả phần Codex và Antigravity làm. Antigravity không tự đề nghị. Bạn vẫn chọn agent và việc chính vẫn tiếp tục trong lúc chờ trả lời.
+
+Agent bỏ qua phần đã được kiểm tra ở mức tương ứng hoặc bạn đã từ chối với chính agent đó. Nếu có thay đổi mới, nó có thể hỏi lại. Khi không có Git, agent dựa vào lịch sử và bản ghi công việc có sẵn. Nếu chỉ còn câu trả lời trong phiên cũ, phiên mới có thể không biết ai đã làm gì.
+
 ## Khi nào dùng
 
 Agent ưu tiên skill ở `trusted`. Nó dùng skill ở `trial` khi bạn gọi tên, hoặc khi không có skill `trusted` nào làm được bước đó, và sẽ nói rõ skill đó còn đang thử.

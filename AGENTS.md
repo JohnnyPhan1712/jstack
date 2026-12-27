@@ -5,7 +5,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 - Read [SCOPE.md](SCOPE.md) before proposing or changing anything. If a request conflicts with it, say so and let Johnny decide.
 - To add, test, change, or remove a skill, follow [.agents/managing-skills.md](.agents/managing-skills.md). Johnny decides intake and removal. Apply [standing approval](.agents/managing-skills.md#final-review) for promotion.
 - Start with `node scripts/trials.mjs` and report [reviews due](.agents/managing-skills.md#looking-again-every-six-months). Trial skills are [installed and usable](.agents/managing-skills.md). Leave review copies untouched. Bring Johnny only decisions that need him.
-- When starting or resuming work, check [who worked on it](#cross-agent-review).
+- When starting or resuming work, check [who worked on it](skills/trusted/johnny-mode/SKILL.md#cross-agent-review).
 - To commit, branch, push, undo or [report finished work](.agents/git.md#reporting-finished-work), follow the Git rules.
 - Before edits, [match open issues](.agents/issues.md#matching-work-to-issues). Follow [.agents/issues.md](.agents/issues.md) for updates and closure.
 - To write anything in `docs/`, follow [.agents/writing-docs.md](.agents/writing-docs.md).
@@ -19,15 +19,6 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 - To improve how jstack works, start from [.agents/references.md](.agents/references.md).
 - Write an ADR in `.agents/adr/` only when a decision is hard to reverse, would puzzle a later reader, and had real alternatives ([Matt Pocock's test](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/ADR-FORMAT.md)).
 - Add or remove [README](README.md) rows on entry or exit. After a move run `node scripts/sync-catalog.mjs --apply`.
-
-## Cross-agent review
-
-Johnny chooses the working agent. Never launch another provider for review.
-
-- End each commit message with one `Agent: Codex`, `Agent: Claude Code` or `Agent: Antigravity` trailer per actual contributor. Preserve contributors when squashing. For uncommitted work, name the agent and files in the existing task record when available. Leave uncertain authorship unknown.
-- Inspect relevant commits and local changes for the current task. Codex offers to check Antigravity's work. Claude Code offers to check Codex's, Antigravity's or both. Antigravity makes no automatic offer. Exclude your own contributions from independent review.
-- Use `git log` for the relevant paths. Add `--show-notes=agent-review` if `git show-ref --verify --quiet refs/notes/agent-review` succeeds. Group pending changes in one question with authors, scope and risk. Continue unrelated work. Skip a declined offer for the same revision and reviewer. An explicit review request is already permission.
-- After a decision, append a local note to each affected commit with `git notes --ref=agent-review append -m "Codex | declined" <sha>` or the actual reviewer, result and evidence. Mark a pass only for the scope checked. A Claude Code pass covers a Codex offer too. A Codex pass still leaves Claude Code the option. Report open findings and recheck new fixes separately.
 
 ## Where does this go?
 

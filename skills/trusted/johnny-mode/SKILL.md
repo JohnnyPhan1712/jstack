@@ -17,11 +17,21 @@ Other skills are in the skills folder of the agent you run in: `~/.claude/skills
 ## Start
 
 1. Say in two or three short lines: the goal as you understand it, the playbook you picked, and the skills you expect to use. Then begin. Do not wait for a reply.
-2. Look first. Read the project's instructions, files, and history before you ask anything.
+2. Read the project's instructions, files and history. Apply [cross-agent review](#cross-agent-review) in every project, whichever playbook you use.
 3. Write the playbook's steps as your task list, and keep it current.
 4. If a question can be settled by running something, run it instead of asking.
 
 Separate the goal and requirements from preferences, examples and suggested means. Check assumptions that matter. If you spot a missing need, risk or better option, explain your recommendation and its tradeoff. Separate facts from inference. Recheck challenges, change your view on evidence and honor informed choices. Do simple work directly.
+
+## Cross-agent review
+
+The user chooses the agent. Never launch another provider for review.
+
+- Check relevant work for authors and prior decisions. Use commit trailers and local changes, or existing task records and available project history for unfinished work or projects without Git. Never infer authorship from a shared account. When `git show-ref --verify --quiet refs/notes/agent-review` succeeds, include `--show-notes=agent-review` in the relevant Git log.
+- Codex offers to review Antigravity's work. Claude Code offers to review Codex's, Antigravity's or both. Antigravity makes no automatic offer. Exclude your own contributions and unknown authors. Skip declines by this reviewer and passes by this or a higher reviewer for the same scope and revision. New changes qualify again.
+- Ask once for all eligible work, naming authors, scope and risk. Continue the requested task without waiting. If already asked to review, do it directly. Respect read-only requests. Report unresolved findings separately.
+- On authorized commits, add one `Agent: Codex`, `Agent: Claude Code` or `Agent: Antigravity` trailer per actual contributor. Preserve them on squash. For review decisions, when permitted, use `git notes --ref=agent-review append -m "<reviewer> | <declined/pass/findings> | <scope and evidence>" <sha>`. Only pass what you checked.
+- Without a commit or writable notes, record author, scope, revision and any review decision in the existing permitted task record or final reply. Never create a commit, publish, or require project setup just for tracking.
 
 ## When to ask
 

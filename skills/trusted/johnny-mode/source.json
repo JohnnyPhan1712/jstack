@@ -28,15 +28,16 @@
     "Use existing project records and a short handoff for unattended work.",
     "Check downstream behavior and written requirements directly. Compare skill candidates against the catalog and prior decisions.",
     "Prefer trusted skills and allow trial skills with disclosure, as Johnny directed.",
-    "Check material assumptions and scoped approval. Map existing commitments to outcomes when revising plans."
+    "Check material assumptions and scoped approval. Map existing commitments to outcomes when revising plans.",
+    "Track contributions and offer independent review across projects on every invocation."
   ],
   "reviewed_at": "2026-12-28",
   "trust": {
-    "version": "a9e9f0f566dc637e666e16ead183dab47ec276051ad372246f6c820d037a11b4",
+    "version": "afef37eda572382752e5a0b637e5d580f1c67b29382ed6af44cb4597d721ffa0",
     "kind": "better",
     "jobs": 3,
     "outcome": "improved",
     "approved_at": "2026-12-28",
-    "summary": "In three paired Sol simulations the revision preserved work groups and dependencies in a roadmap proposal. Data checks, direct edits and informed choices held. A smaller model was less consistent. Shared writes were simulated."
+    "summary": "Three paired Sol simulations. Offered review during a Git edit and a document edit without Git. Preserved read-only calculation without repeating declined or completed reviews. Host checks were static."
   }
 }

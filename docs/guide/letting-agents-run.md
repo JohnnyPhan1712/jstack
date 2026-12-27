@@ -53,7 +53,7 @@ Tóm tắt cho tôi. Bạn đã quyết định gì và vì sao, bằng chứng 
 
 ## Đổi agent giữa chừng
 
-Bạn tự mở agent muốn dùng. Trong jstack, [quy tắc kiểm tra chéo](../../AGENTS.md#cross-agent-review) giúp agent mới biết nên hỏi gì. Muốn dùng ở dự án khác, đưa mục đó vào hướng dẫn mà các agent cùng đọc.
+Bạn tự mở agent muốn dùng rồi gọi [johnny-mode](../skills/skill-tools/johnny-mode.md#kiểm-tra-chéo). Lệnh này dùng được ở mọi dự án mà agent đã cài skill. Bạn không cần chép quy tắc vào từng dự án.
 
 Ví dụ, Antigravity làm bộ lọc, Codex sửa cách lưu lựa chọn. Khi bạn mở Claude Code, nó có thể hỏi một lần cho cả hai phần.
 
