@@ -57,7 +57,10 @@ export function approvalErrors(trust, version, name) {
   const errors = [];
   if (trust.version !== version) errors.push('skill changed since approval, retest in trial');
   if (!date(trust.approved_at)) errors.push('missing Johnny approval date');
-  const personal = name === 'johnny-mode' && trust.kind === 'easier' &&
+  const ownerApproved = (name === 'johnny-mode' && trust.kind === 'easier') ||
+    (name === 'impeccable' && trust.kind === 'better' &&
+      version === 'dc87700427fa1b82a21be11d40971979f977c259dc3b1b73d5f84c89aaf2ed41');
+  const personal = ownerApproved &&
     trust.outcome === 'owner-use' && !Object.hasOwn(trust, 'jobs');
   const paired = validCount(trust.jobs) && trust.outcome === rule;
   if (!(personal || paired) || !text(trust.summary))

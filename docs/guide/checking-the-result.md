@@ -4,6 +4,8 @@
 
 ## Chọn bằng chứng hợp với việc
 
+Khi đã có giao diện ưng ý, dùng [impeccable](../skills/design/impeccable.md) để rà lỗi trước khi chốt. Ví dụ, nhờ agent giữ nguyên thiết kế, thử chuyển câu bằng bàn phím rồi kiểm tra con trỏ có về đúng đáp án đã chọn hay không. Yêu cầu làm lại cùng thao tác sau khi sửa.
+
 Khi sửa lỗi, dùng [how](../skills/learning/how.md) để lần theo luồng xử lý, rồi dùng [tdd](../skills/coding/tdd.md) để xác nhận bài kiểm tra bắt được lỗi trước khi sửa. Khi gửi thay đổi để duyệt, [pr](../skills/teamwork/pr.md) giúp trình bày kết quả trước và sau cùng rủi ro nếu gộp mã.
 
 Nếu cần biết vì sao một quyết định thay đổi, dùng [why](../skills/learning/why.md) để đối chiếu từng mốc với commit hoặc pull request.

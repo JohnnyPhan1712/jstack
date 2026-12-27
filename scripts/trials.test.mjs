@@ -216,13 +216,19 @@ test('fresh install links trusted and trial skills in three app homes and is ide
   }
 });
 
-test('direct approval from use is limited to the versioned personal router', () => {
+test('direct approval from use is limited to the router and approved UI review version', () => {
   const receipt = { kind: 'easier', outcome: 'owner-use', approved_at: '2025-01-01',
     version: common.version, summary: 'Used and approved by the owner' };
   const errors = (patch, name = 'johnny-mode') =>
     approvalErrors({ ...receipt, ...patch }, common.version, name);
   assert.deepEqual(errors({}), []);
   assert.ok(errors({}, 'other').length);
+  const version = 'dc87700427fa1b82a21be11d40971979f977c259dc3b1b73d5f84c89aaf2ed41';
+  const ui = { ...receipt, version, kind: 'better' };
+  assert.deepEqual(approvalErrors(ui, version, 'impeccable'), []);
+  assert.ok(approvalErrors({ ...ui, version: 'new' }, 'new', 'impeccable').length);
+  assert.ok(approvalErrors(ui, version, 'other').length);
+  assert.ok(approvalErrors({ ...ui, jobs: 2 }, version, 'impeccable').length);
   for (const patch of [{ kind: 'better' }, { version: 'old' }, { jobs: 2 },
     { approved_at: null }, { summary: '' }]) assert.ok(errors(patch).length);
 });

@@ -121,7 +121,7 @@ One file beside each `SKILL.md`, so the record moves with the skill.
 - `changes` has one line for each thing we changed.
 - `reviewed_at` is the date of the last check, `YYYY-MM-DD`. It stays `null` until the first one.
 - Only a trusted skill has `trust`. Copy `version` and `kind` from the trial record, add `jobs` (distinct qualifying count), `outcome` (`improved` for better or `simplified` for easier), a public-safe evidence `summary`, and the date approval was applied as `approved_at`. The [checker](../scripts/check.mjs) checks the record against the skill contents. It cannot authenticate a conversation. Keep the basis for approval privately with the evidence.
-- For [johnny-mode](../skills/trusted/johnny-mode/source.json) alone, Johnny approved the router from personal use. Its `easier` record uses `owner-use` without a paired job count. The version and approval date still apply.
+- Johnny explicitly approved [johnny-mode](../skills/trusted/johnny-mode/source.json) for easier routing and [impeccable](../skills/trusted/impeccable/source.json) for better review of existing screens from personal use. These exceptions use `owner-use` without a paired job count. Keep the version, approval date and limits. They do not count as passing comparisons or extend standing approval.
 
 Based on [Rajiv Pant's record](https://rajiv.com/blog/2026/03/23/managing-ai-agent-skills-at-scale-three-repo-architecture/). `license`, `changes`, and `reviewed_at` are our additions.
 
