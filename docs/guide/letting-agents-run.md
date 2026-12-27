@@ -51,6 +51,18 @@ Theo [Never Block on the Human](https://github.com/cursor/plugins/blob/main/psta
 Tóm tắt cho tôi. Bạn đã quyết định gì và vì sao, bằng chứng đâu, và việc gì đang cần tôi?
 ```
 
+## Đổi agent giữa chừng
+
+Bạn tự mở agent muốn dùng. Trong jstack, [quy tắc kiểm tra chéo](../../AGENTS.md#cross-agent-review) giúp agent mới biết nên hỏi gì. Muốn dùng ở dự án khác, đưa mục đó vào hướng dẫn mà các agent cùng đọc.
+
+Ví dụ, Antigravity làm bộ lọc, Codex sửa cách lưu lựa chọn. Khi bạn mở Claude Code, nó có thể hỏi một lần cho cả hai phần.
+
+> Antigravity làm bộ lọc và Codex sửa phần lưu. Bạn muốn mình kiểm tra xem bộ lọc có còn đúng khi mở lại trang không?
+
+Bạn có thể trả lời “Chỉ kiểm tra, chưa sửa”. Nếu chỉ muốn xem phần Codex làm, nói rõ phần đó. Với tài liệu chưa lưu vào Git, ghi ngay bên cạnh việc đang theo dõi, chẳng hạn “Codex sửa bảng chi phí, chưa ai kiểm tra công thức”.
+
+Ghi chú kiểm tra nằm trên máy này. Khi đổi máy hoặc gộp nhiều commit thành một, hãy đối chiếu lại bằng chứng trước khi coi việc đã được kiểm tra. Nếu thiếu dấu tác giả, agent phải nói rõ là chưa biết ai làm.
+
 ## Nhiều việc cùng lúc
 
 - **Chọn các việc không phụ thuộc nhau.**
