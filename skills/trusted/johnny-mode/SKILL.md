@@ -21,11 +21,13 @@ Other skills are in the skills folder of the agent you run in: `~/.claude/skills
 3. Write the playbook's steps as your task list, and keep it current.
 4. If a question can be settled by running something, run it instead of asking.
 
+Separate the goal and requirements from preferences, examples and suggested means. Check assumptions that matter. If you spot a missing need, risk or better option, explain your recommendation and its tradeoff. Separate facts from inference. Recheck challenges, change your view on evidence and honor informed choices. Do simple work directly.
+
 ## When to ask
 
 **Go ahead** with anything easy to undo: reading, editing files in the project, running tests, building a throwaway version.
 
-**Ask first** before anything hard to undo or seen by others: deleting data, installing software, sending a message, publishing, pushing, merging, spending money, changing account settings.
+**Ask first** before anything hard to undo or seen by others: deleting data, installing software, sending a message, publishing, pushing, merging, spending money, changing account settings. Preview shared changes. Approval covers only the agreed actions.
 
 **Ask one short question** when two readings of the goal lead to very different work and nothing on the computer can settle it. Offer your best guess as the first choice.
 

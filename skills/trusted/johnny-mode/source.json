@@ -27,15 +27,16 @@
     "Apply standing approval after final review and preserve owner-only judgments and removal decisions.",
     "Use existing project records and a short handoff for unattended work.",
     "Check downstream behavior and written requirements directly. Compare skill candidates against the catalog and prior decisions.",
-    "Prefer trusted skills and allow trial skills with disclosure, as Johnny directed."
+    "Prefer trusted skills and allow trial skills with disclosure, as Johnny directed.",
+    "Check material assumptions and scoped approval. Map existing commitments to outcomes when revising plans."
   ],
-  "reviewed_at": "2026-12-26",
+  "reviewed_at": "2026-12-28",
   "trust": {
-    "version": "f9e50a53a3549e225efb9b04e435723cef59066046908e7db33d593ffef0e1aa",
+    "version": "a9e9f0f566dc637e666e16ead183dab47ec276051ad372246f6c820d037a11b4",
     "kind": "better",
     "jobs": 3,
     "outcome": "improved",
-    "approved_at": "2026-12-26",
-    "summary": "Three routing comparisons replaced retired helper calls with downstream execution, written requirement checks and direct source comparison. Project verification and pull request guidance stayed intact. Johnny then directed that trial skills be usable. That rule change was not compared."
+    "approved_at": "2026-12-28",
+    "summary": "In three paired Sol simulations the revision preserved work groups and dependencies in a roadmap proposal. Data checks, direct edits and informed choices held. A smaller model was less consistent. Shared writes were simulated."
   }
 }

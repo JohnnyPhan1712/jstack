@@ -8,6 +8,12 @@ Skills do not go here. A skill's origin is in its own `source.json`, and skills 
 
 Sources were read on 2026-12-24 unless dated otherwise. "Not read" says what is left.
 
+## Independent judgment (2026-12-28)
+
+- [NASA, stakeholder expectations](https://www.nasa.gov/reference/4-1-stakeholder-expectations-definition/) — separate needs, constraints and possible designs in [Johnny mode](../skills/trusted/johnny-mode/SKILL.md#start).
+- [OpenAI Model Spec](https://model-spec.openai.com/2025-12-18.html) — weigh the cost of a wrong assumption against interrupting the user and respect informed choices in [Johnny mode](../skills/trusted/johnny-mode/SKILL.md#when-to-ask).
+- [Anthropic, sycophancy](https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models) — test [revisions](managing-skills.md#changing-a-skill) with both unsupported disagreement and corrected evidence.
+
 ## Skill evaluation (2026-12-26)
 
 Used in [entry comparisons](managing-skills.md#entry-comparison):
