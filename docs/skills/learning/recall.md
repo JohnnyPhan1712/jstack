@@ -32,4 +32,6 @@ Giới hạn áp dụng cho từng thao tác. Dù bạn vừa mở lại một p
 
 Nó đọc lịch sử trò chuyện trên máy bạn, và chỉ của dự án đang mở, trừ khi bạn yêu cầu khác.
 
+Với Antigravity, agent tìm cả phiên chạy bằng dòng lệnh và phiên trong ứng dụng. Nếu một bản ghi bị lỗi khiến agent không xác định được dự án, nó bỏ qua bản ghi đó và tiếp tục tìm. Nếu tìm thấy phiên nhưng thiếu nhật ký, agent sẽ báo phần chưa xác minh được.
+
 Bản gốc: [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/recall/SKILL.md). Đã đổi để đọc lịch sử của Claude Code, Antigravity và ChatGPT. Với ChatGPT, nó chỉ đọc được các cuộc trò chuyện lưu trên máy (Codex và app máy tính), không đọc được chat trên web.

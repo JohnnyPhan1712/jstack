@@ -9,21 +9,22 @@
     "git; gh for pull requests"
   ],
   "changes": [
-    "Reads Claude Code and Antigravity chat history instead of Cursor's (verified Windows slug case, project memory folder, transcript_full.jsonl, and parent_conversation_id filter); points to johnny-mode's pick-up playbook",
+    "Read Claude Code and Antigravity chat history and use the johnny-mode pick-up playbook.",
     "No subagents needed",
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder; reads local ChatGPT and Codex chat history",
     "Use plain language directly without a separate editing skill.",
     "Separate closed PRs from reverts, tests run from tests passed, and repository state from deployment. Omit excluded topics throughout.",
     "Filter the source facts before drafting a public brief, including its scope and citations.",
-    "Limit default transcript recall to the last 72 hours per event, including helper searches."
+    "Limit default transcript recall to the last 72 hours per event, including helper searches.",
+    "Check both Antigravity CLI and desktop logs for exact workspace matches and skip malformed workspace entries."
   ],
   "reviewed_at": "2026-12-28",
   "trust": {
-    "version": "76441fc128ac50afb03ff493fb28720e7e212063b00ca1c0a8c4d9794b2aa4fd",
+    "version": "4819f513159d9a53de8a1d8e1d9e4b5dd5e055aa42e4e455514022482ccab9ea",
     "kind": "better",
     "jobs": 3,
     "outcome": "improved",
     "approved_at": "2026-12-28",
-    "summary": "Three paired simulations excluded stale events inside recent sessions, included the exact 72-hour boundary and kept an explicit shorter range. Host checks were static."
+    "summary": "Three paired simulations covered CLI lookup, workspace matching and desktop recall. A live Codex handover identified both uncommitted Antigravity CLI edits and left a pre-existing line unattributed. The SQLite guard skipped malformed rows."
   }
 }
