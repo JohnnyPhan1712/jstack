@@ -1,5 +1,0 @@
-interface:
-  display_name: "Delegate"
-  short_description: "Hand bulky work to a lower-ranked agent, then check it"
-policy:
-  allow_implicit_invocation: false
