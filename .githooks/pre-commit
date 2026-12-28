@@ -1,8 +1,3 @@
 #!/bin/sh
-# Stops a commit when the repo breaks its own rules or skill links are out of sync.
 # Turn on once: git config core.hooksPath .githooks
-node scripts/check.mjs || exit 1
-# Agents link to the main copy, so a separate worktree never matches.
-if [ "$(git rev-parse --path-format=absolute --git-dir)" = "$(git rev-parse --path-format=absolute --git-common-dir)" ]; then
-  node scripts/link-skills.mjs --check-linked || exit 1
-fi
+exec node scripts/check.mjs

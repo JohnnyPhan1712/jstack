@@ -4,7 +4,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 
 - Read [SCOPE.md](SCOPE.md) before proposing or changing anything. If a request conflicts with it, say so and let Johnny decide.
 - To add, test, change, or remove a skill, follow [.agents/managing-skills.md](.agents/managing-skills.md). Johnny decides intake and removal. Apply [standing approval](.agents/managing-skills.md#final-review) for promotion.
-- Start with `node scripts/trials.mjs` and report [reviews due](.agents/managing-skills.md#looking-again-every-six-months). Trial skills are [installed and usable](.agents/managing-skills.md). Bring Johnny only decisions that need him.
+- Start with `node scripts/trials.mjs` and report [reviews due](.agents/managing-skills.md#looking-again-every-six-months). [Trial skills](.agents/managing-skills.md) can be used when installed. Bring Johnny only decisions that need him.
 - When starting or resuming work, check [who worked on it](skills/johnny-mode/SKILL.md#cross-agent-review).
 - To commit, branch, push, undo or [report finished work](.agents/git.md#reporting-finished-work), follow the Git rules.
 - Before edits, [match open issues](.agents/issues.md#matching-work-to-issues). Follow [.agents/issues.md](.agents/issues.md) for updates and closure.

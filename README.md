@@ -6,7 +6,7 @@ Agent skills for everyday work, collected by Johnny and shared with others. Most
 
 Type [`/johnny-mode`](skills/johnny-mode/SKILL.md) and your goal. This command is `trusted`. It picks available skills, trusted ones first, does the work, and shows proof. It is based on Lauren Tan's [`poteto-mode`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md). You can also start any installed skill by its own name. ChatGPT uses another sign: `@johnny-mode` in the app, `$johnny-mode` in Codex.
 
-`trusted` skills have passed our tests. `trial` skills are installed too, but their benefit is not proven yet, so check their results more closely. See [how approval works](.agents/managing-skills.md#testing-for-trusted). "Only you" means the agent will not start the skill by itself in Claude Code or ChatGPT; `/johnny-mode` counts as you asking.
+`trusted` skills have passed our tests. `trial` skills are available to install, but their benefit is not proven yet, so check their results more closely. See [how approval works](.agents/managing-skills.md#testing-for-trusted). "Only you" means the agent will not start the skill by itself in Claude Code or ChatGPT; `/johnny-mode` counts as you asking.
 
 <table>
 <thead><tr><th>Skill</th><th>Use it when</th><th>Who starts it</th><th>Status</th><th>Source</th></tr></thead>
@@ -54,28 +54,30 @@ Type [`/johnny-mode`](skills/johnny-mode/SKILL.md) and your goal. This command i
 
 Read the Vietnamese [guide](docs/guide/README.md) and [skill pages](docs/skills/README.md).
 
-### Link the skills
+### Install skills
 
-Use one installer per skill and app. If you use a skill manager, select skills from `skills/` there and skip the direct linking steps below.
+Choose **CC Switch** or **Skills CLI** for each skill and app. Using both can give an agent two copies. If you used the old jstack script, check the app’s own skills folder and the shared `~/.agents/skills` folder first. Remove only old links that point to your jstack checkout, keeping the original folders intact.
 
-Keep a local copy of this repository in a stable folder. With Git, Node.js and access to this repo, start from a terminal in the parent folder. Skip the first two commands if you are already inside your copy.
+#### CC Switch
+
+1. Open **Skills → Repositories → Filter → Add or manage repositories**.
+2. Add `JohnnyPhan1712/jstack` on branch `main`. For a private repository, configure a read-only GitHub token under **Access tokens**.
+3. Select jstack, choose the skills and target apps, then install. Use **Installed** to turn individual skills on or off. If you already imported a local copy, check its source before installing the same name again.
+
+See the [CC Switch skills guide](https://github.com/farion1231/cc-switch/blob/v4.0.64/docs/user-manual/en/3-extensions/3.3-skills.md) for repository access and updates.
+
+#### Skills CLI
+
+With Node.js and access to the repository, list the available skills first. The second command installs one skill for Claude Code in the current project.
 
 ```sh
-git clone https://github.com/JohnnyPhan1712/jstack.git
-cd jstack
-node scripts/link-skills.mjs
+npx skills add JohnnyPhan1712/jstack --list
+npx skills add JohnnyPhan1712/jstack --skill grilling -a claude-code
 ```
 
-Review the preview for Claude Code, Antigravity and ChatGPT (including Codex). The [linker](scripts/link-skills.mjs) reads `status` from each `skills/<name>/source.json` and includes both `trusted` and `trial`. It skips apps whose settings folders are missing. If an app is skipped, open it once and check the preview again. A line starting with `!` means a name is already taken. Inspect the existing folder before deciding which copy to use.
+Replace `grilling` and `claude-code` with your choices. Add `-g` for a user-wide install. To use an unpublished checkout, run the same commands from its root with `.` in place of `JohnnyPhan1712/jstack`. See the [Skills CLI guide](https://github.com/vercel-labs/skills) for agent names and options.
 
-```sh
-node scripts/link-skills.mjs --apply
-node scripts/link-skills.mjs --check
-```
-
-For each intended app, expect zero additions and removals and a positive “already right” count. Open a new session and check that `johnny-mode` is available. Links point into this copy, so moving or editing it affects the linked skills. After `git pull --ff-only`, repeat the preview, apply and check steps to pick up changes in membership.
-
-For an existing direct install, repeat these steps once to replace links to the old folders. Changing a skill’s status keeps its path stable.
+Open a new session in the target app and check that the skill appears once.
 
 ## Suggesting or changing something
 

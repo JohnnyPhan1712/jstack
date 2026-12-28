@@ -44,11 +44,10 @@ Used in [entry comparisons](managing-skills.md#entry-comparison):
 - **Link:** [repo](https://github.com/mattpocock/skills)
 - **Good for:** running a skill collection that others use
 - **Used:**
-  - Folders by trust, a log of rejected skills, who can start a skill, writing for agents → [managing-skills.md](managing-skills.md)
+  - A log of rejected skills, who can start a skill, writing for agents → [managing-skills.md](managing-skills.md)
   - A change needs a real problem → [SCOPE.md](../SCOPE.md)
   - One page per finished skill, and its sections → [writing-docs.md](writing-docs.md)
   - Repo rules kept apart from user docs, and when to write an ADR → [AGENTS.md](../AGENTS.md)
-  - A script that links skills → [link-skills.mjs](../scripts/link-skills.mjs)
   - An automatic check of every change → [check.yml](../.github/workflows/check.yml)
   - Short commit titles that start with the area → [git.md](git.md)
   - Issue forms, with blank issues turned off → [CONTRIBUTING.md](../CONTRIBUTING.md)
@@ -85,5 +84,5 @@ Used in [entry comparisons](managing-skills.md#entry-comparison):
 
 - **Link:** [repo](https://github.com/vercel-labs/skills)
 - **Good for:** installing skills into many agents
-- **Not used yet:** a way for the group to install jstack
+- **Used:** list and install selected skills → [installation](../README.md#skills-cli)
 - **Skipped:** its [lock file](https://github.com/vercel-labs/skills#lock-file-content-hash) as our source record. It holds the source and exact version, but not the license, what the skill needs, or what we changed, and it sits apart from the skill

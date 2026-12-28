@@ -28,7 +28,7 @@ Topics group the [README](../README.md) table and the pages in `docs/skills/<top
 
 Create a topic heading and docs folder with its first skill. Add a topic only when a skill fits none of these.
 
-Install both `trial` and `trusted`. Real use of a trial skill shows whether it earns its place. When both fit, prefer the trusted one, and say when a result relied on a trial skill. In a [comparison](#entry-comparison), keep the installed copy away from the side that must not have it.
+Both `trial` and `trusted` are eligible for [installation](../README.md#install-skills). Real use of a trial skill shows whether it earns its place. When both fit, prefer the trusted one, and say when a result relied on a trial skill. In a [comparison](#entry-comparison), keep the installed copy away from the side that must not have it.
 
 The topics and statuses draw on [Matt Pocock's folders](https://github.com/mattpocock/skills/tree/main/skills) and the levels in [Technology Radar](https://www.thoughtworks.com/radar/faq).
 
@@ -94,7 +94,7 @@ Run [the board](../scripts/trials.mjs) again. It reports unstarted, collecting, 
 - **Stay in trial** for missing proof, ties without a win or fixable defects. State the gap and stop. Run more cases only on request.
 - **Recommend removal** for persistent harm or skills no longer needed. Wait for Johnny's decision.
 
-After verifying the tested version, add the [approval record](#sourcejson), set `status` to `trusted`, run `node scripts/sync-catalog.mjs --apply`, and link its page from relevant guides. Run `node scripts/check.mjs`. For direct installs, preview [skill links](../scripts/link-skills.mjs), apply only authorized changes and verify with `--check`. Publishing is separate. Later reports can trigger a [retest](#when-a-trusted-skill-causes-trouble).
+After verifying the tested version, add the [approval record](#sourcejson), set `status` to `trusted`, run `node scripts/sync-catalog.mjs --apply`, and link its page from relevant guides. Run `node scripts/check.mjs`. A status change does not require reinstallation. Publishing is separate. Later reports can trigger a [retest](#when-a-trusted-skill-causes-trouble).
 
 ## source.json
 
