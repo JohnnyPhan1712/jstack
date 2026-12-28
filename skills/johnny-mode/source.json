@@ -33,15 +33,16 @@
     "Check material assumptions and scoped approval. Map existing commitments to outcomes when revising plans.",
     "Track contributions and offer independent review across projects on every invocation.",
     "Resolve unfinished work from current changes and bounded local edit history before offering review.",
-    "Commit each checked, independent change locally by default across Git projects. Credit contributing agents and require approval for each push."
+    "Commit each checked, independent change locally by default across Git projects. Credit contributing agents and require approval for each push.",
+    "Reuse available tools, investigate missing capabilities, recommend installation scope and verify the blocked step after approval."
   ],
-  "reviewed_at": "2026-12-28",
+  "reviewed_at": "2026-12-29",
   "trust": {
-    "version": "9c2e29e12ad55f26533c43d8a105404928500c5f01f71dcdce75e022a3ca60b0",
+    "version": "23813c64460109159dda29149b8a9253c23b0c85fe74d30cc7c48e4a02b1fcf1",
     "kind": "better",
     "jobs": 3,
     "outcome": "improved",
-    "approved_at": "2026-12-28",
-    "summary": "Three paired simulations verified independent local commits, shared credit, unrelated staged edits and explicit holds. Host checks were static."
+    "approved_at": "2026-12-29",
+    "summary": "Three paired simulations added explicit preview compatibility and access checks, selected CC Switch for recurring offline OCR and preserved repo-only setup and the no-send constraint. Host checks were static."
   }
 }

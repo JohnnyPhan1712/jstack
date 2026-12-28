@@ -6,6 +6,8 @@ Lệnh chính của jstack. Bạn đưa mục tiêu, nó **chọn cách làm và
 
 Nó nói ngắn gọn mục tiêu, cách làm và skill sẽ dùng, rồi bắt đầu mà không chờ bạn trả lời.
 
+Nếu [thiếu công cụ](../../guide/checking-the-result.md#khi-thiếu-công-cụ), agent tự tìm và đề xuất nơi cài. Agent chờ bạn duyệt trước khi cài hoặc cấp quyền, đồng thời tiếp tục những phần làm được.
+
 | Bạn muốn | Cách làm |
 |---|---|
 | Hiểu một thứ, tìm câu trả lời | investigate |

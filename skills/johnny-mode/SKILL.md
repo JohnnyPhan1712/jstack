@@ -12,14 +12,15 @@ If there is no goal, ask for one in a single sentence and show three examples fr
 
 For jstack skills, check the resolved path before use. Prefer trusted copies, including helpers. Use a trial copy when the user names it or no trusted skill covers the step, and say it is still in trial. Skip review copies.
 
-Other skills are in the skills folder of the agent you run in: `~/.claude/skills/<name>/SKILL.md` for Claude Code, `~/.gemini/config/skills/<name>/SKILL.md` for Antigravity, `~/.agents/skills/<name>/SKILL.md` for ChatGPT and Codex. Most can only be started by a person, so open the file and follow it. If a skill is missing, say so and carry on without it.
+Other skills are in the skills folder of the agent you run in: `~/.claude/skills/<name>/SKILL.md` for Claude Code, `~/.gemini/config/skills/<name>/SKILL.md` for Antigravity, `~/.agents/skills/<name>/SKILL.md` for ChatGPT and Codex. Most can only be started by a person, so open the file and follow it.
 
 ## Start
 
 1. Say in two or three short lines: the goal as you understand it, the playbook you picked, and the skills you expect to use. Then begin. Do not wait for a reply.
 2. Read the project's instructions, files and history. Apply [cross-agent review](#cross-agent-review) in every project, whichever playbook you use.
 3. Write the playbook's steps as your task list, and keep it current.
-4. If a question can be settled by running something, run it instead of asking.
+4. For each step, honor platform requirements and the user's tool choice. Check available native tools, plugins, connectors, MCP servers and installed skills. Reuse what can do and verify the job. If a capability or access is missing, [find a tool or connection](playbooks/skills.md#tool-gaps) before asking the user to find one.
+5. If a question can be settled by running something, run it instead of asking.
 
 Separate the goal and requirements from preferences, examples and suggested means. Check assumptions that matter. If you spot a missing need, risk or better option, explain your recommendation and its tradeoff. Separate facts from inference. Recheck challenges, change your view on evidence and honor informed choices. Do simple work directly.
 

@@ -57,6 +57,16 @@ Với PowerPoint, dùng [pptx](../skills/documents/pptx.md) để xuất từng 
 - **Con số đẹp quá mức.** Hỏi vì sao nó cao như thế, còn lý do nào khác không. Rồi yêu cầu đo lại. ([Các câu hỏi của Lauren Tan về số đo](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md#vet-a-measured-number-with-benchmark-checklist))
 - **Sửa nhiều hơn bạn yêu cầu.** Hỏi từng chỗ sửa thêm để làm gì, hoặc bảo bỏ đi.
 
+## Khi thiếu công cụ
+
+Nói rõ việc nào đang vướng và dữ liệu nào phải ở lại trên máy. Chẳng hạn:
+
+> Tôi cần đọc chữ viết tay trên phiếu mỗi tuần. Giữ ảnh trên máy. Hãy thử công cụ sẵn có trước. Nếu thiếu, tìm phương án phù hợp, cho tôi xem nguồn, chi phí và quyền cần cấp. Trong lúc chờ, cứ chuẩn bị bảng nhập liệu.
+
+Ưu tiên plugin hoặc kết nối chính thức khi cần truy cập dịch vụ. Nếu chỉ một dự án cần công cụ, hãy cài riêng cho dự án đó. Với skill dùng ở nhiều dự án mà chưa có plugin phù hợp, có thể [quản lý bản dùng chung qua CC Switch](../../README.md#cc-switch). Tránh cài hai bản cho cùng một agent.
+
+Sau khi cài hoặc kết nối, yêu cầu agent thử lại đúng bước bị vướng. Với ví dụ trên, hãy đối chiếu một phiếu với dòng dữ liệu mà agent đã đọc.
+
 ## Trước khi cài một skill
 
 Hãy yêu cầu agent chỉ ra những tệp đã đọc, những tệp còn thiếu và đoạn mã gây lo ngại. Có thể dùng [skill-security](../skills/skill-tools/skill-security.md) để đối chiếu. Đừng quyết định chỉ dựa vào điểm quét.

@@ -1,5 +1,14 @@
 # Skills
 
+## Tool gaps
+
+1. Identify the blocked step. Check whether an existing connection just needs sign-in or narrower access. Otherwise search official directories, project docs and upstream sources yourself, using public terms. Check compatibility and safety before recommending anything. If search is unavailable, say what remains unverified.
+2. Recommend the smallest fit. Prefer an official plugin or connector for platform integration, a project-local dependency or skill for one repo, or a global skill managed through CC Switch for recurring cross-project work without a suitable plugin. Avoid duplicate installations. Adding a skill to jstack is a separate decision.
+3. Give the name, source link, benefit over current tools, installation scope, permissions, data exposure and cost. Ask for any missing approval before installing, signing in, granting access or spending. If the user must act, give the exact step. Continue independent work while waiting.
+4. After setup, confirm this agent can use it and retry the blocked step on the real task. Report the evidence or remaining gap. Resume the original playbook.
+
+## Skill management
+
 **Read a candidate:** When the built-in reader cannot get a public source, follow [source lookup](investigate.md#source-lookup). Keep the review incomplete until you can inspect the required files.
 
 **Find one:** Search the catalog first, then inspect the strongest external candidates and their required files. Compare them with existing skills, `SCOPE.md`, and `rejected.md` before proposing one.
