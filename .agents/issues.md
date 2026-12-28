@@ -2,7 +2,7 @@
 
 Work still to do, and skills to consider, live as GitHub issues of this repo. Use the `gh` CLI from inside the repo. There is no to-do file.
 
-Made with [`setup-issues`](../skills/trusted/setup-issues/SKILL.md), from [Matt Pocock's template](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md).
+Made with [`setup-issues`](../skills/setup-issues/SKILL.md), from [Matt Pocock's template](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md).
 
 ## What goes in an issue
 

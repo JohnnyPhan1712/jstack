@@ -1,0 +1,24 @@
+{
+  "status": "trusted",
+  "repo": "https://github.com/superagent-ai/skills",
+  "path": "skills/skill-security",
+  "commit": "cec5c9d99a86ae81041a89eee60f72ecb4d9cb1e",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [
+    "Python",
+    "Optional: yara for Python"
+  ],
+  "changes": [
+    "Reconcile file coverage with read receipts and withhold clearance when evidence is incomplete."
+  ],
+  "reviewed_at": "2026-12-26",
+  "trust": {
+    "version": "239db89021c363b7a7699d2d696a6311db9af549c76040afc164a02b31daf725",
+    "kind": "better",
+    "jobs": 3,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "In three simulated file coverage reports, the revision explicitly withheld clearance for both incomplete records and preserved the complete result."
+  }
+}

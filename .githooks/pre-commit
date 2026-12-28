@@ -4,5 +4,5 @@
 node scripts/check.mjs || exit 1
 # Agents link to the main copy, so a separate worktree never matches.
 if [ "$(git rev-parse --path-format=absolute --git-dir)" = "$(git rev-parse --path-format=absolute --git-common-dir)" ]; then
-  node scripts/link-skills.mjs --check || exit 1
+  node scripts/link-skills.mjs --check-linked || exit 1
 fi

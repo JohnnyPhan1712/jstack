@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openIssues, compare } from './issue-status.mjs';
-import { approvalErrors, dependencyProblems, skillNames, versionOf, reviewDue } from './trials.mjs';
+import { readSkills, approvalErrors, dependencyProblems, skillNames, versionOf, reviewDue } from './trials.mjs';
 
 const args = process.argv.slice(2);
 const checkWeb = args.includes('--links');
@@ -21,29 +21,17 @@ const walk = (d) => list(d).flatMap((e) => (e.isDirectory() ? walk(path.join(d, 
 const errors = [];
 const notes = [];
 const fail = (where, what) => errors.push(`${where}: ${what}`);
-const SHELVES = ['review', 'trial', 'trusted'];
 const MAIN = 'johnny-mode';
 
 // --- Skills ---
 const topics = [...read(at('.agents/managing-skills.md')).matchAll(/^\| `([a-z-]+)` \|/gm)].map((m) => m[1]);
-const skills = new Map();
-for (const shelf of dirs(at('skills'))) {
-  if (!SHELVES.includes(shelf)) fail(`skills/${shelf}`, 'is not one of the three shelves');
-  for (const name of dirs(at('skills', shelf))) {
-    if (skills.has(name)) fail(`skills/${shelf}/${name}`, 'another skill has the same name');
-    skills.set(name, { name, shelf, dir: at('skills', shelf, name) });
-  }
-}
+const skills = readSkills(at('skills'));
 
 const realDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
 
 for (const s of skills.values()) {
   const where = rel(s.dir);
   const file = path.join(s.dir, 'SKILL.md');
-  if (!fs.existsSync(file)) {
-    fail(where, 'has no SKILL.md');
-    continue;
-  }
   const head = read(file).match(/^---\n([\s\S]*?)\n---(?:\n|$)/)?.[1] ?? '';
   const name = head.match(/^name:\s*(.+)$/m)?.[1].trim().replace(/^(['"])(.*)\1$/, '$2');
   if (name !== s.name) fail(where, `is called "${name ?? ''}" inside SKILL.md`);
@@ -55,40 +43,32 @@ for (const s of skills.values()) {
   if (s.onlyPerson !== onlyPersonInChatGPT) fail(where, 'SKILL.md and agents/openai.yaml disagree on whether only a person can start it');
   if (!list(s.dir).some((e) => /^licen[sc]e/i.test(e.name))) fail(where, 'has no license file');
 
-  try {
-    s.source = JSON.parse(read(path.join(s.dir, 'source.json')));
-  } catch (e) {
-    fail(where, `source.json cannot be read (${e.message})`);
-    continue;
-  }
   const o = s.source;
   for (const k of ['repo', 'path', 'license']) if (typeof o[k] !== 'string' || !o[k].trim()) fail(where, `source.json has no "${k}"`);
   if (!/^[0-9a-f]{40}$/.test(o.commit ?? '')) fail(where, 'source.json needs the full commit id');
   if (!realDate(o.copied_at)) fail(where, 'source.json has no valid "copied_at" date');
   for (const k of ['needs', 'changes']) if (!Array.isArray(o[k])) fail(where, `source.json needs a "${k}" list`);
-  if (s.shelf !== 'review' && !realDate(o.reviewed_at)) fail(where, 'needs a "reviewed_at" date');
-  if (s.shelf === 'trusted') {
+  if (!realDate(o.reviewed_at)) fail(where, 'needs a "reviewed_at" date');
+  if (s.status === 'trusted') {
     for (const problem of approvalErrors(o.trust, versionOf(s.dir), s.name)) fail(where, problem);
     for (const problem of dependencyProblems(o.needs ?? [], skills)) fail(where, problem);
   } else if (o.trust != null) fail(where, 'only a trusted skill can carry an approval');
-  if (s.shelf !== 'review' && reviewDue(o.reviewed_at)) notes.push(`${s.name} is due for another look (last: ${o.reviewed_at})`);
+  if (reviewDue(o.reviewed_at)) notes.push(`${s.name} is due for another look (last: ${o.reviewed_at})`);
 }
 
 for (const s of skills.values()) {
   for (const n of skillNames(s.source?.needs)) {
     const other = skills.get(n);
     if (!other) fail(rel(s.dir), `needs the skill "${n}", which is not in jstack`);
-    else if (s.shelf !== 'review' && other.shelf === 'review') fail(rel(s.dir), `needs "${n}", which is still in review`);
   }
   // Slipped through twice while adapting skills by hand.
-  if (s.source?.repo === 'https://github.com/cursor/plugins' && s.shelf !== 'review')
+  if (s.source?.repo === 'https://github.com/cursor/plugins')
     for (const f of walk(s.dir).filter((f) => f.endsWith('.md')))
       for (const m of read(f).matchAll(/\.cursor\/|generalPurpose|pstack-models|poteto-mode|agent-transcripts|setup-pstack|poteto-help/g))
         fail(rel(f), `still points to Cursor or pstack: "${m[0]}"`);
-  if (s.shelf !== 'review')
-    for (const f of walk(s.dir).filter((f) => f.endsWith('.md')))
-      for (const m of read(f).matchAll(/\/?setup-matt-pocock-skills\b|\/ask-matt\b|\/setup-pstack\b|\/poteto-help\b/g))
-        fail(rel(f), `still points to an external setup or pack command: "${m[0]}"`);
+  for (const f of walk(s.dir).filter((f) => f.endsWith('.md')))
+    for (const m of read(f).matchAll(/\/?setup-matt-pocock-skills\b|\/ask-matt\b|\/setup-pstack\b|\/poteto-help\b/g))
+      fail(rel(f), `still points to an external setup or pack command: "${m[0]}"`);
 }
 
 const section = (text, heading) => {
@@ -116,11 +96,11 @@ if (mainSkill) {
   const jmUsed = new Set();
   const jmDirect = new Set();
   for (const s of skills.values()) {
-    if (s.name === MAIN || s.shelf === 'review') continue;
+    if (s.name === MAIN) continue;
     if (mentions(usedText, s.name)) jmUsed.add(s.name);
     if (mentions(directSection, s.name)) jmDirect.add(s.name);
-    if (s.shelf === 'trusted' && !jmUsed.has(s.name) && !jmDirect.has(s.name))
-      fail(rel(mainSkill.dir), `${s.name} is in ${s.shelf} but not mentioned in ${MAIN} (playbooks or Direct-use skills)`);
+    if (s.status === 'trusted' && !jmUsed.has(s.name) && !jmDirect.has(s.name))
+      fail(rel(mainSkill.dir), `${s.name} is in ${s.status} but not mentioned in ${MAIN} (playbooks or Direct-use skills)`);
   }
   const jmNeeds = new Set(skillNames(mainSkill.source?.needs));
   for (const n of jmUsed)
@@ -137,6 +117,7 @@ for (const topic of new Set([...rows.map((r) => r.topic), ...dirs(at('docs/skill
 for (const s of skills.values()) {
   const mine = rows.filter(r => r.name === s.name);
   if (s.name === MAIN) {
+    if (!readme.includes('This command is `' + s.status + '`')) fail('README.md', MAIN + ': incorrect status');
     if (!readme.includes(`(${rel(s.dir)}/SKILL.md)`)) fail('README.md', `does not link to ${s.name}`);
     continue;
   }
@@ -144,10 +125,10 @@ for (const s of skills.values()) {
     fail('README.md', `${s.name} has ${mine.length} rows in the skill table, not 1`);
     continue;
   }
-  const { topic, cells: [link, , starts, shelf, source] } = mine[0];
+  const { topic, cells: [link, , starts, status, source] } = mine[0];
   if (!link.includes(`href="${rel(s.dir)}/SKILL.md"`)) fail('README.md', `Wrong link for ${s.name}`);
   s.topic = topic;
-  if (shelf !== s.shelf) fail('README.md', `${s.name}: shelf should be ${s.shelf}`);
+  if (status !== s.status) fail('README.md', `${s.name}: status should be ${s.status}`);
   if ((starts === 'Only you') !== s.onlyPerson) fail('README.md', `${s.name}: "who starts it" does not match SKILL.md`);
   if (/, changed$/.test(source) !== (s.source?.changes ?? []).length > 0) fail('README.md', `${s.name}: "changed" does not match source.json`);
 }
@@ -175,9 +156,9 @@ if (checkWeb) {
     const urls = first.match(/https?:\/\/[^\s,)]+/g) ?? [];
     for (const s of skills.values()) {
       const { repo, path: from } = s.source ?? {};
-      if (s.shelf === 'review' || !repo || !from) continue;
+      if (!repo || !from) continue;
       if (urls.some((u) => u.startsWith(`${repo.replace(/\/$/, '')}/`) && `${u.split(/[?#]/)[0]}/`.includes(`/${from}/`)))
-        notes.push(`issue #${i.number} includes ${s.name} already in ${s.shelf}. Verify all suggestions on GitHub before requesting closure.`);
+        notes.push(`issue #${i.number} includes ${s.name} already in ${s.status}. Verify all suggestions on GitHub before requesting closure.`);
     }
   }
 }
@@ -237,11 +218,11 @@ const guideIndex = read(at('docs/guide/README.md'));
 for (const f of guide) if (!guideIndex.includes(`(${path.basename(f)})`)) fail('docs/guide/README.md', `does not list ${path.basename(f)}`);
 for (const f of md.filter((f) => rel(f).startsWith('docs/guide/')))
   for (const s of skills.values())
-    if (s.shelf !== 'trusted' && new RegExp(`\`/?${s.name}\`|(^|[\\s(])/${s.name}\\b|skills/${s.shelf}/`, 'm').test(read(f)))
+    if (s.status !== 'trusted' && new RegExp(`\`/?${s.name}\`|(^|[\\s(])/${s.name}\\b|skills/${s.name}/`, 'm').test(read(f)))
       fail(rel(f), `mentions ${s.name}, which is not trusted yet`);
 // The main skill has no table row, so its topic is fixed here.
 const page = (s) => `${s.topic ?? 'skill-tools'}/${s.name}.md`;
-const inUse = [...skills.values()].filter((s) => s.shelf !== 'review');
+const inUse = [...skills.values()];
 const skillIndex = fs.existsSync(at('docs/skills/README.md')) ? read(at('docs/skills/README.md')) : '';
 for (const s of inUse) {
   if (!fs.existsSync(at('docs/skills', page(s)))) fail(rel(s.dir), `has no page at docs/skills/${page(s)}`);

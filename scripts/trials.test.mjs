@@ -16,8 +16,8 @@ test('issue review uses exact reference lines and the latest commit per issue', 
   assert.equal(references('').size, 0);
 });
 
-test('catalog sync repairs a moved skill without rewriting its description or neighbors', () => {
-  const row = '<tr><td><a href="skills/trial/setup-issues/SKILL.md"><code>setup-issues</code></a></td><td>Track work</td><td>Only you</td><td>trial</td><td>Original</td></tr>';
+test('catalog sync changes only the status of a promoted skill', () => {
+  const row = '<tr><td><a href="skills/setup-issues/SKILL.md"><code>setup-issues</code></a></td><td>Track work</td><td>Only you</td><td>trial</td><td>Original</td></tr>';
   const other = row.replaceAll('setup-issues', 'other');
   const heading = '<tr><th colspan="5" align="left">Planning</th></tr>';
   const table = (...lines) => ['<tbody>', heading, ...lines, '</tbody>'].join('\r\n');
@@ -124,10 +124,10 @@ test('missing, changed or blocked evidence cannot reach review', () => {
 });
 
 test('a required dependency must be trusted, an optional route can be absent', () => {
-  const skills = new Map([['helper', { shelf: 'trial' }]]);
+  const skills = new Map([['helper', { status: 'trial' }]]);
   assert.deepEqual(dependencyProblems(['Optional skills: helper'], skills), []);
   assert.equal(dependencyProblems(['Skills: helper, missing'], skills).length, 2);
-  skills.get('helper').shelf = 'trusted';
+  skills.get('helper').status = 'trusted';
   assert.deepEqual(dependencyProblems(['Skill: helper'], skills), []);
 });
 
@@ -148,9 +148,9 @@ test('only editorial changes preserve the tested version', t => {
   t.after(() => { fs.unlinkSync(source); fs.unlinkSync(skill); fs.rmdirSync(dir); });
   fs.writeFileSync(skill, 'initial');
   const set = fields => fs.writeFileSync(source, JSON.stringify({ needs: [], ...fields }));
-  set({ changes: ['first'] });
+  set({ status: 'trial', changes: ['first'] });
   const version = versionOf(dir);
-  set({ changes: ['reworded'], reviewed_at: '2025-01-01', trust: {} });
+  set({ status: 'trusted', changes: ['reworded'], reviewed_at: '2025-01-01', trust: {} });
   assert.equal(versionOf(dir), version);
   set({ needs: ['Skill: helper'] });
   assert.notEqual(versionOf(dir), version);
@@ -164,10 +164,12 @@ test('link preview includes trusted and trial skills and respects named rollouts
   fs.mkdirSync(path.join(dir, 'scripts'));
   const script = path.join(dir, 'scripts', 'link-skills.mjs');
   fs.copyFileSync(new URL('./link-skills.mjs', import.meta.url), script);
+  fs.copyFileSync(new URL('./trials.mjs', import.meta.url), path.join(path.dirname(script), 'trials.mjs'));
   fs.mkdirSync(path.join(dir, '.codex'));
-  for (const shelf of ['review', 'trial', 'trusted']) {
-    const target = path.join(dir, 'skills', shelf, shelf + '-example');
+  for (const status of ['trial', 'trusted']) {
+    const target = path.join(dir, 'skills', status + '-example');
     fs.mkdirSync(target, { recursive: true });
+    fs.writeFileSync(path.join(target, 'source.json'), JSON.stringify({ status }));
     fs.writeFileSync(path.join(target, 'SKILL.md'), 'example');
   }
   t.after(() => fs.rmSync(dir, { recursive: true }));
@@ -176,8 +178,9 @@ test('link preview includes trusted and trial skills and respects named rollouts
   });
   const all = preview();
   assert.equal(all.status, 0);
-  for (const shelf of ['trusted', 'trial']) assert.match(all.stdout, new RegExp('\\+ ' + shelf + '-example'));
-  assert.doesNotMatch(all.stdout, /\+ review-example/);
+  for (const status of ['trusted', 'trial']) assert.match(all.stdout, new RegExp('\\+ ' + status + '-example'));
+  assert.equal(preview('--check-linked').status, 0);
+  assert.notEqual(preview('--check').status, 0);
   assert.doesNotMatch(preview('trial-example').stdout, /\+ trusted-example/);
 });
 
@@ -194,10 +197,12 @@ test('fresh install links trusted and trial skills in three app homes and is ide
   const script = path.join(repo, 'scripts/link-skills.mjs');
   fs.mkdirSync(path.dirname(script), { recursive: true });
   fs.copyFileSync(new URL('./link-skills.mjs', import.meta.url), script);
-  for (const shelf of ['trusted', 'trial', 'review']) {
-    const source = path.join(repo, 'skills', shelf, shelf + '-example');
+  fs.copyFileSync(new URL('./trials.mjs', import.meta.url), path.join(path.dirname(script), 'trials.mjs'));
+  for (const status of ['trusted', 'trial']) {
+    const source = path.join(repo, 'skills', status + '-example');
     fs.mkdirSync(source, { recursive: true });
-    fs.writeFileSync(path.join(source, 'SKILL.md'), shelf);
+    fs.writeFileSync(path.join(source, 'source.json'), JSON.stringify({ status }));
+    fs.writeFileSync(path.join(source, 'SKILL.md'), status);
   }
   const dirs = ['.claude/skills', '.gemini/config/skills', '.agents/skills'].map(p => path.join(home, p));
   assert.equal(run(script).status, 0);
@@ -205,14 +210,20 @@ test('fresh install links trusted and trial skills in three app homes and is ide
   assert.equal(run(script, '--check').status, 1);
   assert.equal(run(script, '--apply').status, 0);
   assert.equal(run(script, '--check').status, 0);
+  const link = path.join(dirs[0], 'trial-example');
+  fs.unlinkSync(link);
+  fs.symlinkSync(path.join(repo, 'skills', 'trial', 'trial-example'), link, 'junction');
+  assert.equal(run(script, '--check-linked').status, 1);
+  assert.equal(run(script, '--apply').status, 0);
+  assert.equal(run(script, '--check-linked').status, 0);
   const again = run(script, '--apply');
   assert.equal(again.status, 0);
   assert.equal(again.stdout.match(/linked 0, removed 0 old, already right 2/g)?.length, 3);
   for (const dir of dirs) {
     assert.deepEqual(fs.readdirSync(dir), ['trial-example', 'trusted-example']);
-    for (const shelf of ['trial', 'trusted'])
-      assert.equal(fs.realpathSync(path.join(dir, shelf + '-example')),
-        fs.realpathSync(path.join(repo, 'skills', shelf, shelf + '-example')));
+    for (const status of ['trial', 'trusted'])
+      assert.equal(fs.realpathSync(path.join(dir, status + '-example')),
+        fs.realpathSync(path.join(repo, 'skills', status + '-example')));
   }
 });
 
@@ -250,7 +261,7 @@ test('revisions must fix the original failure, generalize and preserve working b
 test('snapshot and revision CLI preserve evidence and detect a modified baseline', t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jstack-revision-'));
   t.after(() => fs.rmSync(dir, { recursive: true }));
-  const skill = path.join(dir, 'skills/trial/example');
+  const skill = path.join(dir, 'skills/example');
   const trials = path.join(dir, 'scratch/trials/example');
   const script = path.join(dir, 'scripts/trials.mjs');
   fs.mkdirSync(path.dirname(script), { recursive: true });
@@ -260,6 +271,11 @@ test('snapshot and revision CLI preserve evidence and detect a modified baseline
   const body = path.join(skill, 'SKILL.md');
   fs.writeFileSync(body, 'original');
   const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
+  for (const metadata of [{}, { status: 'review' }, { status: 'unknown' }]) {
+    fs.writeFileSync(path.join(skill, 'source.json'), JSON.stringify(metadata));
+    assert.match(run().stderr, /status must be trial or trusted/);
+  }
+  fs.writeFileSync(path.join(skill, 'source.json'), JSON.stringify({ status: 'trial' }));
   assert.equal(run('--start', 'example', 'better', 'goal').status, 0);
   const file = path.join(trials, 'trial.json');
   const first = fs.readFileSync(file, 'utf8');

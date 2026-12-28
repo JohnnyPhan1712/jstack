@@ -14,7 +14,7 @@ const date = v => /^\d{4}-\d\d-\d\d$/.test(v) && v <= today && Number.isFinite(D
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const folders = dir => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name) : [];
 
-// Ignore shelf, approval and editorial history. Hash instructions, dependencies and origin.
+// Ignore status, approval and editorial history. Hash instructions, dependencies and origin.
 export function versionOf(dir) {
   const hash = createHash('sha256');
   function visit(sub) {
@@ -27,7 +27,7 @@ export function versionOf(dir) {
       if (!stat.isFile()) throw new Error('Unexpected link in skill: ' + file);
       let bytes;
       if (file === 'source.json') {
-        const { reviewed_at, trust, changes, ...source } = read(full);
+        const { status, reviewed_at, trust, changes, ...source } = read(full);
         bytes = Buffer.from(JSON.stringify(source));
       } else bytes = fs.readFileSync(full);
       hash.update(JSON.stringify([file, bytes.length])).update(bytes);
@@ -47,8 +47,8 @@ export function skillNames(needs, requiredOnly = false) {
 }
 
 export function dependencyProblems(needs, skills) {
-  return skillNames(needs, true).filter(n => skills.get(n)?.shelf !== 'trusted')
-    .map(n => 'requires ' + n + ' (' + (skills.get(n)?.shelf ?? 'missing') + ')');
+  return skillNames(needs, true).filter(n => skills.get(n)?.status !== 'trusted')
+    .map(n => 'requires ' + n + ' (' + (skills.get(n)?.status ?? 'missing') + ')');
 }
 
 export function approvalErrors(trust, version, name) {
@@ -133,15 +133,22 @@ export function reviewDue(reviewed, asOf = today) {
   return due.toISOString().slice(0, 10) <= asOf;
 }
 
-function main(args) {
+export function readSkills(base = path.join(root, 'skills')) {
   const skills = new Map();
-  for (const shelf of ['trial', 'trusted']) {
-    const base = path.join(root, 'skills', shelf);
-    for (const name of folders(base)) {
-      const dir = path.join(base, name);
-      skills.set(name, { dir, shelf, source: read(path.join(dir, 'source.json')) });
-    }
+  for (const name of folders(base)) {
+    const dir = path.join(base, name);
+    const source = read(path.join(dir, 'source.json'));
+    const status = source?.status;
+    if (status !== 'trial' && status !== 'trusted')
+      throw new Error(name + '/source.json: status must be trial or trusted');
+    if (!fs.existsSync(path.join(dir, 'SKILL.md'))) throw new Error(name + ' has no SKILL.md');
+    skills.set(name, { name, dir, status, source });
   }
+  return skills;
+}
+
+function main(args) {
+  const skills = readSkills();
   const [action, name, kind, target, baseline] = args;
   if (!action) {
     const due = [...skills].filter(([, s]) => reviewDue(s.source.reviewed_at));
@@ -161,11 +168,11 @@ function main(args) {
   const start = action === '--start' || updating;
   if (start && (args.length !== (updating ? 5 : 4) || !Object.hasOwn(kinds, kind) || !text(target)))
     throw new Error('Usage: --start <name> better|easier "<goal>" or --improve <name> better|easier "<goal>" <original hash>');
-  const names = start ? [name] : args.length ? args : [...skills.keys()].filter(n => skills.get(n).shelf === 'trial');
+  const names = start ? [name] : args.length ? args : [...skills.keys()].filter(n => skills.get(n).status === 'trial');
   const counts = {};
   for (const n of names) {
     const skill = skills.get(n);
-    if (skill?.shelf !== 'trial') throw new Error('Not in trial: ' + n);
+    if (skill?.status !== 'trial') throw new Error('Not in trial: ' + n);
     const file = path.join(trials, n, 'trial.json');
     const version = versionOf(skill.dir);
     if (start) {

@@ -1,0 +1,47 @@
+{
+  "status": "trusted",
+  "repo": "https://github.com/cursor/plugins",
+  "path": "pstack/skills/poteto-mode",
+  "commit": "e8c120c934bfba4e95da2644a9fa573181c92bff",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [
+    "Optional skills: architect, codebase-design, course, create-verification-skill, docx, domain-modeling, grilling, how, impeccable, improve-codebase-architecture, ketchup, lucian-uxui, maintain-verification-skill, pptx, pr, recall, reframe, retro, skill-security, skill-stocktake, tdd, teach, to-questionnaire, why, writing-for-agents, xlsx",
+    "Optional, outside jstack: agent-reach",
+    "Optional MCP servers, outside jstack: inspo (InspoMCP), designtaste (DesignTaste MCP)"
+  ],
+  "changes": [
+    "Rebased five links to the same intake and approval sections after flattening skills/. All other instructions match the tested version aa545371a4cac5332596087bcc2df585cd4fccf930856014bd694b86084d582d.",
+    "Use isolated paired comparisons for approval and trusted helpers for daily work. Clarify the sharpen output.",
+    "Rewritten for Johnny's work, keeping poteto-mode's shape: one command, principles, when to ask, playbooks, proof",
+    "Nine short playbooks instead of 22; data, document, and skills are new here, and skills includes a short form of its Eval playbook",
+    "Asks before sending, publishing, pushing, or installing, where poteto-mode goes ahead with some of these",
+    "No Cursor tools, model choices, or required subagents",
+    "Reuse approved designs, build directly or sketch when needed, and check screens before final review. Use approved Codex or Claude Code work to test and improve Antigravity guidance.",
+    "Added lucian-uxui to feature playbook step 4 and optional inspo/designtaste MCP references under Useful tools outside jstack",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex; names the ChatGPT and Codex skills folder",
+    "Distinguish optional playbook helpers from required skills, and replay UI tasks at two widths before showing working previews",
+    "Resume work directly from available history and current files without a separate transfer step.",
+    "Route adoption, creation and revision separately and compare edits against the saved original.",
+    "Route repeated errors to correct and instruction audits to no-prose with isolated, blinded comparisons.",
+    "Use plain language directly without a separate editing skill.",
+    "Route public source gaps and missing design references to optional tools in the relevant playbooks.",
+    "Apply standing approval after final review and preserve owner-only judgments and removal decisions.",
+    "Use existing project records and a short handoff for unattended work.",
+    "Check downstream behavior and written requirements directly. Compare skill candidates against the catalog and prior decisions.",
+    "Prefer trusted skills and allow trial skills with disclosure, as Johnny directed.",
+    "Check material assumptions and scoped approval. Map existing commitments to outcomes when revising plans.",
+    "Track contributions and offer independent review across projects on every invocation.",
+    "Resolve unfinished work from current changes and bounded local edit history before offering review.",
+    "Commit each checked, independent change locally by default across Git projects. Credit contributing agents and require approval for each push."
+  ],
+  "reviewed_at": "2026-12-28",
+  "trust": {
+    "version": "9c2e29e12ad55f26533c43d8a105404928500c5f01f71dcdce75e022a3ca60b0",
+    "kind": "better",
+    "jobs": 3,
+    "outcome": "improved",
+    "approved_at": "2026-12-28",
+    "summary": "Three paired simulations verified independent local commits, shared credit, unrelated staged edits and explicit holds. Host checks were static."
+  }
+}

@@ -10,8 +10,8 @@ Sources were read on 2026-12-24 unless dated otherwise. "Not read" says what is 
 
 ## Independent judgment (2026-12-28)
 
-- [NASA, stakeholder expectations](https://www.nasa.gov/reference/4-1-stakeholder-expectations-definition/) — separate needs, constraints and possible designs in [Johnny mode](../skills/trusted/johnny-mode/SKILL.md#start).
-- [OpenAI Model Spec](https://model-spec.openai.com/2025-12-18.html) — weigh the cost of a wrong assumption against interrupting the user and respect informed choices in [Johnny mode](../skills/trusted/johnny-mode/SKILL.md#when-to-ask).
+- [NASA, stakeholder expectations](https://www.nasa.gov/reference/4-1-stakeholder-expectations-definition/) — separate needs, constraints and possible designs in [Johnny mode](../skills/johnny-mode/SKILL.md#start).
+- [OpenAI Model Spec](https://model-spec.openai.com/2025-12-18.html) — weigh the cost of a wrong assumption against interrupting the user and respect informed choices in [Johnny mode](../skills/johnny-mode/SKILL.md#when-to-ask).
 - [Anthropic, sycophancy](https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models) — test [revisions](managing-skills.md#changing-a-skill) with both unsupported disagreement and corrected evidence.
 
 ## Skill evaluation (2026-12-26)
@@ -21,7 +21,7 @@ Used in [entry comparisons](managing-skills.md#entry-comparison):
 - [Agent Skills](https://agentskills.io/skill-creation/evaluating-skills) — start with a few realistic tasks and compare individual results and costs.
 - [Anthropic Skill Creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) — [compare new skills](managing-skills.md#entry-comparison) against no guidance and [revisions](managing-skills.md#changing-a-skill) against a saved original. Review traces before changing instructions.
 - [OpenAI Skill Creator](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md) — [create only necessary resources](managing-skills.md#creating-a-skill), run scripts and check metadata.
-- [Writing for Agents](../skills/trusted/writing-for-agents/SKILL.md) — give steps observable completion criteria and move branch-specific details behind pointers when [writing skills](managing-skills.md#creating-a-skill).
+- [Writing for Agents](../skills/writing-for-agents/SKILL.md) — give steps observable completion criteria and move branch-specific details behind pointers when [writing skills](managing-skills.md#creating-a-skill).
 - [Google Chrome](https://github.com/GoogleChrome/modern-web-guidance#evals-to-prove-this-works-well) — check the grader against working and failing examples, then inspect both code and behavior.
 
 ## Lauren Tan: pstack
@@ -34,7 +34,7 @@ Used in [entry comparisons](managing-skills.md#entry-comparison):
   - Proof that fits the work, a way to test each app, questions for numbers, two failed fixes → [checking-the-result.md](../docs/guide/checking-the-result.md)
   - Earn trust first, hand over clearly, ask only when hard to undo, a separate checker → [letting-agents-run.md](../docs/guide/letting-agents-run.md)
   - [Correct](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md) and [no-prose](https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md), read 2026-12-26 → [guide](../docs/guide/improving-agent-work.md) and [instruction audits](managing-skills.md#auditing-instructions)
-  - One command that picks a playbook and does the work → [johnny-mode](../skills/trusted/johnny-mode/SKILL.md)
+  - One command that picks a playbook and does the work → [johnny-mode](../skills/johnny-mode/SKILL.md)
   - Compare with and without a skill, one odd session is not a rule → [managing-skills.md](managing-skills.md)
 - **Skipped:** the whole pack ([ADR 0001](adr/0001-single-skills-not-packs.md)), parts tied to Cursor, model choice
 - **Not read:** most skills, and most of the [24 principles](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md) beyond their summaries

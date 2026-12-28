@@ -1,6 +1,7 @@
-// Links skills in skills/trusted and skills/trial, never skills/review, into Claude Code, Antigravity, and ChatGPT.
+// Links skills from skills/ into Claude Code, Antigravity, and ChatGPT.
 // Shows a preview by default. Run with --apply to make the changes, or --check to fail if out of sync.
 // It never touches a real folder, or a link that points outside this repo.
+import { readSkills } from './trials.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -19,22 +20,17 @@ const targets = {
 const selected = new Set(process.argv.slice(2).filter(a => !a.startsWith('--')));
 const include = name => !selected.size || selected.has(name);
 for (const arg of process.argv.slice(2)) {
-  if (arg.startsWith('--') && !['--check', '--apply'].includes(arg)) throw new Error('Unknown option: ' + arg);
+  if (arg.startsWith('--') && !['--check', '--apply', '--check-linked'].includes(arg)) throw new Error('Unknown option: ' + arg);
 }
-const check = process.argv.includes('--check');
+const linkedOnly = process.argv.includes('--check-linked');
+const check = linkedOnly || process.argv.includes('--check');
 const apply = !check && process.argv.includes('--apply');
-const folders = (d) =>
-  fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name) : [];
-
-const skills = new Map();
 let failed = false;
 let outOfSync = false;
-for (const shelf of ['trusted', 'trial']) for (const name of folders(path.join(repo, 'skills', shelf))) {
-  if (!include(name)) continue;
-  const dir = path.join(repo, 'skills', shelf, name);
-  if (fs.existsSync(path.join(dir, 'SKILL.md'))) skills.set(name, dir);
+const skills = new Map();
+for (const { name, dir } of readSkills().values()) {
+  if (include(name)) skills.set(name, dir);
 }
-
 const stat = (p) => fs.lstatSync(p, { throwIfNoEntry: false });
 const same = (a, b) => path.relative(a, b) === '';
 const linkTarget = (p) => path.resolve(path.dirname(p), fs.readlinkSync(p));
@@ -48,6 +44,11 @@ for (const [agent, { app, dir }] of Object.entries(targets)) {
     console.log(`${agent}: not installed, skipped`);
     continue;
   }
+  // The commit hook checks only apps with links owned by this checkout.
+  if (linkedOnly && (!fs.existsSync(dir) || !fs.readdirSync(dir).some(name => {
+    const p = path.join(dir, name);
+    return stat(p)?.isSymbolicLink() && inRepo(linkTarget(p));
+  }))) continue;
   if (apply) fs.mkdirSync(dir, { recursive: true });
   const add = [], remove = [], blocked = [];
   let kept = 0;

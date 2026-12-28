@@ -15,7 +15,7 @@ Use the same [topics as the README table](managing-skills.md). Create a topic fo
 
 These keep the docs small as the number of skills grows.
 
-1. **Every skill in `trial` or `trusted` gets a page**, written when it enters `trial`, and a line in [docs/skills/README.md](../docs/skills/README.md). A skill in `review` has none. The page does not name the shelf: the table in the main README holds that.
+1. **Every skill in `trial` or `trusted` gets a page**, written when it enters `trial`, and a line in [docs/skills/README.md](../docs/skills/README.md). The page does not state the status: the table in the main README holds that.
 2. **Explain the skill on our page, even when the author has a good one.** Theirs is in English. Link to it at the end.
 3. **Say each thing once.** The guide says when to use a skill and in what order, then links to the skill page. The skill page sums up what the skill does, and leaves the detailed steps in `SKILL.md`.
 

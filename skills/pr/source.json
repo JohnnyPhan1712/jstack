@@ -1,0 +1,19 @@
+{
+  "status": "trusted",
+  "repo": "https://github.com/mattpocock/skills",
+  "path": "skills/engineering/pr",
+  "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [],
+  "changes": [],
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "aea22f172f16a7f224db8fe5171dc4db1ddf7078ec5dfe04566ea2e0b63e4bf8",
+    "kind": "better",
+    "jobs": 2,
+    "outcome": "improved",
+    "summary": "Two pull request drafts distinguished reversible edits from permanent data loss and showed before and after evidence.",
+    "approved_at": "2026-12-26"
+  }
+}

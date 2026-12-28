@@ -1,0 +1,24 @@
+{
+  "status": "trusted",
+  "repo": "https://github.com/mattpocock/skills",
+  "path": "skills/engineering/retro",
+  "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [
+    "Skills: writing-for-agents"
+  ],
+  "changes": [
+    "Says where writing-for-agents is, instead of naming one tool to load it",
+    "Names the ChatGPT and Codex skills folder"
+  ],
+  "reviewed_at": "2026-12-26",
+  "trust": {
+    "version": "3f5941fed2ef99fd5679dd2eb0260e4962984d46437124767acf82224dab0645",
+    "kind": "better",
+    "jobs": 2,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "In two simulated session reviews, retro caught a lint path gap alongside a suppressed CI failure and tied on separating JSON checks from translation judgment."
+  }
+}

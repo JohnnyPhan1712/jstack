@@ -1,0 +1,21 @@
+{
+  "status": "trusted",
+  "repo": "https://github.com/cursor/plugins",
+  "path": "pstack/skills/sharpen",
+  "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [],
+  "changes": [
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
+  ],
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "18b0536bb34c187b1bb3b92a16ce73a0480ae9f89a0b74884f563081b02040f4",
+    "kind": "better",
+    "jobs": 2,
+    "outcome": "improved",
+    "summary": "Two rewritten requests added experiments and observable criteria for choosing a solution.",
+    "approved_at": "2026-12-26"
+  }
+}

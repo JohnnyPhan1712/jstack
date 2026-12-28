@@ -21,7 +21,7 @@ Trước khi cài bất kỳ skill hay plugin nào của người khác, và tr�
 
 Bạn nhận được kết luận, lý do quan trọng nhất, và từng chỗ đáng ngờ kèm file và dòng.
 
-Phần [đối chiếu nhật ký](../../../skills/trusted/skill-security/SKILL.md#5-report) cho biết file nào đã đọc hết, chỉ đọc một phần, mở lỗi hoặc chỉ xuất hiện trong bản tóm tắt. Nếu thiếu bằng chứng, agent phải nói rõ phần còn thiếu và chưa được kết luận có thể cài. Công cụ đối chiếu dựa vào danh sách và nhật ký được cung cấp, nên vẫn cần kiểm tra lại bản ghi gốc.
+Phần [đối chiếu nhật ký](../../../skills/skill-security/SKILL.md#5-report) cho biết file nào đã đọc hết, chỉ đọc một phần, mở lỗi hoặc chỉ xuất hiện trong bản tóm tắt. Nếu thiếu bằng chứng, agent phải nói rõ phần còn thiếu và chưa được kết luận có thể cài. Công cụ đối chiếu dựa vào danh sách và nhật ký được cung cấp, nên vẫn cần kiểm tra lại bản ghi gốc.
 
 ## Cần có sẵn
 

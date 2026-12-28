@@ -1,0 +1,21 @@
+{
+  "status": "trusted",
+  "repo": "https://github.com/cursor/plugins",
+  "path": "pstack/skills/tdd",
+  "commit": "e8c120c934bfba4e95da2644a9fa573181c92bff",
+  "copied_at": "2026-12-24",
+  "license": "MIT",
+  "needs": [],
+  "changes": [
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
+  ],
+  "reviewed_at": "2026-12-24",
+  "trust": {
+    "version": "d4114b31ad0c70bc6f537c2aaa61c94b88ac8adca909b7409c953e6cfa9d3910",
+    "kind": "better",
+    "jobs": 2,
+    "outcome": "improved",
+    "summary": "Two small Node regressions failed on the original code and passed after the fixes. Controls documented no failing run.",
+    "approved_at": "2026-12-26"
+  }
+}

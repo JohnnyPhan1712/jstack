@@ -1,0 +1,29 @@
+{
+  "status": "trusted",
+  "repo": "https://github.com/anthropics/skills",
+  "path": "skills/pptx",
+  "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "copied_at": "2026-12-24",
+  "license": "Apache-2.0",
+  "needs": [
+    "LibreOffice (soffice)",
+    "pdftoppm",
+    "Node: pptxgenjs",
+    "Node, only for icons: react-icons, sharp",
+    "Python: markitdown, python-pptx, Pillow, lxml, defusedxml"
+  ],
+  "changes": [
+    "scripts/office/soffice.py: works on Windows, where Python has no AF_UNIX and the installer leaves soffice off PATH",
+    "SKILL.md: only a person can start it, because Claude Code already has a built-in skill for the same job",
+    "Agents/openai.yaml keeps it person-only in ChatGPT and Codex"
+  ],
+  "reviewed_at": "2026-12-26",
+  "trust": {
+    "version": "7cbcd28ccf70864d1f0fbfd0408d75b58fd02643d1a23ade2b643915ed6e1447",
+    "kind": "better",
+    "jobs": 2,
+    "outcome": "improved",
+    "approved_at": "2026-12-26",
+    "summary": "In two blind comparisons of Vietnamese two-slide decks, the reviewer preferred the assisted delivery update and capacity decision. Both were rendered and checked against the supplied numbers."
+  }
+}
