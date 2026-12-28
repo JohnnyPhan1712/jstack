@@ -11,6 +11,7 @@ Made with [`setup-issues`](../skills/setup-issues/SKILL.md), from [Matt Pocock's
 - **Write it in Vietnamese**, because Johnny reads it and decides from it. Someone else may write in English.
 - **No private details**, as in [AGENTS.md](../AGENTS.md). Issues become public together with the repo.
 - **Look for an open or closed issue about the same thing first.**
+- **Attach [source labels](#source-labels) at creation**, alongside the state label. Verify both on the new issue.
 
 Creating, changing, and closing issues is seen by others. Show Johnny the list and get a yes first, unless Johnny already asked for it.
 
@@ -41,11 +42,19 @@ Every open issue has one state label. It says who acts next.
 
 A new issue without one gets `needs-triage` [by itself](../.github/workflows/triage-label.yml).
 
+### Source labels
+
+This convention applies only to jstack. Keep it out of shared skills and project templates.
+
+1. Identify the repositories whose work the issue evaluates, compares or adapts. Check the original links and each relevant skill's `source.json`. Ignore incidental links and mentions.
+2. Use `source:pstack` for pstack inside `cursor/plugins` and `source:<owner>/<repo>` for other repositories, such as `source:mattpocock/skills`. Use `source:jstack` for Johnny's own requirements or decisions. Include every relevant source when comparing approaches. A link back to jstack alone does not count.
+3. Reuse names from `gh label list --limit 200`. Create a missing label only for a confirmed source, under the same approval rule as other shared changes. Pass one `--label` per source to `gh issue create`. Read back the labels and add any missing ones. Keep source labels when changing state or closing an issue.
+
 ## Commands
 
 - **What an agent can start:** `gh issue list --label ready-for-agent --search "-is:blocked"`
 - **Read:** `gh issue view <number> --json title,body,labels,comments`
-- **Create:** `gh issue create --title "..." --label ready-for-agent --body-file <file>`
+- **Create** (example for a comparison): `gh issue create --title "..." --label ready-for-human --label source:pstack --label source:mattpocock/skills --body-file <file>`
 - **One waits for another:** `gh issue edit <number> --add-blocked-by <number>`
 - **Change the state:** `gh issue edit <number> --remove-label <old> --add-label <new>`
 - **Close:** say why with `gh issue comment <number> --body "..."`, then `gh issue close <number>`. For work that will not be done, add `--reason "not planned"`.
