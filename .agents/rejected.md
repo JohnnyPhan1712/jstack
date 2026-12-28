@@ -5,6 +5,7 @@ Reopen one only when its reason no longer holds.
 
 | Skill | Source | Date | Reason |
 |---|---|---|---|
+| `ponytail` | [Dietrich Gebert](https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail/SKILL.md) | 2026-12-29 | In the [expense app trial](https://github.com/JohnnyPhan1712/jstack/issues/19), the shorter version silently saved `50.000` as 50 dong. The control saved 50,000. |
 | `delegate` | [Shaurya Ojha](https://github.com/shauryaaojha/claude-code-delegate/blob/main/skills/delegate/SKILL.md) | 2026-12-28 | Johnny prefers choosing the working agent himself and requesting an independent review later. |
 | `show-me-your-work` | [Lauren Tan](https://github.com/cursor/plugins/blob/e8c120c934bfba4e95da2644a9fa573181c92bff/pstack/skills/show-me-your-work/SKILL.md) | 2026-12-26 | A short [issue update](issues.md#what-goes-in-an-issue) preserved the rollback, evidence and release gate. The extra log inferred an unsupported reason. |
 | `wayfinder` | [Matt Pocock](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/wayfinder/SKILL.md) | 2026-12-26 | In two planning exercises it missed an immediate check that [plan](../skills/johnny-mode/playbooks/plan.md) identified, then tied on the follow-up. Its exclusive labels also conflict with [our issue states](issues.md#labels). |

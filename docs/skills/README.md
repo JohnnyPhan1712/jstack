@@ -31,7 +31,6 @@ Các trang ở đây viết theo kiểu `/tên-skill`. ChatGPT dùng ký hiệu 
 - [domain-modeling](coding/domain-modeling.md): thống nhất từ ngữ của dự án và ghi quyết định lớn
 - [improve-codebase-architecture](coding/improve-codebase-architecture.md): tìm chỗ code rối để sắp lại
 - [tdd](coding/tdd.md): sửa lỗi kèm một test chứng minh
-- [ponytail](coding/ponytail.md): viết ít code nhất mà vẫn đủ việc
 - [retro](coding/retro.md): rút kinh nghiệm sau một phiên làm việc
 - [create-verification-skill](coding/create-verification-skill.md): cho agent cách tự thử app của bạn
 - [maintain-verification-skill](coding/maintain-verification-skill.md): giữ cách thử đó đúng khi app thay đổi
