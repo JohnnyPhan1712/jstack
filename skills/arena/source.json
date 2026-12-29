@@ -1,0 +1,17 @@
+{
+  "status": "trial",
+  "repo": "https://github.com/cursor/plugins",
+  "path": "pstack/skills/arena",
+  "commit": "515153c48278e228906827ef27ff4b20584603b8",
+  "copied_at": "2026-12-29",
+  "license": "MIT",
+  "needs": [
+    "Authorized independent sessions with isolated outputs",
+    "Optional: an independent reviewer, otherwise disclose self-review"
+  ],
+  "changes": [
+    "Use authorized host capabilities, isolated work areas and existing budget instead of fixed models or another provider.",
+    "Exclude technical failures and wait for the user to choose subjective alternatives anonymously. Verify the combined result."
+  ],
+  "reviewed_at": "2026-12-29"
+}

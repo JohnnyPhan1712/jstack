@@ -43,6 +43,7 @@ Open a skill for its instructions or **Docs** for Vietnamese examples, prerequis
 <tr><td><a href="skills/to-questionnaire/SKILL.md"><code>to-questionnaire</code></a> · <a href="docs/skills/to-questionnaire.md">Docs</a></td><td>Someone else holds the answers you need</td></tr>
 <tr><td><a href="skills/pr/SKILL.md"><code>pr</code></a> · <a href="docs/skills/pr.md">Docs</a></td><td>You are ready to write a GitHub pull request description</td></tr>
 <tr><th colspan="2" align="left">Skill tools</th></tr>
+<tr><td><a href="skills/arena/SKILL.md"><code>arena</code></a> · <a href="docs/skills/arena.md">Docs</a></td><td>You want independent alternatives and one tested result</td></tr>
 <tr><td><a href="skills/johnny-mode/SKILL.md"><code>johnny-mode</code></a> · <a href="docs/skills/johnny-mode.md">Docs</a></td><td>You have a goal and want the agent to choose a workflow and verify the result</td></tr>
 <tr><td><a href="skills/skill-security/SKILL.md"><code>skill-security</code></a> · <a href="docs/skills/skill-security.md">Docs</a></td><td>You want to know if a skill is safe</td></tr>
 <tr><td><a href="skills/writing-for-agents/SKILL.md"><code>writing-for-agents</code></a> · <a href="docs/skills/writing-for-agents.md">Docs</a></td><td>You write or change a skill or an <code>AGENTS.md</code></td></tr>
@@ -51,7 +52,7 @@ Open a skill for its instructions or **Docs** for Vietnamese examples, prerequis
 </table>
 
 <!-- derived -->
-**In trial** · [create-verification-skill](docs/skills/create-verification-skill.md), [johnny-mode](docs/skills/johnny-mode.md), [maintain-verification-skill](docs/skills/maintain-verification-skill.md), [recall](docs/skills/recall.md), [tdd](docs/skills/tdd.md), [teach](docs/skills/teach.md)
+**In trial** · [arena](docs/skills/arena.md), [create-verification-skill](docs/skills/create-verification-skill.md), [johnny-mode](docs/skills/johnny-mode.md), [maintain-verification-skill](docs/skills/maintain-verification-skill.md), [recall](docs/skills/recall.md), [tdd](docs/skills/tdd.md), [teach](docs/skills/teach.md)
 
 ### Sources
 
