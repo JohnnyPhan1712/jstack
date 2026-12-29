@@ -1,0 +1,5 @@
+interface:
+  display_name: "LaTeX Format"
+  short_description: "Apply official templates and verify venue rules"
+policy:
+  allow_implicit_invocation: false

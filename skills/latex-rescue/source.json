@@ -1,0 +1,21 @@
+{
+  "status": "trial",
+  "repo": "https://github.com/Calix-L/awesome-latex-skills",
+  "path": "latex-rescue",
+  "commit": "7c29d3cd47d58aee62a271625eb7a79940030732",
+  "copied_at": "2026-12-29",
+  "license": "MIT",
+  "needs": [
+    "For local builds: the project TeX engine, its packages and fonts, and BibTeX or Biber when required",
+    "Optional: latexmk and Perl for automated builds, otherwise run the configured engine and backend directly",
+    "For final visual inspection: a PDF renderer",
+    "For the optional build checker: Python 3.10+"
+  ],
+  "changes": [
+    "Use manual invocation in SKILL.md and agents/openai.yaml. Omit the upstream auto-activation configuration.",
+    "Review build inputs first, use isolated builds and disable automatic installation. Inspect every page of the final PDF.",
+    "Keep formatting separate and make the reference commands relative to this skill.",
+    "Detect conventional MiKTeX paths or accept --miktex to disable package installation and command execution during engine runs."
+  ],
+  "reviewed_at": "2026-12-29"
+}

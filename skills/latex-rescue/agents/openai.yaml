@@ -1,0 +1,5 @@
+interface:
+  display_name: "LaTeX Rescue"
+  short_description: "Diagnose and repair LaTeX compilation errors"
+policy:
+  allow_implicit_invocation: false
