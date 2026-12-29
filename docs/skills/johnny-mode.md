@@ -65,6 +65,8 @@ Với việc chưa commit, agent xem thay đổi hiện tại và bản ghi côn
 
 Agent bỏ qua phần đã được kiểm tra ở mức tương ứng hoặc bạn đã từ chối với chính agent đó. Nếu có thay đổi mới, nó có thể hỏi lại. Khi không có Git, agent dựa vào lịch sử và bản ghi công việc có sẵn. Nếu chỉ còn câu trả lời trong phiên cũ, phiên mới có thể không biết ai đã làm gì.
 
+Xem [28 nguyên tắc](../guide/principles.md) để nhắc bằng tiếng Việt và nhận ra khi nào một nguyên tắc đã thay đổi cách làm.
+
 ## Khi nào dùng
 
 Agent ưu tiên skill ở `trusted`. Nó dùng skill ở `trial` khi bạn gọi tên, hoặc khi không có skill `trusted` nào làm được bước đó, và sẽ nói rõ skill đó còn đang thử.

@@ -10,3 +10,5 @@ Nên đọc ba trang trên theo thứ tự, vì trang sau dựa vào thói quen 
 
 - [Thiết kế giao diện](designing-an-interface.md): chọn mẫu ưng ý trước, rồi mới làm.
 - [Cải thiện môi trường làm việc của agent](improving-agent-work.md) khi phải nhắc đi nhắc lại hoặc muốn biết hướng dẫn nào còn hữu ích.
+
+- [Chỉnh cách làm bằng một câu ngắn](principles.md)

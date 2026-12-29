@@ -52,15 +52,7 @@ Use the project's tracker and vocabulary. Establish read, write and close permis
 
 ## Principles
 
-- **Smallest change that works.** Remove before you add.
-- **Shape first.** Decide the data and its structure before the logic.
-- **Fix the cause.** Follow a symptom back to where it first went wrong.
-- **Doubt the premise.** When two fixes built on the same idea have failed, test the idea.
-- **Prove it on the real thing.** "It compiles" and "it should work" are not proof.
-- **Explain the number.** Before you report a number, know what limits it and what it really measured.
-- **Small steps with a check.** Finish and check one before starting the next.
-- **One writer per file.** Work done at the same time must not touch the same files.
-- **Second time, build a check.** Use [correct](playbooks/correct.md) for a recurring mistake.
+Before multi-step work or on direct steering in any language, match [the principle index](principles.md). Read applicable skills in full, using the same rules in supporting playbooks. Revisit triggers after a change in evidence. Keep permission and privacy limits in force. For repeated mistakes follow [correct](playbooks/correct.md). Report each principle that actually influenced a decision with the concrete choice it changed.
 
 ## Johnny's agent preferences
 

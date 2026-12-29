@@ -37,7 +37,7 @@ Used in [entry comparisons](managing-skills.md#entry-comparison):
   - One command that picks a playbook and does the work → [johnny-mode](../skills/johnny-mode/SKILL.md)
   - Compare with and without a skill, one odd session is not a rule → [managing-skills.md](managing-skills.md)
 - **Skipped:** the whole pack ([ADR 0001](adr/0001-single-skills-not-packs.md)), parts tied to Cursor, model choice
-- **Not read:** most skills, and most of the [24 principles](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md) beyond their summaries
+- [24 principles](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/docs/guide/08-principles.md) → [trigger index](../skills/johnny-mode/principles.md) alongside four personal rules.
 
 ## Matt Pocock: skills
 

@@ -24,6 +24,7 @@ Topics group the [README](../README.md) table and its links to flat `docs/skills
 | `documents` | Word, PowerPoint, Excel, and other writing |
 | `learning` | Studying and research |
 | `teamwork` | Passing work or questions to another person or agent |
+| `principles` | Individual decision rules read through the Johnny Mode index |
 | `skill-tools` | Finding, checking, and choosing skills |
 
 Create a topic heading with its first skill. Add a topic only when a skill fits none of these.
