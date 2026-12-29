@@ -9,7 +9,7 @@ Before work, [match the task to open issues](issues.md#matching-work-to-issues).
 - **Commit each finished piece on this computer without asking**, unless Johnny said to wait. A commit is easy to undo; a pile of unsaved work is not.
 - **One purpose per commit.** Split pieces that can pass checks and be reverted independently. Keep a skill with its required page, README row and routing. Separate adoption, improvements and later promotion when each step stands alone. Keep unrelated skills in separate commits.
 - **Look at `git status` first, and stage files by name.** Another agent may be working in the same folder. Leave its files alone.
-- **Title: `area: what changed`**, in English, such as `retro: name where its helper skill lives`. The area is a skill, `docs`, `rules`, `scripts`, or `github`. Add a short body when the reason is not obvious. The shape comes from [Matt Pocock's history](https://github.com/mattpocock/skills/commits/main/).
+- **Title: `area: what changed`**, in English, such as `retro: name where its helper skill lives`. The area is a skill, `docs`, `rules`, `scripts`, or `github`. Add a short body when the reason is not obvious. See [Matt Pocock’s example](https://github.com/mattpocock/skills/commit/a4351dd7ce7ab86cc94a183efb05abaccbae2470).
 - **Never skip the commit check** with `--no-verify`. Fix what it reports.
 - **Use a GitHub noreply address** for commits here. Check with `git config user.email`.
 
@@ -23,13 +23,13 @@ When there is no ahead count, distinguish an up-to-date branch from a missing up
 
 ## Working apart
 
-The skills folders of all our agents link to the main copy of this repo, so **switching branches there changes the skills in use**. Keep the main copy on `main`. For a branch, use `git worktree add` in a folder outside the repo.
+A host may read a linked checkout or a managed copy. Verify its real path. Keep the main copy on `main`. For a branch, use `git worktree add` in a folder outside the repo.
 
 ## Sharing
 
-- **Push only when Johnny says so**, each time. First run `node scripts/check.mjs --links`, and show Johnny the list from `git log origin/main..main`.
+- **Ask for each push** unless a run explicitly permits repeated pushes to named working branches for named work. Follow [Git grants](../skills/johnny-mode/playbooks/git.md) for expiry and divergence. Main always needs separate permission. Before sharing, run `node scripts/check.mjs --links` and show the range against the verified remote target, including unpublished base commits.
 - **One review goal per pull request.** Group related commits that Johnny can review together. Separate unrelated goals. Johnny's small, low-risk edits can go directly to `main`. Use a PR for contributions from others, large workflow changes or risky changes. Choose the branch before starting. Write the PR with [`pr`](../skills/pr/SKILL.md).
-- **Merge a pull request as one commit** (squash), then delete its branch.
+- **Merge a pull request as one commit** (squash), then propose cleanup separately.
 - After a push, look at the check on GitHub. If it fails, fixing it comes first. Then [reconcile the related issues](issues.md#matching-work-to-issues).
 
 ## Undoing

@@ -1,12 +1,16 @@
-# Hướng dẫn
+# Làm việc với agent
 
-Những thói quen làm việc với agent, không cần skill nào. Khi một skill đã được tin dùng giúp được việc nào, link của nó nằm ngay ở trang đó.
+Mới bắt đầu, đọc chương 1 và 2 rồi giao một việc nhỏ. Nếu đang làm dở, mở chương 7. Muốn tìm ngay một câu có thể dùng, xem chương 10.
 
-1. [Giao việc cho agent](asking-an-agent.md): nói điều bạn muốn sao cho agent làm đúng.
-2. [Kiểm tra kết quả](checking-the-result.md): biết việc đã xong thật hay chưa.
-3. [Để agent tự chạy](letting-agents-run.md): giao việc dài hơn, rồi giao nhiều việc cùng lúc.
+- [01 · Cài một lần, kiểm tra đúng bản](setup.md)
+- [02 · Giao việc bằng Johnny Mode](asking-an-agent.md)
+- [03 · Hiểu trước khi sửa](understand.md)
+- [04 · Chọn giải pháp và giao mẫu](designing-an-interface.md)
+- [05 · Xây từng phần và dọn mã](build-and-clean.md)
+- [06 · Kiểm tra và bàn giao](checking-the-result.md)
+- [07 · Giao việc dài và dừng an toàn](letting-agents-run.md)
+- [08 · Chỉnh cách làm bằng một câu ngắn](principles.md)
+- [09 · Cá nhân hóa từ công việc thật](improving-agent-work.md)
+- [10 · Tra nhanh khi gặp vướng mắc](recipes.md)
 
-Nên đọc ba trang trên theo thứ tự, vì trang sau dựa vào thói quen ở trang trước. Trang dưới đây thì đọc khi cần:
-
-- [Thiết kế giao diện](designing-an-interface.md): chọn mẫu ưng ý trước, rồi mới làm.
-- [Cải thiện môi trường làm việc của agent](improving-agent-work.md) khi phải nhắc đi nhắc lại hoặc muốn biết hướng dẫn nào còn hữu ích.
+Các ví dụ dùng được khi chưa cài skill. [Danh mục](../../README.md#skills) có hướng dẫn riêng và trạng thái thử nghiệm. [Johnny Mode](../skills/johnny-mode.md) chọn quy trình theo mục tiêu.

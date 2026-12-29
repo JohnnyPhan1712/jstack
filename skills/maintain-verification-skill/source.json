@@ -6,13 +6,17 @@
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Optional skill: create-verification-skill"
+    "Optional skill: create-verification-skill",
+    "Existing project verification skill and feature map, with a runnable test environment",
+    "Optional: host support and permission for read-only subagents. Otherwise perform the source pass serially."
   ],
   "changes": [
     "Looks in Claude Code's and Antigravity's project skills folders",
     "Agents/openai.yaml keeps it person-only in ChatGPT and Codex",
     "Classify the companion command as optional. The workflow only points users to it for a separate task.",
-    "Distinguish the project prerequisites from the optional command for the other workflow."
+    "Distinguish the project prerequisites from the optional command for the other workflow.",
+    "Batch one read-only reader per feature file within host permissions and budget. Keep the live pass with the coordinator and disclose serial fallback.",
+    "Verify corrected steps and known failure fixtures. Keep publishing separate from local verification and open at most one authorized maintenance PR."
   ],
-  "reviewed_at": "2026-12-24"
+  "reviewed_at": "2026-12-29"
 }

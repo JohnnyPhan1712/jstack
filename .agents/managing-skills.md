@@ -13,7 +13,7 @@ Keep candidates in [issues](issues.md#a-skill-to-consider) until Johnny approves
 - `trial` means cleared for use while we test its benefit.
 - `trusted` means this version passed [final review](#final-review).
 
-Topics group the [README](../README.md) table and the pages in `docs/skills/<topic>/`.
+Topics group the [README](../README.md) table and its links to flat `docs/skills/<name>.md` pages.
 
 | Topic | For |
 |---|---|
@@ -24,9 +24,10 @@ Topics group the [README](../README.md) table and the pages in `docs/skills/<top
 | `documents` | Word, PowerPoint, Excel, and other writing |
 | `learning` | Studying and research |
 | `teamwork` | Passing work or questions to another person or agent |
+| `principles` | Individual decision rules read through the Johnny Mode index |
 | `skill-tools` | Finding, checking, and choosing skills |
 
-Create a topic heading and docs folder with its first skill. Add a topic only when a skill fits none of these.
+Create a topic heading with its first skill. Add a topic only when a skill fits none of these.
 
 Both `trial` and `trusted` are eligible for [installation](../README.md#install-skills). Real use of a trial skill shows whether it earns its place. When both fit, prefer the trusted one, and say when a result relied on a trial skill. In a [comparison](#entry-comparison), keep the installed copy away from the side that must not have it.
 
@@ -35,7 +36,7 @@ The topics and statuses draw on [Matt Pocock's folders](https://github.com/mattp
 ## How we judge a skill
 
 - **Only two final verdicts:** **needed** (take into `trial`) or **not needed** (skip). Never "not yet" or "worth watching".
-- **Judge by effect, not token cost.** A skill earns its place by giving better results, or by making work easier for Johnny: less to remember, type, or repeat. Use the same [comparison](#entry-comparison) for both.
+- **Judge by effect, not token cost.** A skill earns its place by giving better results, or by making work easier for Johnny: less to remember, type, or repeat. Use [evidence appropriate to the claim](#entry-comparison).
 - **A tie does not prove a skill useless.** It only says that this test showed no difference.
 - **Grounds for "not needed" without testing:** only when the skill cannot run in our environment (locked to Cursor or one harness, missing permission to republish, or outside [SCOPE.md](../SCOPE.md)), or when the setup never needs repeating across projects. A setup used once per project counts as repeatable.
 - **Never guess on overlaps or model ability.** If the usual workflow might already do the job, report **needs testing** and use the [entry comparison](#entry-comparison).
@@ -45,7 +46,7 @@ The topics and statuses draw on [Matt Pocock's folders](https://github.com/mattp
 
 Only start when [scope](../SCOPE.md) allows it and Johnny wants a new skill. Collect real requests and define success. Use [Writing for Agents](../skills/writing-for-agents/SKILL.md) to write concise steps with observable outcomes. Keep the trigger and common workflow in SKILL.md. Add [resources](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md) only for repeated computations, optional reference material or reusable assets. Run changed scripts on examples. Check invocation settings with `node scripts/check.mjs` across supported hosts. A host-specific validator cannot override jstack's invocation rules.
 
-Develop the draft in isolation. Record its real origin and license, then follow [intake](#adding-a-skill) and compare against no skill. For an existing source, preserve upstream behavior unless a specific adaptation is needed.
+Develop the draft in isolation. Record its real origin and license, then follow [intake](#adding-a-skill) and choose the evaluation method. For an existing source, preserve upstream behavior unless a specific adaptation is needed.
 
 ## Adding a skill
 
@@ -68,21 +69,23 @@ Anyone can suggest a skill. Track suggestions as [issues](issues.md#a-skill-to-c
 
 The main agent designs and checks the tests. Run `node scripts/trials.mjs` to see progress. Start with `node scripts/trials.mjs --start <name> better|easier "<goal and pass criteria>"`. Choose `better` for output quality or `easier` for less effort. Keep anonymous evidence under `scratch/trials/<name>/` with the generated trial.json. Resume the same version. Archive obsolete records before starting again.
 
-For [revisions](#changing-a-skill), use `--improve` instead of `--start`. The original skill replaces the unassisted arm throughout the comparison.
+For [revisions](#changing-a-skill), use `--improve` instead of `--start`. Use the saved original as the baseline.
 
 ### Entry comparison
 
-1. **Define the benefit.** Pick [two or three small, realistic requests](https://agentskills.io/skill-creation/evaluating-skills) that cover different situations without giving away the solution. Before running them, write down what improvement to look for and what must still work.
-   Choose a `judge` per request before seeing outputs. Use `agent` for observable criteria such as correct formulas, working controls or fewer steps. Use `johnny` whenever success depends on his taste, understanding or willingness to use the result. The same slide deck may need automated layout checks and Johnny's judgment about whether it tells the right story.
-2. **Check the test.** For automated checks, [try a known good and a known failing example](https://github.com/GoogleChrome/modern-web-guidance#evals-to-prove-this-works-well) when practical. Fix any check that cannot tell them apart before using it to judge a result.
-3. **Compare once per request.** Launch [two independent subagents in parallel](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) with fresh context and no answer key. Use the smallest available model capable of the task unless Johnny specifies one. Keep model, reasoning effort, prompt, inputs and tools identical. Only one side gets the candidate. Verify which version each side used or that it had no skill. If parallelism is unavailable, use separate fresh sessions. Disclose gaps. Reuse matching pairs.
-4. **Check the outputs yourself.** For `better`, compare correctness and the intended improvement. For `easier`, compare steps, corrections or extra instructions needed for the same result. Report regressions separately. Keep failed originals. Record time and tokens when available. Limit conclusions to the tested model and cases.
+Before the run, specify the benefit, two or three distinct [realistic tasks](https://agentskills.io/skill-creation/evaluating-skills), invariants, and the judge for each. Choose the cheapest method that answers the question. Combine methods where needed. Keep failures and report costs separately.
 
-5. **Get Johnny's judgment where needed.** Finish technical checks first. Report broken outputs directly. Collect the remaining personal choices in one batch. Show the actual working previews, documents or full answers as A and B without revealing which used the skill. Ask one specific question per pair. Allow either choice, a tie, neither, or no decision. Keep the mapping private until he answers. Record his feedback in the evidence and set `johnnyVerdict` and `benefit` to the same result from the skill's perspective. Neither is a failed task. Leave an undecided verdict unset. Silence and final promotion approval cannot stand in for this judgment.
+- **Workflow** · Follow the skill on a real task. Record required steps, decisions, skipped steps, observable consequences and a counterexample (a hold, missing tool or false lead). A simulation can cover a boundary. Reading the rules alone proves no gain.
+- **Objective** · Check the actual artifact, counts, actions saved or repeatable measurements. Validate the check with [good and broken cases](https://github.com/GoogleChrome/modern-web-guidance#evals-to-prove-this-works-well). Show improvement against a known failure or measured reference. A correct result alone does not establish a benefit.
+- **Paired** · Use a pair if the benefit depends on taste or the alternative is uncertain. Use [independent fresh sessions](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md), parallel only when authorized, same prompt, data, model, reasoning and tools. Only one side gets the candidate. Verify actual loaded versions, isolation and lack of answer keys. Compare to no skill at entry or the saved original at revision. Reuse valid evidence. Uncontrolled differences make the result inconclusive.
+- **Personal judgment** · Check technical correctness first. Present the intact working outputs anonymously in one batch. Hide the mapping until Johnny chooses A, B, tie, neither or defer. A leak, silence or deferral leaves the case open. Neither fails the case. Only Johnny can decide subjective merit. Do not run costly extra comparisons without permission.
 
 ### Evidence
 
-Use one `jobs` entry per distinct request with `date` (YYYY-MM-DD), `task`, `model`, `effort`, observed results in `without` and `withSkill`, `verified` (both conditions confirmed), `passed` (assisted output meets requirements), `benefit` (`win`, `tie` or `loss`) and `evidence`. Each evidence path names a nonempty file relative to `scratch/trials/`. Verify its contents. Keep unresolved serious problems in `issues`.
+For each job keep `date`, `task`, `model`, `effort`, `judge` (agent or johnny), `withSkill`, `verified`, `passed`, `benefit` (win, tie or loss) and `evidence` (nonempty file under `scratch/trials/`, relative to it). Record unresolved risks in `issues`. Every revision includes `before` from the snapshot.
+
+- `method: workflow` or `objective` needs `expected`, `observed`, `mode: live` and a concrete `gain` for a win. A workflow `simulation` may support a tie or reveal failure. Static review never counts as a run.
+- `method: pair` (legacy default) needs `without` at entry, `mode: live`, `independent` and `matched` true. For judge `johnny` also verify and set `blind` true and `johnnyVerdict` to the same result as `benefit` from the skill's perspective. Leave undecided verdicts unset.
 
 Reuse those runs to check documented scope (`scope`) and the candidate in isolation with only trusted helpers (`group`). For each set `passed` and `evidence`. Required helpers must be trusted. Check fallbacks for missing optional helpers. Record `live` or `static` under `compatibility` for every agent in [scope](../SCOPE.md) and report limits.
 
@@ -91,10 +94,10 @@ Reuse those runs to check documented scope (`scope`) and the candidate in isolat
 Run [the board](../scripts/trials.mjs) again. It reports unstarted, collecting, blocked or ready. Send one report with proof, limits and a recommendation per skill.
 
 - **Promote under Johnny’s standing approval** without asking again when the exact version is ready and you have verified the evidence. All two or three cases must pass, at least one must improve, none may regress, and all other checks must pass. For revisions, verify the [three required cases](#changing-a-skill). A ready label alone is insufficient. Complete any required personal judgments first.
-- **Stay in trial** for missing proof, ties without a win or fixable defects. State the gap and stop. Run more cases only on request.
+- **Stay in trial** for missing proof, ties without a win or fixable defects. For inconclusive trials or retention reviews in jstack, reuse or open one [issue](issues.md) with `ready-for-human` and source labels. Include sanitized evidence, gap, tradeoffs, recommendation and when to reconsider. Check for duplicate updates. Keep current status pending the decision. Run more cases only on request.
 - **Recommend removal** for persistent harm or skills no longer needed. Wait for Johnny's decision.
 
-After verifying the tested version, add the [approval record](#sourcejson), set `status` to `trusted`, run `node scripts/sync-catalog.mjs --apply`, and link its page from relevant guides. Run `node scripts/check.mjs`. A status change does not require reinstallation. Publishing is separate. Later reports can trigger a [retest](#when-a-trusted-skill-causes-trouble).
+After verifying the tested version, add the [approval record](#sourcejson), set `status` to `trusted`, run `node scripts/sync-catalog.mjs --apply`, and link its page from relevant guides. Run `node scripts/check.mjs`. Check the installed copy separately after any sync. Publishing is separate. Later reports can trigger a [retest](#when-a-trusted-skill-causes-trouble).
 
 ## source.json
 
@@ -119,7 +122,7 @@ One file beside each `SKILL.md`, so the record moves with the skill.
 - `changes` has one line for each thing we changed.
 - `reviewed_at` is the date of the last check, `YYYY-MM-DD`. Set it at intake.
 - Only a trusted skill has `trust`. Copy `version` and `kind` from the trial record, add `jobs` (distinct qualifying count), `outcome` (`improved` for better or `simplified` for easier), a public-safe evidence `summary`, and the date approval was applied as `approved_at`. The [checker](../scripts/check.mjs) checks the record against the skill contents. It cannot authenticate a conversation. Keep the basis for approval privately with the evidence.
-- Johnny explicitly approved [johnny-mode](../skills/johnny-mode/source.json) for easier routing and [impeccable](../skills/impeccable/source.json) for better review of existing screens from personal use. These exceptions use `owner-use` without a paired job count. Keep the version, approval date and limits. They do not count as passing comparisons or extend standing approval.
+- Johnny explicitly approved [johnny-mode](../skills/johnny-mode/source.json) for easier routing and [impeccable](../skills/impeccable/source.json) for better review of existing screens from personal use. These historical exceptions use `owner-use` without a paired job count. Keep the version, approval date and limits. They do not count as passing comparisons or extend standing approval.
 
 Based on [Rajiv Pant's record](https://rajiv.com/blog/2026/03/23/managing-ai-agent-skills-at-scale-three-repo-architecture/). `license`, `changes`, `status`, and `reviewed_at` are our additions.
 
@@ -151,7 +154,7 @@ For each run, inspect initial context and tool reads. Set `inherited` for extra 
 
 1. Inspect the failed output, instructions and available trace. Separate a bad test from a missing or misplaced instruction. Before editing, run `node scripts/trials.mjs --snapshot <name>`. Keep the printed hash. The [original](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md#running-and-evaluating-test-cases) stays in `scratch/trials/<name>/versions/<hash>/`.
 2. Choose three requests before editing. Replay the failure (`failure`), try a different example of the same problem (`transfer`), and preserve a previously working behavior (`regression`). Make the smallest general correction. Check affected scripts, references and invocation settings.
-3. Run `node scripts/trials.mjs --improve <name> better|easier "<goal>" <hash>` after editing in trial. It archives the matching old record beside the snapshot. Keep raw outputs in separate folders. Follow the [comparison](#entry-comparison) with the snapshot and revision. Use `role` for the case names above and `before` instead of `without`. The failure must improve, all three must pass and none may regress. After the three pairs, follow [final review](#final-review).
+3. Run `node scripts/trials.mjs --improve <name> better|easier "<goal>" <hash>` after editing in trial. It archives the matching old record beside the snapshot. Keep raw outputs in separate folders. For direct checks replay the original where possible and use its observed behavior as the baseline. Follow the [comparison](#entry-comparison) with the snapshot and revision. Use `role` for the case names above and `before` instead of `without`. The failure must improve, all three must pass and none may regress. After the three cases, follow [final review](#final-review).
 
 Change the copy in jstack, never the original's installed files. Add a line to `changes` in its `source.json`. Edits to status, change log, review date or approval alone preserve the tested version. For other changes to a trusted skill, set `status` to `trial`, remove its old `trust` record and repeat [testing](#testing-for-trusted). Check dependent skills before changing its status.
 

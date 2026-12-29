@@ -1,8 +1,27 @@
-# Cải thiện môi trường làm việc của agent
+# 09 · Cá nhân hóa từ công việc thật
+
+| Tình huống | Làm gì trước |
+|---|---|
+| Một thói quen xuất hiện ở nhiều phiên | [automate-me](../skills/automate-me.md) chỉ chạy khi bạn gọi. So các lần lặp và ngoại lệ trong đúng dự án, xem đề xuất trước khi sửa. |
+| Một phiên làm lộ bước thiếu trong skill | [reflect](../skills/reflect.md) phân loại đề xuất, phần loại và việc để sau. Chỉ sửa nguồn chính khi bạn duyệt. |
+| Cần nhìn nguyên nhân của cả phiên | [retro](../skills/retro.md) xem cả môi trường và quy trình. |
+| Lỗi xảy ra hai lần | [Correct](../../skills/johnny-mode/playbooks/correct.md) tìm một kiểm tra chặn lỗi. |
+| Hướng dẫn dài mà chưa rõ ích lợi | [No-prose](../../skills/johnny-mode/playbooks/no-prose.md) giữ giới hạn và thử phần chưa chắc. |
+| Nhiều skill trùng việc | [skill-stocktake](../skills/skill-stocktake.md) rà lại thứ đã cài. |
+| Quên bối cảnh | [recall](../skills/recall.md) tìm theo dự án và khoảng thời gian. |
+
+> Hai lần tôi yêu cầu bảng so sánh, nhưng lần này chỉ cần một dòng. Hãy đề xuất cách phân biệt hai trường hợp, chưa sửa gì.
+
+Quy định của dự án ở lại dự án. Một lần cấp phép không trở thành sở thích lâu dài. Thiếu quyền thì xem [cách kiểm tra môi trường](setup.md) trước. Xem [danh mục và danh sách thử nghiệm](../../README.md#skills) để phân biệt skill đã tin dùng với bản còn thử. [Ứng viên](https://github.com/JohnnyPhan1712/jstack/issues) chưa được nhập chỉ là đề xuất.
+
+## Chọn cách kiểm chứng
+
+[Skills](../../skills/johnny-mode/playbooks/skills.md) kiểm tra quy trình bằng việc thực hiện đúng từng bước và gặp một trường hợp bị chặn. Với kết quả đo được, thử bản đúng lẫn bản có lỗi. Khi cần đánh giá theo gu, agent kiểm kỹ thuật rồi đưa hai bản độc lập cùng đề, dữ liệu, model, mức suy luận và công cụ. Giữ kín nhãn đến khi bạn chọn. Hòa, lộ nhãn hoặc thiếu bằng chứng thì chưa kết luận. Không tự chạy thêm vòng tốn phí.
+
 
 Bạn đã hai lần nhắc agent sửa bảng danh mục sau khi chuyển một thư mục. Lần tới, bạn muốn thao tác chuyển tự sửa bảng, hoặc ít nhất có bước báo chính xác dòng nào sai.
 
-Để tìm nguyên nhân từ cả phiên làm việc, dùng [retro](../skills/coding/retro.md) trước khi chọn cách ngăn lỗi lặp lại.
+Để tìm nguyên nhân từ cả phiên làm việc, dùng [retro](../skills/retro.md) trước khi chọn cách ngăn lỗi lặp lại.
 
 ## Khi phải nhắc lần thứ hai
 
@@ -36,4 +55,10 @@ Nếu cần thử, chọn một việc thật và quyết định trước thế
 
 Mỗi việc tốn **9 lượt làm**, chưa tính chấm. Kiểm tra agent đã đọc gì, giấu tên bản khi chấm và so cả điểm giữa lẫn từng tiêu chí. Nếu ba lần đều tìm đúng thư mục nhưng một lần quên xin phép, đừng bỏ quy tắc xin phép. Nếu các nhóm cùng thấy hướng dẫn đầy đủ từ đầu, kết quả chưa đủ để cắt chữ.
 
-Có [johnny-mode](../skills/skill-tools/johnny-mode.md), bạn có thể dùng hai câu mẫu trên để bắt đầu.
+Có [johnny-mode](../skills/johnny-mode.md), bạn có thể dùng hai câu mẫu trên để bắt đầu.
+
+---
+
+Có thể làm theo ví dụ mà không cài skill. [Xem các skill đang thử nghiệm](../../README.md#skills). Tham khảo [chương 9 của Lauren Tan](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/docs/guide/09-make-it-yours.md).
+
+[← Chương trước](principles.md) · [Mục lục](README.md) · [Chương sau →](recipes.md)

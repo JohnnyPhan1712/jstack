@@ -1,0 +1,14 @@
+{
+  "status": "trial",
+  "repo": "https://github.com/cursor/plugins",
+  "path": "pstack/skills/principle-test-behavior-not-implementation",
+  "commit": "515153c48278e228906827ef27ff4b20584603b8",
+  "copied_at": "2026-12-29",
+  "license": "MIT",
+  "needs": [],
+  "changes": [
+    "Adapt Lauren Tan’s principle for manual use and reading by other skills. Use isolated effects and a concrete control.",
+    "Add the manual invocation policy for Codex and ChatGPT."
+  ],
+  "reviewed_at": "2026-12-29"
+}

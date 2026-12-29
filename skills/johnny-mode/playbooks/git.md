@@ -1,0 +1,10 @@
+# Git workflow
+
+1. Check project policy, remotes, target, branch, worktrees, upstream, index and untracked files before editing. Protect existing work. Follow local naming or use `type/issue-short-description`. Use a separate worktree when switching or isolation would disturb a session. Keep one review goal per PR. Use an integration branch for related changes, stack only for real dependencies.
+2. After checks, commit each independent reversible unit locally unless held or prohibited. Include required docs/tests. Stage named files or scoped hunks. Inspect the staged diff and keep unrelated staged changes out of the commit. If inseparable, leave it uncommitted and report why. Preserve one `Agent: <name>` trailer per contributor including on squash. Report IDs, contributors, outstanding changes and upstream comparison.
+3. Ask before every push by default. A run may explicitly cover repeated pushes including CI fixes only to named working branches for named work. Always ask separately for main. End grants at completion, withdrawal, changed scope or unverifiable handoff. Check the actual remote URL, base, head, range, credentials, CI and side effects before writing. Stop on divergence. Never force main or shared/protected branches. Only an expressly authorized private rewrite may use `--force-with-lease=refs/heads/<branch>:<verified-sha>`. Stop on mismatch.
+4. Verify the remote SHA and checks after an authorized push. Opening a draft, marking ready, merging, releasing and deploying each require their own permission. Permission never overrides project checks.
+
+## Cleanup report
+
+Use `git worktree list --porcelain` for exact paths, refs, locks and detached states. For each check active sessions, `git status --short --ignored --untracked-files=all`, unpublished commits, the actual destination and PR merge result. Propose only inactive, clean, unlocked worktrees proven landed on that target. Keep unknowns, local files, ignored state and active work. Show evidence and exclusions, await separate deletion approval. Leave caches and simulators alone.

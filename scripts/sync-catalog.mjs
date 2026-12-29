@@ -1,58 +1,50 @@
-import { readSkills } from './trials.mjs';
-
-// Derive status and links for existing rows. Leave human descriptions and new entries to the author.
+// Humans own the topic, order and short description. Derive the rest.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-const catalogBody = /<tbody>\s*<tr><th colspan="5"[\s\S]*?<\/tbody>/;
+import { readSkills } from './trials.mjs';
 
 export function catalogRows(text) {
   const rows = [];
   let topic;
-  const body = text.match(catalogBody)?.[0] ?? '';
-  for (const line of body.split(/\r?\n/)) {
-    const heading = line.match(/^<tr><th colspan="5" align="left">([^<]+)<\/th><\/tr>$/);
+  for (const line of text.split(/\r?\n/)) {
+    const heading = line.match(/^<tr><th colspan="2" align="left">([^<]+)<\/th><\/tr>$/);
     if (heading) topic = heading[1].toLowerCase().replaceAll(' ', '-');
     if (!line.startsWith('<tr><td>')) continue;
     const cells = line.slice(8, -10).split('</td><td>');
     const name = cells[0].match(/<code>([\w-]+)<\/code>/)?.[1];
-    if (!topic || !name || cells.length !== 5) throw Error('Invalid catalog row: ' + line);
+    if (!topic || !name || cells.length !== 2 || !cells[1].trim()) throw Error('Invalid catalog row: ' + line);
     rows.push({ topic, name, cells });
   }
   return rows;
 }
 
-// The README heading is the only record of a skill's topic, so rows never change group here.
-export function syncCatalog(text, locations) {
-  const statuses = new Map();
-  for (const [status, name] of locations) {
-    if (statuses.has(name)) throw Error('Ambiguous skill: ' + name);
-    statuses.set(name, status);
+export function syncCatalog(text, skills) {
+  const eol = text.includes('\r\n') ? '\r\n' : '\n';
+  const derived = /<!-- derived -->[\s\S]*?<!-- \/derived -->/g;
+  if (text.match(derived)?.length !== 1) throw Error('Expected one derived section');
+  for (const { name, cells } of catalogRows(text)) {
+    const links = `<a href="skills/${name}/SKILL.md"><code>${name}</code></a> · <a href="docs/skills/${name}.md">Docs</a>`;
+    text = text.replace(cells[0], () => links);
   }
-  if (statuses.has('johnny-mode')) {
-    text = text.replace(/This command is `(trial|trusted)`/, 'This command is `' + statuses.get('johnny-mode') + '`');
-  }
-  return text.replace(catalogBody, body => {
-    for (const { name, cells } of catalogRows(body)) {
-      const status = statuses.get(name);
-      if (!status) continue;
-      const next = [...cells];
-      next[0] = `<a href="skills/${name}/SKILL.md"><code>${name}</code></a>`;
-      next[3] = status;
-      body = body.replace(cells.join('</td><td>'), () => next.join('</td><td>'));
-    }
-    return body;
-  });
+  const all = [...skills.values()];
+  const trials = all.filter(s => s.status === 'trial').map(s => s.name).sort();
+  const sources = [...new Set(all.map(s => s.source.repo.replace(/\/$/, '')))].sort();
+  const note = trials.length ? '**In trial** · ' + trials.map(n => '[' + n + '](docs/skills/' + n + '.md)').join(', ') : 'No skills in trial.';
+  return text.replace(derived, () => [
+    '<!-- derived -->', note, '', '### Sources', '',
+    ...sources.map(url => `- [${url.replace('https://github.com/', '')}](${url})`), '<!-- /derived -->'
+  ].join(eol));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = fileURLToPath(new URL('../', import.meta.url));
-  const file = path.join(root, 'README.md');
-  const locations = [...readSkills().values()].map(s => [s.status, s.name]);
+  const file = fileURLToPath(new URL('../README.md', import.meta.url));
   const current = fs.readFileSync(file, 'utf8');
-  const updated = syncCatalog(current, locations);
-  if (updated === current) console.log('Catalog links and statuses match.');
-  else if (process.argv[2] === '--apply') fs.writeFileSync(file, updated);
-  else console.log('Catalog links and statuses differ. Run node scripts/sync-catalog.mjs --apply');
+  const next = syncCatalog(current, readSkills());
+  if (next === current) console.log('Catalog matches.');
+  else if (process.argv[2] === '--apply') fs.writeFileSync(file, next);
+  else {
+    console.error('Run node scripts/sync-catalog.mjs --apply');
+    process.exitCode = 1;
+  }
 }

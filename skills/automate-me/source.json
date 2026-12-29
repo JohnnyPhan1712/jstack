@@ -1,0 +1,18 @@
+{
+  "status": "trial",
+  "repo": "https://github.com/cursor/plugins",
+  "path": "pstack/skills/automate-me",
+  "commit": "515153c48278e228906827ef27ff4b20584603b8",
+  "copied_at": "2026-12-29",
+  "license": "MIT",
+  "needs": [
+    "Optional skills: recall",
+    "Local workspace-scoped history or examples supplied by the user"
+  ],
+  "changes": [
+    "Review preferences manually using workspace-scoped Claude Code, Codex and Antigravity evidence. Default to a rolling 72-hour window.",
+    "Separate durable preferences from project rules and exceptions. Require evidence, an explicit edit decision and a test of the exception.",
+    "Replace platform-specific authoring, automated delegation and remote publication with the project's change procedure."
+  ],
+  "reviewed_at": "2026-12-29"
+}

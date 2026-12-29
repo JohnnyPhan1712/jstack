@@ -1,12 +1,11 @@
 # Bug fix
 
-1. Make the bug happen yourself. If you cannot, say what you tried and ask for the missing detail.
-2. List possible causes. Pick the test that rules out the most, run it, repeat until one is left. Use **why** when it worked before.
-3. Confirm the cause by seeing it happen, not by reasoning alone.
-4. When a cheap test can catch it, use **tdd**: a failing test first, then the fix.
-5. Make the smallest fix at the cause. Undo every change that was only for a cause you ruled out.
-6. Repeat step 1. The bug must be gone. Check what else uses the code you changed. For recurring agent errors follow [correct](correct.md). For a wider session review suggest **retro** afterwards.
+1. Reproduce on the actual reported surface with sanitized inputs. Minimize the trigger without losing it. For intermittent failures record frequency and control conditions. If unreachable, try a safe local reproduction and disclose the gap.
+2. For difficult cases use [Matt’s diagnosis loop](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md). Trace callers and use **why** for regressions. Rank hypotheses with distinct predictions. Test the most discriminating split, varying one input. Use a debugger or targeted temporary tagged probes. Use [helpers](../SKILL.md#helpers) for independent complex investigations only when authorized. Remove disproven changes you own. Two failed fixes on the same premise call for retesting the premise.
+3. Observe the mechanism. Use **architect** for a fix across functions. With **tdd**, first fail on the real caller boundary. Commit the failing regression separately when practical and allowed by checks. Otherwise keep the failure evidence or a reproducible manual check.
+4. Fix the cause minimally. Remove temporary instrumentation. Rerun the original full scenario, regression and downstream callers. For recurring agent mistakes use [correct](correct.md), for a wider retrospective suggest **retro**.
+5. Report the root cause, fix, sanitized before/after results, counts and any unmatched environment. A unit test alone cannot prove the reported surface recovered.
 
-Two failed fixes from the same idea mean the idea is wrong. Go back to step 2.
+## Slow paths
 
-**Done when** the same steps that showed the bug now work. Show before and after.
+Before changing code, define the metric and comparable workload, measure repeated runs after warm-up and profile the hot path. Repeat on the same hardware, inputs, build settings and work volume. Compare medians and spread. Verify outputs and edge cases. Claim no speedup inside noise, with less work, or after environment drift.

@@ -1,14 +1,14 @@
-# Kiểm tra kết quả
+# 06 · Kiểm tra và bàn giao
 
 "Xong rồi" chỉ là lời nói. Hãy đòi một thứ mà chính bạn kiểm tra được.
 
 ## Chọn bằng chứng hợp với việc
 
-Khi đã có giao diện ưng ý, dùng [impeccable](../skills/design/impeccable.md) để rà lỗi trước khi chốt. Ví dụ, nhờ agent giữ nguyên thiết kế, thử chuyển câu bằng bàn phím rồi kiểm tra con trỏ có về đúng đáp án đã chọn hay không. Yêu cầu làm lại cùng thao tác sau khi sửa.
+Khi đã có giao diện ưng ý, dùng [impeccable](../skills/impeccable.md) để rà lỗi trước khi chốt. Ví dụ, nhờ agent giữ nguyên thiết kế, thử chuyển câu bằng bàn phím rồi kiểm tra con trỏ có về đúng đáp án đã chọn hay không. Yêu cầu làm lại cùng thao tác sau khi sửa.
 
-Khi sửa lỗi, dùng [how](../skills/learning/how.md) để lần theo luồng xử lý, rồi dùng [tdd](../skills/coding/tdd.md) để xác nhận bài kiểm tra bắt được lỗi trước khi sửa. Khi gửi thay đổi để duyệt, [pr](../skills/teamwork/pr.md) giúp trình bày kết quả trước và sau cùng rủi ro nếu gộp mã.
+Khi sửa lỗi, dùng [how](../skills/how.md) để lần theo luồng xử lý, rồi dùng [tdd](../skills/tdd.md) để xác nhận bài kiểm tra bắt được lỗi trước khi sửa. Khi gửi thay đổi để duyệt, [pr](../skills/pr.md) giúp trình bày kết quả trước và sau cùng rủi ro nếu gộp mã.
 
-Nếu cần biết vì sao một quyết định thay đổi, dùng [why](../skills/learning/why.md) để đối chiếu từng mốc với commit hoặc pull request.
+Nếu cần biết vì sao một quyết định thay đổi, dùng [why](../skills/why.md) để đối chiếu từng mốc với commit hoặc pull request.
 
 | Việc | Bằng chứng yếu | Bằng chứng tốt |
 |---|---|---|
@@ -43,13 +43,27 @@ Thêm nút lưu trữ tất cả đơn hàng đang chọn. Thử trong app đang
 Cho tôi xem ảnh trước và sau, và kiểm tra trong cơ sở dữ liệu là các đơn đã được lưu trữ.
 ```
 
-**Khi app thay đổi.** Hướng dẫn sẽ cũ dần. Sau mỗi thay đổi lớn, bảo agent so lại hướng dẫn với app thật. Lauren Tan làm việc này ít nhất mỗi ngày một lần; với dự án nhỏ thì không cần tới mức đó (ý kiến của chúng tôi).
+**Khi app thay đổi.** Hướng dẫn sẽ cũ dần. Sau mỗi thay đổi lớn, bảo agent so lại hướng dẫn với app thật. Bạn có thể thử [tạo bộ kiểm tra](../skills/create-verification-skill.md) rồi [bảo trì](../skills/maintain-verification-skill.md). Cho một phiên mới chạy trên bản đúng và một bản có lỗi cài sẵn. Sau khi đổi thao tác, cả hai kết quả vẫn phải được phân biệt.
 
-Với Word, dùng [docx](../skills/documents/docx.md) để kiểm tra cấu trúc trước khi xuất. Đọc lại từng trang và so nội dung trong ô bảng, dấu đầu dòng với bản gốc.
+## Tệp, dữ liệu và nguồn
 
-Với bảng tính, dùng [xlsx](../skills/documents/xlsx.md) để tính lại công thức sau khi sửa dữ liệu. Mở bản xem trước và kiểm tra tổng trước khi gửi.
+Ưu tiên công cụ mà ứng dụng yêu cầu. Chỉ thêm [trợ giúp theo định dạng](../../skills/johnny-mode/playbooks/document.md) khi thiếu khả năng. Với Word, có thể dùng [docx](../skills/docx.md) để kiểm tra cấu trúc trước khi xuất. Đọc lại từng trang và so nội dung trong ô bảng, dấu đầu dòng với bản gốc.
 
-Với PowerPoint, dùng [pptx](../skills/documents/pptx.md) để xuất từng trang thành ảnh. So số liệu trên biểu đồ với nguồn và đọc thử kết luận ở kích thước trình chiếu.
+Với bảng tính, dùng [xlsx](../skills/xlsx.md) để tính lại công thức sau khi sửa dữ liệu. Mở bản xem trước và kiểm tra tổng trước khi gửi.
+
+Với PowerPoint, dùng [pptx](../skills/pptx.md) để xuất từng trang thành ảnh. So số liệu trên biểu đồ với nguồn và đọc thử kết luận ở kích thước trình chiếu.
+
+Với [PDF](../skills/pdf.md), mở từng trang và đọc lại cả giá trị đã lưu lẫn chữ nhìn thấy trên biểu mẫu. Với LaTeX, giữ mẫu giảng viên hoặc nơi nhận, dùng [latex-fmt](../skills/latex-fmt.md) cho trình bày và [latex-rescue](../skills/latex-rescue.md) cho lỗi biên dịch. Xem mã thoát, tệp vừa tạo, trích dẫn chưa giải quyết và ảnh từng trang. Không dùng PDF cũ để chứng minh lần chạy mới thành công.
+
+Khi [phân tích dữ liệu](../../skills/johnny-mode/playbooks/data.md), kiểm tra đơn vị, hàng bị thiếu, độ dao động và cách tính độc lập. Nếu thử tối ưu, đặt trước ngưỡng dừng và giữ riêng dữ liệu kiểm tra. Với [nghiên cứu](understand.md), mở lại nguồn gốc từng ý, ghi phần chưa chắc và thử tìm phản chứng.
+
+## Từ máy cá nhân đến bản đang chạy
+
+> Báo lần tái hiện trước và sau sửa, commit đã lưu, nhánh đích và bằng chứng nào còn thiếu. Chỉ soạn mô tả PR trên máy.
+
+[Git](../../skills/johnny-mode/playbooks/git.md) phân biệt lưu cục bộ và push. [Mở PR](../../skills/johnny-mode/playbooks/opening-a-pr.md) tách nháp trên máy, đăng nháp và chuyển sang sẵn sàng. [Babysit](../../skills/johnny-mode/playbooks/babysit.md) kiểm tra xung đột, góp ý và CI. [Shipping](../../skills/johnny-mode/playbooks/shipping.md) đối chiếu đúng mã và nhánh đích mới nhất, kể cả khi bản vá trông giống hệt. Thay đổi tương tác cần bạn xem trước khi gộp.
+
+Chỉ báo các mốc liên quan. Đang xếp hàng chưa chắc đã gộp. Muốn xác nhận đã triển khai, cần kiểm tra phiên bản và hành vi ở nơi thực sự chạy. Mỗi quyền chia sẻ, gộp và triển khai đều có phạm vi riêng.
 
 ## Dấu hiệu đáng ngờ
 
@@ -69,7 +83,7 @@ Sau khi cài hoặc kết nối, yêu cầu agent thử lại đúng bước b�
 
 ## Trước khi cài một skill
 
-Hãy yêu cầu agent chỉ ra những tệp đã đọc, những tệp còn thiếu và đoạn mã gây lo ngại. Có thể dùng [skill-security](../skills/skill-tools/skill-security.md) để đối chiếu. Đừng quyết định chỉ dựa vào điểm quét.
+Hãy yêu cầu agent chỉ ra những tệp đã đọc, những tệp còn thiếu và đoạn mã gây lo ngại. Có thể dùng [skill-security](../skills/skill-security.md) để đối chiếu. Đừng quyết định chỉ dựa vào điểm quét.
 
 ## Khi sửa mãi không được
 
@@ -82,3 +96,9 @@ Hai lần sửa đều hỏng. Cả hai lần đã giả định điều gì? Ki
 ## Khi một lỗi cứ lặp lại
 
 Nếu phải nhắc cùng một lỗi lần thứ hai, hãy [tìm cách ngăn lỗi ngay trong quy trình](improving-agent-work.md).
+
+---
+
+Có thể làm theo ví dụ mà không cài skill. [Xem các skill đang thử nghiệm](../../README.md#skills). Tham khảo [chương 6 của Lauren Tan](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/docs/guide/06-verify-and-ship.md).
+
+[← Chương trước](build-and-clean.md) · [Mục lục](README.md) · [Chương sau →](letting-agents-run.md)

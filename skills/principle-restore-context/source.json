@@ -1,0 +1,14 @@
+{
+  "status": "trial",
+  "repo": "https://github.com/JohnnyPhan1712/jstack",
+  "path": "skills/johnny-mode",
+  "commit": "abb8967a08e1500547f2c82c49356154be35516d",
+  "copied_at": "2026-12-29",
+  "license": "MIT",
+  "needs": [],
+  "changes": [
+    "New jstack principle based on skills/johnny-mode/playbooks/pick-up.md and Johnny’s preferences. Make earlier decisions understandable without reopening the task record.",
+    "Keep manual invocation across hosts."
+  ],
+  "reviewed_at": "2026-12-29"
+}

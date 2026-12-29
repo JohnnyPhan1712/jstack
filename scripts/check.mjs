@@ -1,7 +1,7 @@
 // Checks that jstack follows its own rules. Changes nothing.
 //   node scripts/check.mjs [--links] [repo folder]
 // --links also opens every web link and reads the open issues, which needs the internet.
-import { catalogRows } from './sync-catalog.mjs';
+import { catalogRows, syncCatalog } from './sync-catalog.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,6 +61,20 @@ for (const s of skills.values()) {
     const other = skills.get(n);
     if (!other) fail(rel(s.dir), `needs the skill "${n}", which is not in jstack`);
   }
+  if (s.name !== MAIN) {
+    const body = read(path.join(s.dir, 'SKILL.md')).replace(/```[\s\S]*?```/g, '');
+    const declared = skillNames(s.source.needs);
+    // Only action references imply use. A design system already in the project is context.
+    for (const [, name] of body.matchAll(/\b(?:use|read|consult|invoke|run|in|of|via|with help from|through|and) \*\*([a-z][a-z0-9-]*)\*\*/gi)) {
+      if (skills.has(name) && name !== s.name && !declared.includes(name))
+        fail(rel(s.dir), `declare helper "${name}" in source.json`);
+    }
+    for (const [, name] of body.matchAll(/\b(?:use|invoke|run|and) \*\*([a-z]+-[a-z-]+)\*\*/gi))
+      if (!skills.has(name)) fail(rel(s.dir), `unknown helper "${name}"`);
+    for (const [, ref] of body.matchAll(/`((?:references|assets|scripts)\/[\w./-]+)`/g))
+      if (ref.split('/').includes('..') || !fs.existsSync(path.join(s.dir, ref)))
+        fail(rel(s.dir), 'missing bundled reference: ' + ref);
+  }
   // Slipped through twice while adapting skills by hand.
   if (s.source?.repo === 'https://github.com/cursor/plugins')
     for (const f of walk(s.dir).filter((f) => f.endsWith('.md')))
@@ -89,7 +103,8 @@ if (mainSkill) {
     .filter((f) => f.endsWith('.md'))
     .map((f) => read(f))
     .join('\n');
-  const usedText = `${mainBody}\n${playbookText}`;
+  const index = path.join(mainSkill.dir, 'principles.md');
+  const usedText = `${mainBody}\n${playbookText}\n${fs.existsSync(index) ? read(index) : ''}`;
   const escapeRe = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const mentions = (text, name) => new RegExp(`\\*\\*${escapeRe(name)}\\*\\*|\`/?${escapeRe(name)}\``).test(text);
 
@@ -99,7 +114,7 @@ if (mainSkill) {
     if (s.name === MAIN) continue;
     if (mentions(usedText, s.name)) jmUsed.add(s.name);
     if (mentions(directSection, s.name)) jmDirect.add(s.name);
-    if (s.status === 'trusted' && !jmUsed.has(s.name) && !jmDirect.has(s.name))
+    if (!jmUsed.has(s.name) && !jmDirect.has(s.name))
       fail(rel(mainSkill.dir), `${s.name} is in ${s.status} but not mentioned in ${MAIN} (playbooks or Direct-use skills)`);
   }
   const jmNeeds = new Set(skillNames(mainSkill.source?.needs));
@@ -112,26 +127,14 @@ if (mainSkill) {
 // --- README table ---
 const readme = read(at('README.md'));
 const rows = catalogRows(readme);
-for (const topic of new Set([...rows.map((r) => r.topic), ...dirs(at('docs/skills'))]))
-  if (!topics.includes(topic)) fail(topic, 'topic is not in the table in managing-skills.md');
+if (syncCatalog(readme, skills) !== readme) fail('README.md', 'Run node scripts/sync-catalog.mjs --apply');
+for (const { topic } of rows)
+  if (!topics.includes(topic)) fail(topic, 'topic missing in managing-skills.md');
 for (const s of skills.values()) {
-  const mine = rows.filter(r => r.name === s.name);
-  if (s.name === MAIN) {
-    if (!readme.includes('This command is `' + s.status + '`')) fail('README.md', MAIN + ': incorrect status');
-    if (!readme.includes(`(${rel(s.dir)}/SKILL.md)`)) fail('README.md', `does not link to ${s.name}`);
-    continue;
-  }
-  if (mine.length !== 1) {
-    fail('README.md', `${s.name} has ${mine.length} rows in the skill table, not 1`);
-    continue;
-  }
-  const { topic, cells: [link, , starts, status, source] } = mine[0];
-  if (!link.includes(`href="${rel(s.dir)}/SKILL.md"`)) fail('README.md', `Wrong link for ${s.name}`);
-  s.topic = topic;
-  if (status !== s.status) fail('README.md', `${s.name}: status should be ${s.status}`);
-  if ((starts === 'Only you') !== s.onlyPerson) fail('README.md', `${s.name}: "who starts it" does not match SKILL.md`);
-  if (/, changed$/.test(source) !== (s.source?.changes ?? []).length > 0) fail('README.md', `${s.name}: "changed" does not match source.json`);
+  const count = rows.filter(r => r.name === s.name).length;
+  if (count !== 1) fail('README.md', `${s.name} has ${count} rows instead of one`);
 }
+
 for (const r of rows) if (!skills.has(r.name)) fail('README.md', `Unknown skill: ${r.name}`);
 for (const m of read(at('.agents/rejected.md')).matchAll(/^\| \[?`?([a-z0-9-]+)`?/gm))
   if (skills.has(m[1])) fail('.agents/rejected.md', `${m[1]} is rejected but still in skills/`);
@@ -169,14 +172,16 @@ const own = ['.agents', '.githooks', '.github', 'docs', 'scripts', 'skills'].fla
   .concat(list(root).filter((e) => e.isFile()).map((e) => at(e.name)))
   .filter((f) => !copied(f) && /\.(md|mjs|json|yml)$|pre-commit$/.test(f));
 const md = own.filter((f) => f.endsWith('.md'));
+const imported = walk(at('skills')).filter(f => copied(f) && f.endsWith('.md'));
 const noCode = (t) => t.replace(/^[ \t]*(`{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*$/gm, '');
 const slug = (h) => h.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
 const anchors = (f) => new Set([...noCode(read(f)).matchAll(/^#{1,6}\s+(.+)$/gm)].map((m) => slug(m[1])));
 
 const web = new Map();
-for (const f of md) {
+for (const f of [...md, ...imported]) {
   for (const [, link] of noCode(read(f)).replace(/href="([^"]+)"/g, ']($1)').replace(/`[^`\n]*`/g, '').matchAll(/\]\(\s*<?([^)\s>]+)/g)) {
     if (/^https?:/.test(link)) {
+      if (copied(f)) continue; // External citations in vendored examples are upstream's. Validate their local files here.
       const url = link.split('#')[0];
       web.set(url, [...(web.get(url) ?? []), rel(f)]);
       continue;
@@ -184,7 +189,8 @@ for (const f of md) {
     if (/^[a-z]+:/i.test(link)) continue;
     const [file, anchor] = link.split('#');
     const target = file ? path.resolve(path.dirname(f), decodeURI(file)) : f;
-    if (rel(target).split('/')[0] === 'scratch') fail(rel(f), 'links to scratch/, which git ignores');
+    if (rel(target).split('/')[0] === '..' || path.isAbsolute(rel(target))) fail(rel(f), 'link escapes repository: ' + link);
+    else if (rel(target).split('/')[0] === 'scratch') fail(rel(f), 'links to scratch/, which git ignores');
     else if (!fs.existsSync(target)) fail(rel(f), `broken link: ${link}`);
     else if (anchor && target.endsWith('.md') && !anchors(target).has(anchor)) fail(rel(f), `no such heading: ${link}`);
   }
@@ -215,37 +221,67 @@ for (const f of allText) {
 // --- Docs ---
 const guide = md.filter((f) => rel(f).startsWith('docs/guide/') && path.basename(f) !== 'README.md');
 const guideIndex = read(at('docs/guide/README.md'));
-for (const f of guide) if (!guideIndex.includes(`(${path.basename(f)})`)) fail('docs/guide/README.md', `does not list ${path.basename(f)}`);
-for (const f of md.filter((f) => rel(f).startsWith('docs/guide/')))
-  for (const s of skills.values())
-    if (s.status !== 'trusted' && new RegExp(`\`/?${s.name}\`|(^|[\\s(])/${s.name}\\b|skills/${s.name}/`, 'm').test(read(f)))
-      fail(rel(f), `mentions ${s.name}, which is not trusted yet`);
-// The main skill has no table row, so its topic is fixed here.
-const page = (s) => `${s.topic ?? 'skill-tools'}/${s.name}.md`;
-const inUse = [...skills.values()];
-const skillIndex = fs.existsSync(at('docs/skills/README.md')) ? read(at('docs/skills/README.md')) : '';
-for (const s of inUse) {
-  if (!fs.existsSync(at('docs/skills', page(s)))) fail(rel(s.dir), `has no page at docs/skills/${page(s)}`);
-  if (!skillIndex.includes(`(${page(s)})`)) fail('docs/skills/README.md', `does not list ${s.name}`);
+const chapters = [...guideIndex.matchAll(/^- \[(\d\d) · (.+?)\]\(([^)]+\.md)\)$/gm)];
+const guideFiles = new Set(guide.map(f => path.basename(f)));
+if (chapters.length !== 10 || guide.length !== 10 ||
+    chapters.some(([, num, name, file], i) => Number(num) !== i + 1 || !guideFiles.delete(file) ||
+      read(at('docs/guide', file)).split('\n')[0] !== '# ' + num + ' · ' + name))
+  fail('docs/guide/README.md', 'check chapter sequence, names and files for chapters 01–10');
+
+// Valid links can still point to the wrong chapter, playbook or principle.
+function checkIndex(file, pattern, names, kind) {
+  if (!fs.existsSync(at(file))) return fail(file, 'missing ' + kind + ' index');
+  const source = read(at(file));
+  const entries = [...source.matchAll(pattern)].map(m => m[1]);
+  if (kind === 'playbook' && source.includes('(playbooks/git.md)')) entries.push('git');
+  if (kind === 'playbook' && source.includes('(../../skills/johnny-mode/playbooks/git.md)')) entries.push('git');
+  for (const name of new Set([...names, ...entries]))
+    if (!names.includes(name) || entries.filter(entry => entry === name).length !== 1)
+      fail(file, 'check ' + kind + ' link: ' + name);
 }
-const pages = new Set([at('docs/skills/README.md'), ...inUse.map((s) => at('docs/skills', page(s)))]);
+const books = list(at('skills', MAIN, 'playbooks')).filter(f => f.name.endsWith('.md')).map(f => f.name.slice(0, -3));
+const leaves = [...skills.keys()].filter(n => n.startsWith('principle-'));
+checkIndex('skills/johnny-mode/SKILL.md', /^\|.*\]\(playbooks\/([\w-]+)\.md\)/gm, books, 'playbook');
+checkIndex('docs/skills/johnny-mode.md', /^\|.*\]\(\.\.\/\.\.\/skills\/johnny-mode\/playbooks\/([\w-]+)\.md\)/gm, books, 'playbook');
+checkIndex('skills/johnny-mode/principles.md', /\]\(\.\.\/(principle-[\w-]+)\/SKILL\.md\)/g, leaves, 'principle');
+checkIndex('docs/guide/principles.md', /\]\(\.\.\/skills\/(principle-[\w-]+)\.md\)/g, leaves, 'principle');
+
+for (const f of md.filter(f => rel(f).startsWith('docs/guide/'))) {
+  for (const [, name] of read(f).matchAll(/\]\(\.\.\/skills\/([\w-]+)\.md/g)) {
+    if (skills.get(name)?.status === 'trial' && !read(f).includes('(../../README.md#skills)'))
+      fail(rel(f), 'link the live trial list when using ' + name);
+  }
+}
+
+const pages = new Set();
+for (const s of skills.values()) {
+  const page = at('docs/skills', s.name + '.md');
+  pages.add(page);
+  if (!fs.existsSync(page)) fail(rel(s.dir), `has no page at ${rel(page)}`);
+  else {
+    const who = s.onlyPerson ? 'Bạn gọi.' : 'Bạn hoặc agent đều có thể gọi.';
+    if (!read(page).split('\n').includes('**Ai bắt đầu** · ' + who)) fail(rel(page), 'invocation differs from SKILL.md');
+  }
+}
 for (const f of walk(at('docs/skills'))) if (f.endsWith('.md') && !pages.has(f)) fail(rel(f), 'does not match a skill in trial or trusted');
 
 // --- Web links ---
+let opened = 0;
 if (checkWeb) {
   const urls = [...web.keys()];
-  await Promise.all(Array.from({ length: 12 }, async () => {
+  await Promise.all(Array.from({ length: 6 }, async () => {
     for (let url = urls.pop(); url; url = urls.pop()) {
       let result;
-      for (let i = 0; i < 2 && result !== 200; i++)
+      for (let i = 0; i < 2 && result !== 200 && result !== 429; i++)
         result = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) }).then((r) => r.status, (e) => e.message);
-      if (result === 429) notes.push(`web link not checked, the site is limiting requests: ${url}`);
-      else if (result !== 200) fail(web.get(url)[0], `web link does not open (${result}): ${url}`);
+      if (result === 200) opened++;
+      else if (result === 429) notes.push(`web link not checked, the site is limiting requests: ${url}`);
+      else fail(web.get(url)[0], `web link does not open (${result}): ${url}`);
     }
   }));
 }
 
 for (const n of [...new Set(notes)]) console.log(`note: ${n}`);
 for (const e of [...new Set(errors)].sort()) console.error(`error: ${e}`);
-console.log(`${skills.size} skills, ${md.length} pages, ${web.size} web links${checkWeb ? ' opened' : ' not opened'}: ${new Set(errors).size} errors`);
+console.log(`${skills.size} skills, ${md.length} pages, ${checkWeb ? opened + '/' : ''}${web.size} web links${checkWeb ? ' opened' : ' not opened'}: ${new Set(errors).size} errors`);
 process.exit(errors.length ? 1 : 0);

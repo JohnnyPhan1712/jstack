@@ -1,11 +1,5 @@
 # Prototype
 
-The result is a decision. The code is thrown away.
+Define one decision and checks. Use an isolated disposable copy with safe inputs. For visual options use [the chosen reference](feature.md#screen-design) or offer two or three distinct alternatives in one easy switcher, the same content and one representative interaction. For logic probe the riskiest unknown directly.
 
-1. Write the one question it must answer. No question means no prototype.
-2. Build in a separate temporary folder, as fast as you can. No polish, no tests.
-3. For a choice of looks or behavior, make two or three clearly different versions that are easy to switch between.
-4. Run it and look. Take screenshots, or record the output or timing.
-5. Show the versions, what each costs, and which you would pick.
-
-**Done when** the question has an answer. Build the real one with [feature](feature.md); do not grow the prototype into it.
+Run each option. Keep screenshots per state or measured output and limitations. For taste use anonymous labels and wait for the user. Protect the mapping, disclose repairs and permit ties or deferral. For technical choices recommend one with evidence and tradeoffs. Carry only the decision into [Feature](feature.md). Keep the prototype separate.

@@ -1,60 +1,39 @@
-# Thiết kế giao diện
+# 04 · Chọn giải pháp và giao mẫu
 
-Chốt vẻ ngoài trước khi dựng bản chính. Bạn không cần rành thiết kế: có thể mô tả mục tiêu rồi để agent tự tìm mẫu và dựng bản xem trước cho bạn chọn, hoặc tự chỉ ra một mẫu bạn thích. Các bước dưới đây là cách làm của chúng tôi, trừ chỗ có link nguồn.
+Việc nhỏ, rõ và dễ hoàn tác có thể làm ngay. Với thay đổi khó đảo ngược, yêu cầu [kế hoạch](../../skills/johnny-mode/playbooks/plan.md) có kết quả quan sát được cho mỗi phần. Nếu còn phân vân, dùng [bản thử](../../skills/johnny-mode/playbooks/prototype.md) để trả lời một câu hỏi.
 
-## Chọn nguồn mẫu ở đâu
+> Mỗi khách được một mã giảm giá. Đổi trả có hoàn mã không? Hãy lập hai cách xử lý và chỉ ra đơn nào đổi kết quả. Chưa viết mã.
 
-| Cần làm gì | Xem ở | Miễn phí và cách agent dùng |
-|---|---|---|
-| Phong cách và bố cục cả trang web *(nguồn chính)* | [InspoMCP](https://inspomcp.dev/screens) | Miễn phí, không cần tài khoản ([giấy phép MIT](https://github.com/Nutlope/inspo)). Tải `DESIGN.md` trên web hoặc cắm MCP `inspo` để agent tự tra bố cục và thông số. |
-| Phong cách màu, chữ của hãng lớn *(dự phòng)* | [Refero Styles](https://styles.refero.design/) | Miễn phí, không cần tài khoản ở trang con `styles.` (tải `DESIGN.md`). Trang chính `refero.design` giới hạn kho màn hình miễn phí. |
-| Từng món tương tác và hiệu ứng | [Lucian UX/UI Prompt](https://lucianlabs.dev/en/uxui-prompt/) | Miễn phí, [giấy phép MIT](https://github.com/Seokwoooo/lucian-uxui-prompt). Chép lời nhắc kèm code trên web, hoặc dùng [lucian-uxui](../skills/design/lucian-uxui.md) để agent tra thành phần. |
-| Font có giấy phép rõ và bảng màu chuẩn tương phản *(phụ trợ)* | [DesignTaste](https://designtaste.wtf/fonts/) | Miễn phí ([giấy phép MIT](https://github.com/ethanplusai/designtaste)). Xem trực tiếp không cần tài khoản, hoặc cắm MCP kèm token đăng nhập GitHub. |
+Câu trả lời cần cho thấy tác động lên đơn hàng và phần phải do bạn quyết. [Domain Modeling](../skills/domain-modeling.md) giúp thống nhất nghĩa của “hoàn mã”. [Architect](../skills/architect.md) so sánh nơi đặt quy tắc và [Codebase Design](../skills/codebase-design.md) giúp các nơi gọi dùng chung cách tính.
 
-- **Bản quyền khi tham khảo:** các kho mẫu đều dùng để học bố cục, tỉ lệ chữ và màu sắc, **không** kèm quyền dùng lại ảnh, logo, chữ viết hay phông chữ có bản quyền của hãng khác (ví dụ [điều khoản Refero](https://doc.refero.design/legal/terms-of-use) và ghi chú trên [InspoMCP](https://inspomcp.dev/about)).
-- **Lucian UX/UI Prompt:** mã thành phần dùng giấy phép MIT, được dùng và sửa miễn phí nếu giữ dòng ghi chú bản quyền ở đầu file.
+## Giao đúng phần bạn chọn
 
-## Từ ý tưởng tới trang thật
+| Bạn có | Nêu rõ phần muốn giữ |
+|---|---|
+| Mã hoặc ID của thành phần | Hành vi nút, trạng thái và cách xử lý bàn phím |
+| Ảnh ở kích thước xác định | Bố cục, tỷ lệ, kiểu chữ và thứ tự ưu tiên |
+| Video | Hướng, thời điểm, tốc độ chuyển động |
+| `DESIGN.md` | Quy ước dùng chung giữa các màn hình |
+| Đường dẫn | Bối cảnh và vị trí mẫu. Gửi thêm ảnh nếu nguồn thay đổi theo tài khoản. |
 
-### Cách 1: Chưa chọn mẫu sẵn (để agent đề xuất trước)
+> Giữ danh sách và cỡ chữ như ảnh. Khi nhấn một dòng, mở bảng chi tiết như video. Chỉ đổi màu theo dự án. Thử một màn hình trước khi nhân rộng.
 
-1. **Nói rõ sản phẩm và cảm giác muốn có:** ai dùng, họ cần làm gì đầu tiên, và kiểu cảm giác nào là "sai ý".
-2. **Để agent tự tìm tham khảo và đưa hai hoặc ba hướng khác hẳn nhau** (dùng nội dung thật hoặc mẫu gắn nhãn rõ). Bạn chỉ cần nhìn và chọn một lần trước khi dựng bản thật.
-3. **Xem các bản đã được [thử trực tiếp](#trước-khi-bạn-duyệt)** rồi chọn theo cảm giác và cách dùng.
-4. **Ưng rồi thì lưu phong cách vào `DESIGN.md`** của dự án, từ trang đã dựng xong. Các trang sau làm theo file đó.
+[Feature](../../skills/johnny-mode/playbooks/feature.md#screen-design) giữ hệ thống có sẵn hoặc mẫu đã chọn. Thiếu tài nguyên thì nêu rõ phần thay thế. Nếu sản phẩm mới chưa rõ phong cách, xem hai hoặc ba hướng khác nhau trong cùng một bản chuyển qua lại, rồi chọn. Khi đã giao agent tự chọn hoặc chỉ sửa nhỏ, agent có thể dựng ngay. Trước khi áp dụng cho nhiều màn hình, duyệt một màn hình và tương tác chính.
 
-### Cách 2: Đã chọn sẵn một mẫu
+## Tìm mẫu khi còn thiếu
 
-1. **Chọn một mẫu chính.** Mẫu khác chỉ góp đúng một điểm (như một hiệu ứng hoặc bảng giá), và nói rõ điểm nào. Trộn nhiều mẫu ngang nhau thì trang dễ rời rạc.
-2. **Bảo agent nói lại nó sẽ lấy gì từ mẫu:** màu, chữ, bố cục, và thứ người xem thấy đầu tiên. Bạn gật đầu rồi nó mới làm.
-3. **Xem bản đã được [thử trực tiếp](#trước-khi-bạn-duyệt)** rồi lưu lại vào `DESIGN.md` khi đã ưng.
-
-```text
-Làm trang chủ cho web học tiếng Anh, để người mới bấm vào học thử.
-Tôi chưa chọn mẫu sẵn: hãy tự tìm tham khảo phù hợp, đề xuất 2 đến 3 hướng khác hẳn nhau rồi chờ tôi chọn một hướng trước khi dựng bản thật.
-Xong nghĩa là trang mở được trên máy tính và điện thoại. Cho tôi xem ảnh cả hai.
-```
+Bạn có thể chọn bố cục ở [Inspo](https://github.com/Nutlope/inspo), xem phong cách ở [Refero](https://styles.refero.design/), tìm phông và bảng màu tại [DesignTaste](https://designtaste.wtf/fonts/). [Lucian](../skills/lucian-uxui.md) giúp tra một thành phần hoặc hiệu ứng cụ thể. Dùng [Impeccable](../skills/impeccable.md) để rà thứ bậc thông tin của màn hình đã dựng. Các công cụ này đều tùy chọn. Kiểm tra quyền dùng lại từng tài nguyên.
 
 ## Trước khi bạn duyệt
 
-Agent [thử việc chính trong trang đang chạy](checking-the-result.md) ở cả chiều rộng máy tính và điện thoại. Ví dụ, khi chạm vào một câu sai, phần nhận xét phải hiện ngay trong tầm nhìn. Agent thử cả bàn phím, nhập sai, sửa lần hai và đặt lại nếu có, rồi kiểm tra lỗi trình duyệt và tràn ngang.
-
-Bạn nhận ảnh hoặc bản chạy được, kèm phần chưa kiểm tra. Khi so sánh theo gu, agent ẩn tên công cụ, giữ bản gốc để chấm và ghi rõ bản nào đã sửa. Bạn chỉ cần chọn hướng hợp nhất hoặc nói các bản ngang nhau. Chọn một giao diện không đồng nghĩa với duyệt mọi công cụ đã dùng.
+Thử thao tác chính trên màn hình rộng và hẹp, cả bàn phím, nhập sai và sửa lần hai. So ảnh cùng dữ liệu, kích thước và trạng thái, chụp lặp để nhận diện nhiễu. Giữ nguyên ảnh gốc. Nếu yêu cầu khớp tuyệt đối, mọi chênh lệch chưa giải thích đều cần xử lý. Xem [cách đối chiếu](../../skills/johnny-mode/playbooks/feature.md#visual-parity).
 
 ## Hiệu ứng
 
-Mỗi hiệu ứng phải có việc để làm: báo kết quả, chỉ ra chỗ vừa đổi, hoặc tạo một điểm nhấn.
+Dùng chuyển động để chỉ ra điều vừa thay đổi. Hạn chế hiệu ứng khi người dùng cần tập trung. Trang giới thiệu có thể chọn một dấu hiệu nhận diện như màu hoặc kiểu chữ và lặp lại nhất quán.
 
-- **Trang chủ, trang giới thiệu:** một điểm nhấn là đủ.
-- **Màn hình cần tập trung**, như viết bài hay nhập liệu: giữ yên tĩnh.
+---
 
-## Khi web cần nổi bật thương hiệu
+Có thể làm theo ví dụ mà không cài skill. [Xem các skill đang thử nghiệm](../../README.md#skills). Tham khảo [chương 4 của Lauren Tan](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/docs/guide/04-design.md).
 
-Web bán hàng thì trả lời các câu này trước khi chốt phong cách:
-
-- Bán cho ai, và họ đang cần gì?
-- Bạn khác chỗ khác ở điểm nào?
-- Giọng văn thế nào: thân mật, sang trọng, hay thẳng thắn?
-- Đã có sẵn gì: logo, màu, ảnh sản phẩm thật?
-
-Rồi chọn **một** dấu ấn dễ nhớ, như một màu, một kiểu chữ hoặc một kiểu ảnh, và lặp lại ở mọi trang. Học cách sắp xếp của mẫu, đừng chép nguyên vẻ ngoài của một hãng: khách sẽ nhớ hãng đó, không nhớ bạn.
+[← Chương trước](understand.md) · [Mục lục](README.md) · [Chương sau →](build-and-clean.md)

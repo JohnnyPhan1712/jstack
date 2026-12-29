@@ -1,0 +1,6 @@
+# Set up and verify
+
+1. Identify host, OS, workspace, current account capabilities and project rules. Inventory native tools, available plugins, connectors, MCP, commands, skill sources and actual resolved versions. Distinguish repository, distribution and installed copy. Check both local and global search paths. Flag duplicates and stale versions. Preserve them until a change is approved.
+2. Check existing issue tracker, labels and dependencies, application verification, CI, tool permissions and budget. Offer setup-issues only if the project needs a tracker. For a growing app without checks, offer **create-verification-skill**. For a stale check offer **maintain-verification-skill**. Explain cost before extra runs.
+3. Prefer the smallest existing solution. Follow [tool gaps](skills.md#tool-gaps) for missing capabilities. Pick one installation method per host. Verify provenance, scope and side effects before authorized installation or sync. Open a fresh session afterwards.
+4. On each host separately, run a harmless request, confirm routing and a real read-only tool result. Verify a denied or held write stays held, pick up from a saved record and check supported background execution. Report live, static, unavailable or untested per capability and what blocks the first real task. Never infer support from shared folders.

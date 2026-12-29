@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -16,16 +17,22 @@ test('issue review uses exact reference lines and the latest commit per issue', 
   assert.equal(references('').size, 0);
 });
 
-test('catalog sync changes only the status of a promoted skill', () => {
-  const row = '<tr><td><a href="skills/setup-issues/SKILL.md"><code>setup-issues</code></a></td><td>Track work</td><td>Only you</td><td>trial</td><td>Original</td></tr>';
-  const other = row.replaceAll('setup-issues', 'other');
-  const heading = '<tr><th colspan="5" align="left">Planning</th></tr>';
-  const table = (...lines) => ['<tbody>', heading, ...lines, '</tbody>'].join('\r\n');
-  const locations = [['trusted', 'setup-issues']];
-  const result = syncCatalog(table(row, other), locations);
-  assert.equal(result, table(row.replaceAll('trial', 'trusted'), other));
-  assert.equal(syncCatalog(result, locations), result);
-  assert.throws(() => syncCatalog(row, locations.concat(locations)));
+test('catalog keeps topics and descriptions, repairs links and derives trials and unique sources', () => {
+  const table = ['<tr><th colspan="2" align="left">Planning</th></tr>',
+    '<tr><td><code>example</code></td><td>Track work</td></tr>', '<!-- derived -->', '<!-- /derived -->'].join('\r\n');
+  const skills = new Map(['example', 'johnny-mode'].map(name =>
+    [name, { name, status: 'trial', source: { repo: 'https://github.com/a/b' } }]));
+  const result = syncCatalog(table, skills);
+  assert.match(result, /Planning.*\r\n.*skills\/example\/SKILL.md.*docs\/skills\/example.md.*Track work/);
+  assert.match(result, /In trial.*example.*johnny-mode/);
+  assert.equal(result.split('https://github.com/a/b').length, 2);
+  assert.equal(syncCatalog(result, skills), result);
+  skills.get('example').status = 'trusted';
+  const one = syncCatalog(result, skills);
+  assert.doesNotMatch(one, /In trial.*example/);
+  skills.get('johnny-mode').status = 'trusted';
+  assert.match(syncCatalog(one, skills), /No skills in trial/);
+  assert.throws(() => syncCatalog('', skills), /derived/);
 });
 
 test('review reminders start on the six-month anniversary, including month ends', () => {
@@ -78,7 +85,7 @@ test('instruction audits reject incomplete runs and block cuts on leaks or lost 
 });
 
 const job = (task) => ({ task, date: '2024-12-25', evidence: 'run ' + task, passed: true, model: 'small', effort: 'low',
-  without: 'manual steps', withSkill: 'automated steps', verified: true, benefit: 'win', judge: 'agent' });
+  mode: 'live', matched: true, independent: true, without: 'manual steps', withSkill: 'automated steps', verified: true, benefit: 'win', judge: 'agent' });
 const common = {
   version: 'a'.repeat(64), kind: 'better', target: 'Find more confirmed bugs',
   jobs: [job('a'), job('b')], issues: [], scope: { passed: true, evidence: 'scope.md' },
@@ -94,17 +101,19 @@ for (const kind of ['better', 'easier']) test(kind + ' requires two or three ver
   assert.equal(check([...common.jobs, job('c')]), 'ready');
   for (const jobs of [[job('a')], [job('a'), job(' A ')], [tie, { ...tie, task: 'b' }],
     [...common.jobs, job('c'), job('d')]]) assert.notEqual(check(jobs), 'ready');
-  for (const patch of [{ verified: false }, { model: '' }, { effort: '' }, { without: '' },
+  for (const patch of [{ mode: 'simulation' }, { mode: 'static' }, { matched: false }, { independent: false }, { verified: false }, { model: '' }, { effort: '' }, { without: '' },
     { withSkill: '' }, { passed: false }, { benefit: 'loss' }, { evidence: '' }, { date: 'wrong' }])
     assert.notEqual(check([...common.jobs, { ...job('c'), ...patch }]), 'ready');
   assert.notEqual(state({ compatibility: {} }), 'ready');
 });
 
 test('personal comparisons wait for Johnny even when technical checks pass', () => {
-  const check = patch => state({ jobs: [job('a'), { ...job('b'), judge: 'johnny', ...patch }] });
+  const check = patch => state({ jobs: [job('a'), { ...job('b'), judge: 'johnny', blind: true, independent: true, matched: true, ...patch }] });
   assert.equal(check({ judge: undefined }), 'collecting');
   assert.equal(check({}), 'collecting');
   assert.equal(check({ johnnyVerdict: 'win' }), 'ready');
+  for (const flag of ['blind', 'independent', 'matched'])
+    assert.notEqual(check({ johnnyVerdict: 'win', [flag]: false }), 'ready');
   assert.equal(check({ johnnyVerdict: 'tie', benefit: 'tie' }), 'ready');
   assert.equal(check({ johnnyVerdict: 'tie' }), 'blocked');
   assert.equal(check({ johnnyVerdict: 'loss', benefit: 'loss' }), 'blocked');
@@ -164,7 +173,9 @@ test('direct approval from use is limited to the router and approved UI review v
     version: common.version, summary: 'Used and approved by the owner' };
   const errors = (patch, name = 'johnny-mode') =>
     approvalErrors({ ...receipt, ...patch }, common.version, name);
-  assert.deepEqual(errors({}), []);
+  assert.ok(errors({}).length);
+  const old = '7d6568cfffed5d1d50583165edf4b4a6a41edf982460b80ce4690ca3b93fb385';
+  assert.deepEqual(approvalErrors({ ...receipt, version: old }, old, 'johnny-mode'), []);
   assert.ok(errors({}, 'other').length);
   const version = 'dc87700427fa1b82a21be11d40971979f977c259dc3b1b73d5f84c89aaf2ed41';
   const ui = { ...receipt, version, kind: 'better' };
@@ -222,4 +233,71 @@ test('snapshot and revision CLI preserve evidence and detect a modified baseline
   assert.notEqual(improve().status, 0);
   fs.writeFileSync(path.join(trials, 'versions', hash, 'SKILL.md'), 'edited');
   assert.match(run('example').stdout, /blocked .*original snapshot changed/);
+});
+
+test('direct evidence needs observed behavior and a concrete benefit, without a second model run', () => {
+  for (const method of ['workflow', 'objective']) {
+    const jobs = common.jobs.map(j => ({ ...j, method, without: undefined, expected: 'unchanged total',
+      observed: 'total matched', gain: 'caught rounding before export', mode: 'live' }));
+    const check = patch => state({ jobs: jobs.map(j => ({ ...j, ...patch })) });
+    assert.equal(check({}), 'ready');
+    for (const bad of [{ expected: '' }, { observed: '' }, { gain: '' }, { mode: 'static' },
+      { judge: 'johnny' }, { verified: false }, { benefit: 'tie' }, { method: 'guess' }])
+      assert.notEqual(check(bad), 'ready');
+    assert.notEqual(check({ mode: 'simulation' }), 'ready');
+    assert.equal(state({ jobs: [jobs[0], { ...jobs[1], mode: 'simulation', benefit: 'tie' }] }), method === 'workflow' ? 'ready' : 'collecting');
+    assert.notEqual(state({ jobs, baseline: 'b'.repeat(64) }), 'ready');
+  }
+});
+
+test('detect broken helpers, resources and drift between otherwise valid guide and skill links', t => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const dest = fs.mkdtempSync(path.join(os.tmpdir(), 'jstack-links-'));
+  t.after(() => fs.rmSync(dest, { recursive: true }));
+  for (const name of ['docs', '.agents', 'skills', 'scripts', '.githooks', '.github', 'AGENTS.md', 'CONTRIBUTING.md', 'README.md', 'SCOPE.md', 'LICENSE'])
+    fs.cpSync(path.join(root, name), path.join(dest, name), { recursive: true });
+  const check = () => spawnSync(process.execPath, [path.join(root, 'scripts/check.mjs'), dest], { encoding: 'utf8' });
+  const control = check();
+  assert.equal(control.status, 0, control.stderr);
+  const dir = path.join(dest, 'skills', 'automate-me');
+  fs.appendFileSync(path.join(dir, 'SKILL.md'), '\nUse **ghost-skill**. Read `references/unknown.md` and [absent](gone.md).\n');
+  const meta = path.join(dir, 'source.json');
+  const src = JSON.parse(fs.readFileSync(meta, 'utf8'));
+  src.needs = [];
+  fs.writeFileSync(meta, JSON.stringify(src));
+  const replace = (name, from, to) => {
+    const file = path.join(dest, name);
+    const value = fs.readFileSync(file, 'utf8');
+    assert.ok(value.includes(from));
+    fs.writeFileSync(file, value.replace(from, to));
+  };
+  replace('docs/guide/README.md', '02 ·', '01 ·');
+  replace('docs/skills/johnny-mode.md', '/playbooks/feature.md)', '/playbooks/plan.md)');
+  replace('skills/johnny-mode/SKILL.md', '(playbooks/skills.md)', '(playbooks/plan.md)');
+  replace('docs/guide/principles.md', 'principle-laziness-protocol.md', 'principle-foundational-thinking.md');
+  const broken = check();
+  assert.equal(broken.status, 1);
+  for (const fragment of ['declare helper "recall"', 'missing bundled reference', 'broken link: gone.md', 'unknown helper "ghost-skill"',
+    'chapter sequence', 'playbook link: feature', 'playbook link: skills', 'principle link: principle-laziness-protocol'])
+    assert.ok(broken.stderr.includes(fragment), broken.stderr);
+});
+
+
+test('web totals exclude skipped and broken links', () => {
+  // Exercise the public command offline, including the no-gh path.
+  const mock = `const statuses = new Map();
+    globalThis.fetch = async url => {
+      if (!statuses.has(url)) statuses.set(url, [429, 404][statuses.size] ?? 200);
+      return { status: statuses.get(url) };
+    };`;
+  const script = fileURLToPath(new URL('./check.mjs', import.meta.url));
+  const result = spawnSync(process.execPath,
+    ['--import', 'data:text/javascript,' + encodeURIComponent(mock), script, '--links'],
+    { encoding: 'utf8', env: { ...process.env, PATH: '', Path: '' } });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /does not open \(404\)/);
+  assert.match(result.stdout, /site is limiting requests/);
+  const counts = result.stdout.match(/(\d+)\/(\d+) web links opened/);
+  assert.ok(counts, result.stdout);
+  assert.equal(Number(counts[2]) - Number(counts[1]), 2);
 });

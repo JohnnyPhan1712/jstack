@@ -1,0 +1,14 @@
+{
+  "status": "trial",
+  "repo": "https://github.com/JohnnyPhan1712/jstack",
+  "path": "skills/johnny-mode",
+  "commit": "65ff3a2d66469456c08d94ff0500202905f8c02e",
+  "copied_at": "2026-12-29",
+  "license": "MIT",
+  "needs": [],
+  "changes": [
+    "New jstack principle based on skills/johnny-mode/playbooks/skills.md#tool-gaps and Johnny’s preferences. Apply Johnny’s existing tool discovery workflow to a single blocked action.",
+    "Keep manual invocation across hosts."
+  ],
+  "reviewed_at": "2026-12-29"
+}

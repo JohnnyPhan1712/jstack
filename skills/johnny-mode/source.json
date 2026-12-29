@@ -1,14 +1,15 @@
 {
-  "status": "trusted",
+  "status": "trial",
   "repo": "https://github.com/cursor/plugins",
   "path": "pstack/skills/poteto-mode",
   "commit": "e8c120c934bfba4e95da2644a9fa573181c92bff",
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Optional skills: architect, codebase-design, course, create-verification-skill, docx, domain-modeling, grilling, how, impeccable, improve-codebase-architecture, ketchup, lucian-uxui, maintain-verification-skill, pptx, pr, recall, reframe, retro, skill-security, skill-stocktake, tdd, teach, to-questionnaire, why, writing-for-agents, xlsx",
+    "Optional skills: architect, codebase-design, course, create-verification-skill, docx, domain-modeling, grilling, how, impeccable, improve-codebase-architecture, ketchup, lucian-uxui, maintain-verification-skill, pptx, pr, recall, reframe, retro, skill-security, skill-stocktake, tdd, teach, to-questionnaire, why, writing-for-agents, xlsx, pdf, latex-fmt, latex-rescue",
     "Optional, outside jstack: agent-reach",
-    "Optional MCP servers, outside jstack: inspo (InspoMCP), designtaste (DesignTaste MCP)"
+    "Optional MCP servers, outside jstack: inspo (InspoMCP), designtaste (DesignTaste MCP)",
+    "Optional skills: principle-laziness-protocol, principle-foundational-thinking, principle-redesign-from-first-principles, principle-attack-the-premise, principle-subtract-before-you-add, principle-minimize-reader-load, principle-outcome-oriented-execution, principle-experience-first, principle-exhaust-the-design-space, principle-build-the-lever, principle-model-the-domain, principle-boundary-discipline, principle-type-system-discipline, principle-make-operations-idempotent, principle-migrate-callers-then-delete-legacy-apis, principle-separate-before-serializing-shared-state, principle-prove-it-works, principle-fix-root-causes, principle-sequence-verifiable-units, principle-test-behavior-not-implementation, principle-explain-the-number, principle-guard-the-context-window, principle-never-block-on-the-human, principle-encode-lessons-in-structure, principle-source-transparency, principle-restore-context, principle-reuse-existing-tools, principle-quality-first"
   ],
   "changes": [
     "Rebased five links to the same intake and approval sections after flattening skills/. All other instructions match the tested version aa545371a4cac5332596087bcc2df585cd4fccf930856014bd694b86084d582d.",
@@ -34,15 +35,15 @@
     "Track contributions and offer independent review across projects on every invocation.",
     "Resolve unfinished work from current changes and bounded local edit history before offering review.",
     "Commit each checked, independent change locally by default across Git projects. Credit contributing agents and require approval for each push.",
-    "Reuse available tools, investigate missing capabilities, recommend installation scope and verify the blocked step after approval."
+    "Reuse available tools, investigate missing capabilities, recommend installation scope and verify the blocked step after approval.",
+    "Separate run grants and tracker writes, offer reciprocal review, recover confusing replies, compose routes and verify delegated tasks. Adapt the additional pstack routes from cursor/plugins at 515153c48278e228906827ef27ff4b20584603b8.",
+    "Add setup, continuous work and verified PR handoffs. Preserve explicit holds and stop before any ungranted side effect.",
+    "Verify delivery on the relevant surface. Use a single owner for each evaluation, investigation, design and refactoring path.",
+    "Route 24 pstack principles and four personal principles through a trigger index with a missing-helper fallback.",
+    "Constrain check and threads-only to observation following a review of PR mode permissions.",
+    "Use pdf for applicable document tasks with a fallback.",
+    "Separate TeX formatting, build diagnosis and final PDF inspection.",
+    "Resolve helpers from the active host and check for stale or duplicate copies."
   ],
-  "reviewed_at": "2026-12-29",
-  "trust": {
-    "version": "23813c64460109159dda29149b8a9253c23b0c85fe74d30cc7c48e4a02b1fcf1",
-    "kind": "better",
-    "jobs": 3,
-    "outcome": "improved",
-    "approved_at": "2026-12-29",
-    "summary": "Three paired simulations added explicit preview compatibility and access checks, selected CC Switch for recurring offline OCR and preserved repo-only setup and the no-send constraint. Host checks were static."
-  }
+  "reviewed_at": "2026-12-29"
 }

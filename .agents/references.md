@@ -37,7 +37,44 @@ Used in [entry comparisons](managing-skills.md#entry-comparison):
   - One command that picks a playbook and does the work → [johnny-mode](../skills/johnny-mode/SKILL.md)
   - Compare with and without a skill, one odd session is not a rule → [managing-skills.md](managing-skills.md)
 - **Skipped:** the whole pack ([ADR 0001](adr/0001-single-skills-not-packs.md)), parts tied to Cursor, model choice
-- **Not read:** most skills, and most of the [24 principles](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md) beyond their summaries
+- [24 principles](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/docs/guide/08-principles.md) → [trigger index](../skills/johnny-mode/principles.md) alongside four personal rules.
+
+### Reviewing the adaptation (2026-12-29)
+
+The [decision index](https://github.com/JohnnyPhan1712/jstack/issues/65) tracks the original choices. The [delegated decisions](https://github.com/JohnnyPhan1712/jstack/issues/68) record the agent's choices and when to revisit them. Neither grants permission to publish.
+
+Trace a [user example](../docs/guide/recipes.md) to its chapter, the [router](../skills/johnny-mode/SKILL.md#playbooks), its playbook and the helper's source.json. Check the observable result and the point at which work must stop. For example, [saving 50.000](../docs/guide/build-and-clean.md) requires [reproducing the error](../skills/johnny-mode/playbooks/bug-fix.md), using [TDD](../skills/tdd/source.json) where practical and reading the persisted amount. A passing display check alone misses the [known failure](rejected.md).
+
+The [repository checker](../scripts/check.mjs) compares indexes and invocation flags. Use [workflow and artifact evidence](managing-skills.md#entry-comparison) for actual behavior. A valid index does not prove a host loaded the expected copy.
+
+### Setup, continuous work and PR handoffs
+
+- [Lauren’s autonomous-run](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/autonomous-run.md) → [autonomous-run](../skills/johnny-mode/playbooks/autonomous-run.md)
+- [Lauren’s pause-safely](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/pause-safely.md) → [pause-safely](../skills/johnny-mode/playbooks/pause-safely.md)
+- [Lauren’s session-pickup](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/session-pickup.md) → [pick-up](../skills/johnny-mode/playbooks/pick-up.md)
+- [Lauren’s autopilot-stack](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/autopilot-stack.md) → [autopilot-stack](../skills/johnny-mode/playbooks/autopilot-stack.md)
+- [Lauren’s autopilot-full](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/autopilot-full.md) → [autopilot-full](../skills/johnny-mode/playbooks/autopilot-full.md)
+- [Lauren’s opening-a-pr](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/opening-a-pr.md) → [opening-a-pr](../skills/johnny-mode/playbooks/opening-a-pr.md)
+- [Lauren’s babysit](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/babysit.md) → [babysit](../skills/johnny-mode/playbooks/babysit.md)
+- [Lauren’s shipping](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/shipping.md) → [shipping](../skills/johnny-mode/playbooks/shipping.md)
+- [Lauren’s worktree-cleanup](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md) → [git](../skills/johnny-mode/playbooks/git.md)
+
+
+### Implementation and verification
+
+- [Lauren’s multi-phase-plan](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md) → [plan](../skills/johnny-mode/playbooks/plan.md)
+- [Lauren’s investigation](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/investigation.md) → [investigate](../skills/johnny-mode/playbooks/investigate.md)
+- [Lauren’s runtime-forensics](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/runtime-forensics.md) → [investigate](../skills/johnny-mode/playbooks/investigate.md)
+- [Lauren’s trace-forensics](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/trace-forensics.md) → [investigate](../skills/johnny-mode/playbooks/investigate.md)
+- [Lauren’s feature](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/feature.md) → [feature](../skills/johnny-mode/playbooks/feature.md)
+- [Lauren’s prototype](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/prototype.md) → [prototype](../skills/johnny-mode/playbooks/prototype.md)
+- [Lauren’s visual-parity](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/visual-parity.md) → [feature](../skills/johnny-mode/playbooks/feature.md)
+- [Lauren’s bug-fix](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/bug-fix.md) → [bug-fix](../skills/johnny-mode/playbooks/bug-fix.md)
+- [Lauren’s perf-issue](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/perf-issue.md) → [bug-fix](../skills/johnny-mode/playbooks/bug-fix.md)
+- [Lauren’s refactoring](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/refactoring.md) → [refactoring](../skills/johnny-mode/playbooks/refactoring.md)
+- [Lauren’s hillclimb](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/hillclimb.md) → [data](../skills/johnny-mode/playbooks/data.md)
+- [Lauren’s authoring-a-skill](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md) → [skills](../skills/johnny-mode/playbooks/skills.md)
+- [Lauren’s eval](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/eval.md) → [skills](../skills/johnny-mode/playbooks/skills.md)
 
 ## Matt Pocock: skills
 
@@ -51,7 +88,7 @@ Used in [entry comparisons](managing-skills.md#entry-comparison):
   - An automatic check of every change → [check.yml](../.github/workflows/check.yml)
   - Short commit titles that start with the area → [git.md](git.md)
   - Issue forms, with blank issues turned off → [CONTRIBUTING.md](../CONTRIBUTING.md)
-  - Open work as issues, five state labels, and sorting and closing them automatically → [issues.md](issues.md)
+  - Open work as issues, five state labels, and automatic triage with manual closure → [issues.md](issues.md)
   - Let the agent interview you → [asking-an-agent.md](../docs/guide/asking-an-agent.md)
 - **Not used yet:** [`ask-matt`](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md), one skill that points to the others; [`release.yml`](https://github.com/mattpocock/skills/blob/main/.github/workflows/release.yml)
 - **Skipped:** Discussions, a second place to watch while few people write here; a shared [glossary](https://github.com/mattpocock/skills/blob/main/GLOSSARY.md), because jstack has few terms of its own

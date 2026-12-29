@@ -57,7 +57,10 @@ export function approvalErrors(trust, version, name) {
   const errors = [];
   if (trust.version !== version) errors.push('skill changed since approval, retest in trial');
   if (!date(trust.approved_at)) errors.push('missing Johnny approval date');
-  const ownerApproved = (name === 'johnny-mode' && trust.kind === 'easier') ||
+  const ownerApproved = (name === 'johnny-mode' && trust.kind === 'easier' && [
+    '7d6568cfffed5d1d50583165edf4b4a6a41edf982460b80ce4690ca3b93fb385',
+    '0621f0f30609aea5a6a17573efc6b5567d76dc1a9b9e42079af17c219786ece3',
+  ].includes(version)) ||
     (name === 'impeccable' && trust.kind === 'better' &&
       version === 'dc87700427fa1b82a21be11d40971979f977c259dc3b1b73d5f84c89aaf2ed41');
   const personal = ownerApproved &&
@@ -71,7 +74,7 @@ export function approvalErrors(trust, version, name) {
 export function assess(record, version, deps, hasEvidence = text) {
   if (!record) return { state: 'unstarted', missing: deps };
   if (record.comparison || (Array.isArray(record.jobs) && record.jobs.some(j => Object.hasOwn(j ?? {}, 'real'))))
-    return { state: 'blocked', missing: ['legacy evidence, archive before paired testing'] };
+    return { state: 'blocked', missing: ['legacy evidence, archive before testing'] };
   if (record.version !== version) return { state: 'blocked', missing: ['changed version, retest'] };
   if (!Object.hasOwn(kinds, record.kind) || !Array.isArray(record.jobs) || !Array.isArray(record.issues))
     return { state: 'blocked', missing: ['invalid record'] };
@@ -85,6 +88,8 @@ export function assess(record, version, deps, hasEvidence = text) {
   for (const j of jobs) {
     if (!['agent', 'johnny'].includes(j?.judge)) missing.push('choose a judge for ' + (j?.task || 'comparison'));
     else if (j.judge === 'johnny' && j.passed !== false) {
+      if (![j.blind, j.independent, j.matched].every(v => v === true))
+        missing.push('verify blind, independent, matched conditions: ' + j.task);
       if (!['win', 'tie', 'loss'].includes(j.johnnyVerdict)) missing.push('waiting for Johnny: ' + j.task);
       else if (j.johnnyVerdict !== j.benefit) blockers.push('verdict mismatch: ' + j.task);
     }
@@ -97,13 +102,22 @@ export function assess(record, version, deps, hasEvidence = text) {
         missing.push('show improvement on original failure');
     }
   }
+  function conditions(j) {
+    const method = j.method ?? 'pair';
+    if (method === 'pair') return j.mode === 'live' && j.matched === true &&
+      j.independent === true && text(updating ? j.before : j.without);
+    if (!['workflow', 'objective'].includes(method) || j.judge !== 'agent') return false;
+    if (j.mode !== 'live' && !(method === 'workflow' && j.mode === 'simulation')) return false;
+    return text(j.expected) && text(j.observed) && (!updating || text(j.before)) &&
+      (j.benefit !== 'win' || (j.mode === 'live' && text(j.gain)));
+  }
   const good = jobs.filter(j => passed(j) && date(j.date) && text(j.task) &&
-    text(j.model) && text(j.effort) && text(updating ? j.before : j.without) && text(j.withSkill) &&
+    text(j.model) && text(j.effort) && conditions(j) && text(j.withSkill) &&
     j.verified === true && ['win', 'tie'].includes(j.benefit));
   const count = new Set(good.map(j => j.task.trim().toLowerCase())).size;
   if (!text(record.target)) missing.push('goal and pass criteria');
   if (!validCount(jobs.length) || count !== jobs.length)
-    missing.push(count + ' distinct passing comparisons, need ' + (updating ? '3' : '2 or 3') + ' and all cases complete');
+    missing.push(count + ' distinct passing cases, need ' + (updating ? '3' : '2 or 3') + ' and all cases complete');
   if (!good.some(j => j.benefit === 'win')) missing.push('demonstrated benefit');
   if (jobs.some(j => j?.passed === false || j?.benefit === 'loss')) blockers.push('failed task or regression');
   if (!passed(record.scope)) missing.push('scope check');
@@ -217,7 +231,7 @@ function main(args) {
     const result = assess(record, version, problems, localEvidence);
     counts[result.state] = (counts[result.state] ?? 0) + 1;
     if (record || args.length) console.log(n + ' | ' + result.state + ' | ' +
-      (result.missing.join(', ') || (record ? result.count + ' comparisons, verify evidence before promotion' : 'no record')));
+      (result.missing.join(', ') || (record ? result.count + ' cases, verify evidence before promotion' : 'no record')));
   }
   console.log(Object.entries(counts).map(([k, v]) => k + ': ' + v).join(', '));
 }
