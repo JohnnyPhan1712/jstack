@@ -221,7 +221,31 @@ for (const f of allText) {
 // --- Docs ---
 const guide = md.filter((f) => rel(f).startsWith('docs/guide/') && path.basename(f) !== 'README.md');
 const guideIndex = read(at('docs/guide/README.md'));
-for (const f of guide) if (!guideIndex.includes(`(${path.basename(f)})`)) fail('docs/guide/README.md', `does not list ${path.basename(f)}`);
+const chapters = [...guideIndex.matchAll(/^- \[(\d\d) · (.+?)\]\(([^)]+\.md)\)$/gm)];
+const guideFiles = new Set(guide.map(f => path.basename(f)));
+if (chapters.length !== 10 || guide.length !== 10 ||
+    chapters.some(([, num, name, file], i) => Number(num) !== i + 1 || !guideFiles.delete(file) ||
+      read(at('docs/guide', file)).split('\n')[0] !== '# ' + num + ' · ' + name))
+  fail('docs/guide/README.md', 'check chapter sequence, names and files for chapters 01–10');
+
+// Valid links can still point to the wrong chapter, playbook or principle.
+function checkIndex(file, pattern, names, kind) {
+  if (!fs.existsSync(at(file))) return fail(file, 'missing ' + kind + ' index');
+  const source = read(at(file));
+  const entries = [...source.matchAll(pattern)].map(m => m[1]);
+  if (kind === 'playbook' && source.includes('(playbooks/git.md)')) entries.push('git');
+  if (kind === 'playbook' && source.includes('(../../skills/johnny-mode/playbooks/git.md)')) entries.push('git');
+  for (const name of new Set([...names, ...entries]))
+    if (!names.includes(name) || entries.filter(entry => entry === name).length !== 1)
+      fail(file, 'check ' + kind + ' link: ' + name);
+}
+const books = list(at('skills', MAIN, 'playbooks')).filter(f => f.name.endsWith('.md')).map(f => f.name.slice(0, -3));
+const leaves = [...skills.keys()].filter(n => n.startsWith('principle-'));
+checkIndex('skills/johnny-mode/SKILL.md', /^\|.*\]\(playbooks\/([\w-]+)\.md\)/gm, books, 'playbook');
+checkIndex('docs/skills/johnny-mode.md', /^\|.*\]\(\.\.\/\.\.\/skills\/johnny-mode\/playbooks\/([\w-]+)\.md\)/gm, books, 'playbook');
+checkIndex('skills/johnny-mode/principles.md', /\]\(\.\.\/(principle-[\w-]+)\/SKILL\.md\)/g, leaves, 'principle');
+checkIndex('docs/guide/principles.md', /\]\(\.\.\/skills\/(principle-[\w-]+)\.md\)/g, leaves, 'principle');
+
 for (const f of md.filter(f => rel(f).startsWith('docs/guide/'))) {
   for (const [, name] of read(f).matchAll(/\]\(\.\.\/skills\/([\w-]+)\.md/g)) {
     if (skills.get(name)?.status === 'trial' && !read(f).includes('(../../README.md#skills)'))

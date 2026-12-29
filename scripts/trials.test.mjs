@@ -250,7 +250,7 @@ test('direct evidence needs observed behavior and a concrete benefit, without a 
   }
 });
 
-test('the checker detects missing resources and helpers in imported instructions', t => {
+test('detect broken helpers, resources and drift between otherwise valid guide and skill links', t => {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const dest = fs.mkdtempSync(path.join(os.tmpdir(), 'jstack-links-'));
   t.after(() => fs.rmSync(dest, { recursive: true }));
@@ -265,8 +265,19 @@ test('the checker detects missing resources and helpers in imported instructions
   const src = JSON.parse(fs.readFileSync(meta, 'utf8'));
   src.needs = [];
   fs.writeFileSync(meta, JSON.stringify(src));
+  const replace = (name, from, to) => {
+    const file = path.join(dest, name);
+    const value = fs.readFileSync(file, 'utf8');
+    assert.ok(value.includes(from));
+    fs.writeFileSync(file, value.replace(from, to));
+  };
+  replace('docs/guide/README.md', '02 ·', '01 ·');
+  replace('docs/skills/johnny-mode.md', '/playbooks/feature.md)', '/playbooks/plan.md)');
+  replace('skills/johnny-mode/SKILL.md', '(playbooks/skills.md)', '(playbooks/plan.md)');
+  replace('docs/guide/principles.md', 'principle-laziness-protocol.md', 'principle-foundational-thinking.md');
   const broken = check();
   assert.equal(broken.status, 1);
-  for (const fragment of ['declare helper "recall"', 'missing bundled reference', 'broken link: gone.md', 'unknown helper "ghost-skill"'])
+  for (const fragment of ['declare helper "recall"', 'missing bundled reference', 'broken link: gone.md', 'unknown helper "ghost-skill"',
+    'chapter sequence', 'playbook link: feature', 'playbook link: skills', 'principle link: principle-laziness-protocol'])
     assert.ok(broken.stderr.includes(fragment), broken.stderr);
 });
