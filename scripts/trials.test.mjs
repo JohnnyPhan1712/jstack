@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -84,7 +85,7 @@ test('instruction audits reject incomplete runs and block cuts on leaks or lost 
 });
 
 const job = (task) => ({ task, date: '2024-12-25', evidence: 'run ' + task, passed: true, model: 'small', effort: 'low',
-  without: 'manual steps', withSkill: 'automated steps', verified: true, benefit: 'win', judge: 'agent' });
+  mode: 'live', matched: true, independent: true, without: 'manual steps', withSkill: 'automated steps', verified: true, benefit: 'win', judge: 'agent' });
 const common = {
   version: 'a'.repeat(64), kind: 'better', target: 'Find more confirmed bugs',
   jobs: [job('a'), job('b')], issues: [], scope: { passed: true, evidence: 'scope.md' },
@@ -100,7 +101,7 @@ for (const kind of ['better', 'easier']) test(kind + ' requires two or three ver
   assert.equal(check([...common.jobs, job('c')]), 'ready');
   for (const jobs of [[job('a')], [job('a'), job(' A ')], [tie, { ...tie, task: 'b' }],
     [...common.jobs, job('c'), job('d')]]) assert.notEqual(check(jobs), 'ready');
-  for (const patch of [{ verified: false }, { model: '' }, { effort: '' }, { without: '' },
+  for (const patch of [{ mode: 'simulation' }, { mode: 'static' }, { matched: false }, { independent: false }, { verified: false }, { model: '' }, { effort: '' }, { without: '' },
     { withSkill: '' }, { passed: false }, { benefit: 'loss' }, { evidence: '' }, { date: 'wrong' }])
     assert.notEqual(check([...common.jobs, { ...job('c'), ...patch }]), 'ready');
   assert.notEqual(state({ compatibility: {} }), 'ready');
@@ -172,7 +173,9 @@ test('direct approval from use is limited to the router and approved UI review v
     version: common.version, summary: 'Used and approved by the owner' };
   const errors = (patch, name = 'johnny-mode') =>
     approvalErrors({ ...receipt, ...patch }, common.version, name);
-  assert.deepEqual(errors({}), []);
+  assert.ok(errors({}).length);
+  const old = '7d6568cfffed5d1d50583165edf4b4a6a41edf982460b80ce4690ca3b93fb385';
+  assert.deepEqual(approvalErrors({ ...receipt, version: old }, old, 'johnny-mode'), []);
   assert.ok(errors({}, 'other').length);
   const version = 'dc87700427fa1b82a21be11d40971979f977c259dc3b1b73d5f84c89aaf2ed41';
   const ui = { ...receipt, version, kind: 'better' };
@@ -245,4 +248,25 @@ test('direct evidence needs observed behavior and a concrete benefit, without a 
     assert.equal(state({ jobs: [jobs[0], { ...jobs[1], mode: 'simulation', benefit: 'tie' }] }), method === 'workflow' ? 'ready' : 'collecting');
     assert.notEqual(state({ jobs, baseline: 'b'.repeat(64) }), 'ready');
   }
+});
+
+test('the checker detects missing resources and helpers in imported instructions', t => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const dest = fs.mkdtempSync(path.join(os.tmpdir(), 'jstack-links-'));
+  t.after(() => fs.rmSync(dest, { recursive: true }));
+  for (const name of ['docs', '.agents', 'skills', 'scripts', '.githooks', '.github', 'AGENTS.md', 'CONTRIBUTING.md', 'README.md', 'SCOPE.md', 'LICENSE'])
+    fs.cpSync(path.join(root, name), path.join(dest, name), { recursive: true });
+  const check = () => spawnSync(process.execPath, [path.join(root, 'scripts/check.mjs'), dest], { encoding: 'utf8' });
+  const control = check();
+  assert.equal(control.status, 0, control.stderr);
+  const dir = path.join(dest, 'skills', 'automate-me');
+  fs.appendFileSync(path.join(dir, 'SKILL.md'), '\nUse **ghost-skill**. Read `references/unknown.md` and [absent](gone.md).\n');
+  const meta = path.join(dir, 'source.json');
+  const src = JSON.parse(fs.readFileSync(meta, 'utf8'));
+  src.needs = [];
+  fs.writeFileSync(meta, JSON.stringify(src));
+  const broken = check();
+  assert.equal(broken.status, 1);
+  for (const fragment of ['declare helper "recall"', 'missing bundled reference', 'broken link: gone.md', 'unknown helper "ghost-skill"'])
+    assert.ok(broken.stderr.includes(fragment), broken.stderr);
 });

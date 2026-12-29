@@ -57,7 +57,10 @@ export function approvalErrors(trust, version, name) {
   const errors = [];
   if (trust.version !== version) errors.push('skill changed since approval, retest in trial');
   if (!date(trust.approved_at)) errors.push('missing Johnny approval date');
-  const ownerApproved = (name === 'johnny-mode' && trust.kind === 'easier') ||
+  const ownerApproved = (name === 'johnny-mode' && trust.kind === 'easier' && [
+    '7d6568cfffed5d1d50583165edf4b4a6a41edf982460b80ce4690ca3b93fb385',
+    '0621f0f30609aea5a6a17573efc6b5567d76dc1a9b9e42079af17c219786ece3',
+  ].includes(version)) ||
     (name === 'impeccable' && trust.kind === 'better' &&
       version === 'dc87700427fa1b82a21be11d40971979f977c259dc3b1b73d5f84c89aaf2ed41');
   const personal = ownerApproved &&
@@ -101,7 +104,8 @@ export function assess(record, version, deps, hasEvidence = text) {
   }
   function conditions(j) {
     const method = j.method ?? 'pair';
-    if (method === 'pair') return text(updating ? j.before : j.without);
+    if (method === 'pair') return j.mode === 'live' && j.matched === true &&
+      j.independent === true && text(updating ? j.before : j.without);
     if (!['workflow', 'objective'].includes(method) || j.judge !== 'agent') return false;
     if (j.mode !== 'live' && !(method === 'workflow' && j.mode === 'simulation')) return false;
     return text(j.expected) && text(j.observed) && (!updating || text(j.before)) &&

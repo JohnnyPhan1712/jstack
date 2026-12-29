@@ -85,7 +85,7 @@ Before the run, specify the benefit, two or three distinct [realistic tasks](htt
 For each job keep `date`, `task`, `model`, `effort`, `judge` (agent or johnny), `withSkill`, `verified`, `passed`, `benefit` (win, tie or loss) and `evidence` (nonempty file under `scratch/trials/`, relative to it). Record unresolved risks in `issues`. Every revision includes `before` from the snapshot.
 
 - `method: workflow` or `objective` needs `expected`, `observed`, `mode: live` and a concrete `gain` for a win. A workflow `simulation` may support a tie or reveal failure. Static review never counts as a run.
-- `method: pair` (legacy default) needs `without` at entry. For judge `johnny` also verify and set `blind`, `independent` and `matched` true and `johnnyVerdict` to the same result as `benefit` from the skill's perspective. Leave undecided verdicts unset.
+- `method: pair` (legacy default) needs `without` at entry, `mode: live`, `independent` and `matched` true. For judge `johnny` also verify and set `blind` true and `johnnyVerdict` to the same result as `benefit` from the skill's perspective. Leave undecided verdicts unset.
 
 Reuse those runs to check documented scope (`scope`) and the candidate in isolation with only trusted helpers (`group`). For each set `passed` and `evidence`. Required helpers must be trusted. Check fallbacks for missing optional helpers. Record `live` or `static` under `compatibility` for every agent in [scope](../SCOPE.md) and report limits.
 

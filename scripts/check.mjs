@@ -61,6 +61,20 @@ for (const s of skills.values()) {
     const other = skills.get(n);
     if (!other) fail(rel(s.dir), `needs the skill "${n}", which is not in jstack`);
   }
+  if (s.name !== MAIN) {
+    const body = read(path.join(s.dir, 'SKILL.md')).replace(/```[\s\S]*?```/g, '');
+    const declared = skillNames(s.source.needs);
+    // Only action references imply use. A design system already in the project is context.
+    for (const [, name] of body.matchAll(/\b(?:use|read|consult|invoke|run|in|of|via|with help from|through|and) \*\*([a-z][a-z0-9-]*)\*\*/gi)) {
+      if (skills.has(name) && name !== s.name && !declared.includes(name))
+        fail(rel(s.dir), `declare helper "${name}" in source.json`);
+    }
+    for (const [, name] of body.matchAll(/\b(?:use|invoke|run|and) \*\*([a-z]+-[a-z-]+)\*\*/gi))
+      if (!skills.has(name)) fail(rel(s.dir), `unknown helper "${name}"`);
+    for (const [, ref] of body.matchAll(/`((?:references|assets|scripts)\/[\w./-]+)`/g))
+      if (ref.split('/').includes('..') || !fs.existsSync(path.join(s.dir, ref)))
+        fail(rel(s.dir), 'missing bundled reference: ' + ref);
+  }
   // Slipped through twice while adapting skills by hand.
   if (s.source?.repo === 'https://github.com/cursor/plugins')
     for (const f of walk(s.dir).filter((f) => f.endsWith('.md')))
