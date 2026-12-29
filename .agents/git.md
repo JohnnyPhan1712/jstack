@@ -9,7 +9,7 @@ Before work, [match the task to open issues](issues.md#matching-work-to-issues).
 - **Commit each finished piece on this computer without asking**, unless Johnny said to wait. A commit is easy to undo; a pile of unsaved work is not.
 - **One purpose per commit.** Split pieces that can pass checks and be reverted independently. Keep a skill with its required page, README row and routing. Separate adoption, improvements and later promotion when each step stands alone. Keep unrelated skills in separate commits.
 - **Look at `git status` first, and stage files by name.** Another agent may be working in the same folder. Leave its files alone.
-- **Title: `area: what changed`**, in English, such as `retro: name where its helper skill lives`. The area is a skill, `docs`, `rules`, `scripts`, or `github`. Add a short body when the reason is not obvious. The shape comes from [Matt Pocock's history](https://github.com/mattpocock/skills/commits/main/).
+- **Title: `area: what changed`**, in English, such as `retro: name where its helper skill lives`. The area is a skill, `docs`, `rules`, `scripts`, or `github`. Add a short body when the reason is not obvious. See [Matt Pocock’s example](https://github.com/mattpocock/skills/commit/a4351dd7ce7ab86cc94a183efb05abaccbae2470).
 - **Never skip the commit check** with `--no-verify`. Fix what it reports.
 - **Use a GitHub noreply address** for commits here. Check with `git config user.email`.
 
