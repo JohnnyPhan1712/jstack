@@ -12,7 +12,7 @@ If there is no goal, ask for one in a single sentence and show three examples fr
 
 For jstack skills, check the resolved path before use. Prefer trusted copies, including helpers. Use a trial copy when the user names it or no trusted skill covers the step, and say it is still in trial. Check the loaded version against the intended revision. Report missing helpers and follow their local fallback or perform the step directly.
 
-Other skills are in the skills folder of the agent you run in: `~/.claude/skills/<name>/SKILL.md` for Claude Code, `~/.gemini/config/skills/<name>/SKILL.md` for Antigravity, `~/.agents/skills/<name>/SKILL.md` for ChatGPT and Codex. Honor invocation flags. For an applicable manual helper, read its file as guidance under this request. Reserve direct-use skills for the user.
+Resolve named helpers through the active host's skill list and project instructions first. Check the selected SKILL.md, including linked directories and project overrides. Possible roots include `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills` and `~/.gemini/config/skills`. Do not infer what another app can load. Prefer the requested revision when multiple copies exist. State which copy you used and any gaps. Honor invocation flags. For an applicable manual helper, read its file as guidance under this request. Reserve direct-use skills for the user.
 
 ## Start
 

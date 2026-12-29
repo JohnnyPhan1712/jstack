@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Recall
 
-Other skills named here are in the skills folder of the agent you run in: `~/.claude/skills/<name>/SKILL.md` for Claude Code, `~/.gemini/config/skills/<name>/SKILL.md` for Antigravity, `~/.agents/skills/<name>/SKILL.md` for ChatGPT and Codex. Read that file and follow it.
+Resolve named helpers through the active host's skill list and project instructions first. Check the selected SKILL.md, including linked directories and project overrides. Possible roots include `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills` and `~/.gemini/config/skills`. Do not infer what another app can load. Prefer the requested revision when multiple copies exist. State which copy you used and any gaps.
 
 **Before you start or resume work, you rebuild the user's recent working context and hand back a tight capsule of where things stand now and what to do next.**
 

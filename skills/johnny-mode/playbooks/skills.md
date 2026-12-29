@@ -9,6 +9,8 @@
 
 ## Skill management
 
+The repository links below apply when working in a jstack checkout. For a standalone installation use the target project’s rules and the checks below. If a decision needs unavailable jstack records, leave it open and identify the missing evidence.
+
 **Read a candidate:** When the built-in reader cannot get a public source, follow [source lookup](investigate.md#source-lookup). Keep the review incomplete until you can inspect the required files.
 
 **Find one:** Search the catalog first, then inspect the strongest external candidates and their required files. Compare them with existing skills, `SCOPE.md`, and `rejected.md` before proposing one.

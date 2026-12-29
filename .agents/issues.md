@@ -44,6 +44,10 @@ Every open issue has one state label. It says who acts next.
 
 A new issue without one gets `needs-triage` [by itself](../.github/workflows/triage-label.yml).
 
+### Progress labels
+
+Keep these separate from the one state label. Use `status:local` for work on an unpublished branch, `status:trial` for a skill awaiting evidence and `status:deferred` for a hold. Recheck the state and progress labels when the branch lands, evidence changes or the hold ends. A label grants no permission.
+
 ### Source labels
 
 This convention applies only to jstack. Keep it out of shared skills and project templates.

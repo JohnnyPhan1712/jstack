@@ -47,11 +47,11 @@ Khi tra cứu hoặc xem xét một skill, agent đọc nguồn công khai bằn
 
 Khi thiết kế, agent ưu tiên mẫu bạn đã chọn. Nếu thiếu mẫu, agent có thể [tra bố cục bằng InspoMCP hoặc tìm phông chữ và bảng màu bằng DesignTaste](../../skills/johnny-mode/playbooks/feature.md#screen-design).
 
-Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jstack. Antigravity đối chiếu sản phẩm với mẫu đã duyệt nếu có, tự sửa và kiểm tra lại. Khi [thử thay đổi cho Antigravity](../../skills/johnny-mode/playbooks/skills.md), agent so hai lượt có và không có hướng dẫn trên cùng đề, rồi báo phần nào đã đạt mức của mẫu.
+Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jstack. Antigravity đối chiếu sản phẩm với mẫu đã duyệt nếu có, tự sửa và kiểm tra lại. Khi [thử thay đổi cho Antigravity](../../skills/johnny-mode/playbooks/skills.md), agent chuyển mẫu thành các bước kiểm tra và báo phần nào đã kiểm chứng trực tiếp. Chỉ so hai lượt độc lập khi cần phân biệt tác dụng của hướng dẫn.
 
 ### Lưu công việc bằng Git
 
-Trong mọi dự án dùng Git, [Johnny Mode](../../skills/johnny-mode/SKILL.md#cross-agent-review) tự chia việc theo mục đích. Mỗi phần đã kiểm tra đạt và có thể hoàn tác riêng sẽ được commit trên máy mà không cần hỏi bạn, trừ khi bạn hoặc dự án có quy định khác. Mỗi commit ghi tên từng agent tham gia, ví dụ `Agent: Codex`.
+Trong mọi dự án dùng Git, [quy trình Git của Johnny Mode](../../skills/johnny-mode/playbooks/git.md) tự chia việc theo mục đích. Mỗi phần đã kiểm tra đạt và có thể hoàn tác riêng sẽ được commit trên máy mà không cần hỏi bạn, trừ khi bạn hoặc dự án có quy định khác. Mỗi commit ghi tên từng agent tham gia, ví dụ `Agent: Codex`.
 
 Agent báo mã commit, ai làm và phần còn lại. Nếu không tách được thay đổi của mình khỏi việc khác, agent để nguyên phần đó và báo lý do. [Mỗi lần push](../../skills/johnny-mode/SKILL.md#when-to-ask) mặc định cần bạn đồng ý. Bạn có thể cho phép nhiều lần trên nhánh làm việc cụ thể trong một đợt. Nhánh chính vẫn cần phép riêng.
 
@@ -86,7 +86,7 @@ Không bắt buộc MCP riêng cho lệnh này. Kiểm tra [công cụ có sẵn
 - [Rà hướng dẫn](../guide/improving-agent-work.md) có thể chỉ dừng ở bước đọc. Thử đầy đủ cần 9 lượt làm cho mỗi việc, chưa tính chấm.
 
 - **Nó làm ngay** những gì dễ hoàn tác, kể cả sửa file. Chỉ muốn nghe ý kiến thì thêm "chưa sửa gì".
-- **Nó hỏi trước** khi xóa dữ liệu, cài phần mềm, gửi tin, đăng, đẩy hay gộp code, tiêu tiền, hoặc đổi cài đặt tài khoản.
+- **Nó kiểm tra quyền** trước khi xóa dữ liệu, cài phần mềm, đăng, đẩy hay gộp code, tiêu tiền hoặc đổi cài đặt tài khoản.
 - Khi [đánh giá skill](../../.agents/managing-skills.md#entry-comparison), agent kiểm tra từng bước đối với quy trình và đo trực tiếp đối với kết quả có thể đo. Khi cần bạn chọn theo gu, agent giữ kín nhãn và đưa hai bản độc lập có cùng điều kiện. Có thể chọn một bản, hòa, cả hai chưa đạt hoặc để sau.
 - Khi sửa skill, lưu bản gốc để thử ba trường hợp gồm lỗi cũ, tình huống mới cùng loại và hành vi đã chạy đúng. [Đủ bằng chứng](../../.agents/managing-skills.md#final-review) mới áp dụng quyền nâng trạng thái có sẵn.
 - Khi bạn giao tự chốt, agent ghi quyết định, lý do và dấu hiệu cần xem lại ở nơi được phép. Lệnh dừng có hiệu lực ngay. Gửi từng tin nhắn vẫn cần bạn duyệt riêng dù agent đang làm tự động.

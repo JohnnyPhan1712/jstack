@@ -18,7 +18,8 @@
     "Filter the source facts before drafting a public brief, including its scope and citations.",
     "Limit default transcript recall to the last 72 hours per event, including helper searches.",
     "Check both Antigravity CLI and desktop logs for exact workspace matches and skip malformed workspace entries.",
-    "Keep session lookup local by default and let single-task recovery work without the router."
+    "Keep session lookup local by default and let single-task recovery work without the router.",
+    "Resolve helpers from the active host and check for stale or duplicate copies."
   ],
   "reviewed_at": "2026-12-28"
 }

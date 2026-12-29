@@ -42,7 +42,8 @@
     "Route 24 pstack principles and four personal principles through a trigger index with a missing-helper fallback.",
     "Constrain check and threads-only to observation following a review of PR mode permissions.",
     "Use pdf for applicable document tasks with a fallback.",
-    "Separate TeX formatting, build diagnosis and final PDF inspection."
+    "Separate TeX formatting, build diagnosis and final PDF inspection.",
+    "Resolve helpers from the active host and check for stale or duplicate copies."
   ],
   "reviewed_at": "2026-12-29"
 }
