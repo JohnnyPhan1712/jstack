@@ -12,7 +12,12 @@ Read only. The result is an answer, not a change.
    - A topic outside the project: follow [source lookup](#source-lookup)
 3. Follow the evidence. Keep a link or a file and line for each claim.
 4. Look for something that would prove your answer wrong.
-5. Answer. For a choice, give a small table and your recommendation.
+5. Test the premise. Answer simple questions directly. For complex systems give overview, key concepts, execution path, where to look and pitfalls. For choices show tradeoffs and recommend a course. A question about the cause alone authorizes no fix. Switch only for an actual change request.
+
+## Diagnosis
+
+- **Existing artifact** · Identify format, time base, build and coverage. Work on a redacted copy. Cite exact events, correlate timestamps or IDs and map to source when possible. One trace rarely proves cause. State competing explanations, confidence and missing controls. Never replay the system implicitly.
+- **Live signal** · With no useful recording, define a prediction and the least invasive authorized local probe. Bound capture time and overhead, record the workload and baseline, isolate a function and test the prediction against a control. Avoid production intervention, code edits or external uploads. If permission is missing, name the unresolved fact and stop at diagnosis.
 
 **Done when** the question is answered, each claim has a source, and guesses are marked.
 

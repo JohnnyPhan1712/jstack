@@ -30,6 +30,7 @@ Nếu [thiếu công cụ](../guide/checking-the-result.md#khi-thiếu-công-c�
 | Kiểm tra bản sẽ gộp và điểm phải dừng | [shipping](../../skills/johnny-mode/playbooks/shipping.md) |
 | Làm hàng đợi issue đến trước bước gộp | [autopilot-stack](../../skills/johnny-mode/playbooks/autopilot-stack.md) |
 | Điều phối gộp khi có phép rõ ràng | [autopilot-full](../../skills/johnny-mode/playbooks/autopilot-full.md) |
+| Đổi cấu trúc và giữ nguyên hành vi | [refactoring](../../skills/johnny-mode/playbooks/refactoring.md) |
 | Tìm, kiểm tra hay thử một skill | skills |
 
 ### Làm tiếp việc cũ

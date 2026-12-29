@@ -1,10 +1,10 @@
 # Plan
 
-The result is a plan someone else could follow. Do not start the work.
+For plan-only requests, deliver a plan and stop. When implementation is already requested, pass the checked plan to the chosen route.
 
 ## Revising an existing plan
 
-When revising a roadmap or sequence of work, answer with the revised plan itself, then stop. Use these three sections:
+When revising a roadmap or sequence of work, return the revised plan itself. Stop for planning-only requests. Use these three sections:
 
 1. **Gap.** Explain what the old grouping hides. Examples set no limit unless the user says so.
 2. **Revision.** Map existing work → outcome → acceptance check in a table. Keep existing groups and dependencies by default. Show higher-level goals over them without counting the same work twice. Apply recurring checks to each part. Account for every prior commitment, including handover conditions.
@@ -19,4 +19,11 @@ When revising a roadmap or sequence of work, answer with the revised plan itself
 5. Put the riskiest unknown first. Mark which parts can run at the same time.
 6. Read it once as the person doing the work, and fix what is unclear.
 
-**Done when** each part has an order and a check. Stop there, and start only when the user says so. Creating tasks in a shared tool is seen by others, so ask first.
+## From a large feature to issues
+
+1. Read [Tracker](../SKILL.md#tracker). Synthesize the problem, user outcome, stories, domain terms, implementation decisions, test boundaries, exclusions and open notes from existing evidence, adapting [Matt’s spec](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-spec/SKILL.md). Avoid another interview when settled.
+2. Triage current records first. Confirm defects, separate duplicates, preserve history and identify what is blocked on input, permission or a personal call. Use a parent for a goal, [independent end-to-end tickets](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-tickets/SKILL.md) as sub-issues, checklists for steps. Avoid duplicate tracking. For wide migrations expand, migrate callers, then contract after proof.
+3. Write each issue as scope and exclusions, tasks, observable result, verification and approval points. Use native dependency links only when the outcome cannot start without the other. Check cycles, uncovered commitments and newly unblocked work. Use the project's agent-ready label only for actionable items. Without write authority keep a local draft.
+4. Sequence delivery by review goal, mapping many issues to a PR when appropriate. Name bases, independence and touched areas. For each show unit, real-surface and performance checks with pass conditions and reasons for omissions. Require user review before merging interaction changes.
+
+**Done when** each outcome has an order, owner and check, and the user can see what changed from the previous plan.

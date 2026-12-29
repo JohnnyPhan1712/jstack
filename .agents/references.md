@@ -99,3 +99,20 @@ Used in [entry comparisons](managing-skills.md#entry-comparison):
 - [Lauren’s babysit](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/babysit.md) → [babysit](../skills/johnny-mode/playbooks/babysit.md)
 - [Lauren’s shipping](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/shipping.md) → [shipping](../skills/johnny-mode/playbooks/shipping.md)
 - [Lauren’s worktree-cleanup](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md) → [git](../skills/johnny-mode/playbooks/git.md)
+
+
+### Verify delivery on the relevant surface
+
+- [Lauren’s multi-phase-plan](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md) → [plan](../skills/johnny-mode/playbooks/plan.md)
+- [Lauren’s investigation](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/investigation.md) → [investigate](../skills/johnny-mode/playbooks/investigate.md)
+- [Lauren’s runtime-forensics](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/runtime-forensics.md) → [investigate](../skills/johnny-mode/playbooks/investigate.md)
+- [Lauren’s trace-forensics](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/trace-forensics.md) → [investigate](../skills/johnny-mode/playbooks/investigate.md)
+- [Lauren’s feature](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/feature.md) → [feature](../skills/johnny-mode/playbooks/feature.md)
+- [Lauren’s prototype](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/prototype.md) → [prototype](../skills/johnny-mode/playbooks/prototype.md)
+- [Lauren’s visual-parity](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/visual-parity.md) → [feature](../skills/johnny-mode/playbooks/feature.md)
+- [Lauren’s bug-fix](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/bug-fix.md) → [bug-fix](../skills/johnny-mode/playbooks/bug-fix.md)
+- [Lauren’s perf-issue](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/perf-issue.md) → [bug-fix](../skills/johnny-mode/playbooks/bug-fix.md)
+- [Lauren’s refactoring](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/refactoring.md) → [refactoring](../skills/johnny-mode/playbooks/refactoring.md)
+- [Lauren’s hillclimb](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/hillclimb.md) → [data](../skills/johnny-mode/playbooks/data.md)
+- [Lauren’s authoring-a-skill](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md) → [skills](../skills/johnny-mode/playbooks/skills.md)
+- [Lauren’s eval](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/eval.md) → [skills](../skills/johnny-mode/playbooks/skills.md)

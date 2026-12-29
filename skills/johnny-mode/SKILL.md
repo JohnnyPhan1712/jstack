@@ -12,7 +12,7 @@ If there is no goal, ask for one in a single sentence and show three examples fr
 
 For jstack skills, check the resolved path before use. Prefer trusted copies, including helpers. Use a trial copy when the user names it or no trusted skill covers the step, and say it is still in trial. Check the loaded version against the intended revision. Report missing helpers and follow their local fallback or perform the step directly.
 
-Other skills are in the skills folder of the agent you run in: `~/.claude/skills/<name>/SKILL.md` for Claude Code, `~/.gemini/config/skills/<name>/SKILL.md` for Antigravity, `~/.agents/skills/<name>/SKILL.md` for ChatGPT and Codex. Most can only be started by a person, so open the file and follow it.
+Other skills are in the skills folder of the agent you run in: `~/.claude/skills/<name>/SKILL.md` for Claude Code, `~/.gemini/config/skills/<name>/SKILL.md` for Antigravity, `~/.agents/skills/<name>/SKILL.md` for ChatGPT and Codex. Honor invocation flags. For an applicable manual helper, read its file as guidance under this request. Reserve direct-use skills for the user.
 
 ## Start
 
@@ -31,7 +31,7 @@ The user chooses the agent. Never launch another provider for review.
 - Start with relevant commits, review decisions, staged and unstaged diffs, untracked files and existing task records. Stop once authorship is clear. A shared account or file timestamp cannot identify an author. When `git show-ref --verify --quiet refs/notes/agent-review` succeeds, include `--show-notes=agent-review` in the relevant Git log.
 - For unresolved edits, search accessible local sessions in this workspace only, newest activity first. Use **recall**'s storage guidance if available. For automatic searches, including pick-up and helpers, limit events to the last 3 days (rolling 72 hours, inclusive), even inside newer sessions. Skip undated events. Only an explicit user request can widen the range.
 - Read only matching edit actions and results. Skip discussions and failed attempts. Match successful changes against the current diff or file, then stop when resolved. If edits overlap or evidence is missing, report the uncertain parts without guessing. Offer one joint check for mixed work with evidence of an eligible contributor.
-- Codex and Claude Code each offer to review the other's work and Antigravity's. Antigravity makes no automatic offer. Exclude your own contributions and unknown authors. Skip declines by this reviewer and passes by this reviewer for the same scope and revision. New changes qualify again.
+- Codex and Claude Code each offer to review the other's work and Antigravity's. Antigravity makes no automatic offer. Exclude your own contributions and unknown authors. Skip declines by this reviewer and passes by this reviewer or a designated higher reviewer for the same scope and revision. New changes qualify again.
 - Ask once for all eligible work, naming authors, scope and risk. Continue the requested task without waiting. If already asked to review, do it directly. Respect read-only requests. Report unresolved findings separately.
 - Review against written requirements and project standards separately, then check real downstream effects. Verify each contribution independently where possible. Flag self-checks.
 
@@ -92,6 +92,7 @@ Choose one primary route by intended outcome. Read it before starting. Compose s
 | Verify the exact pre-merge candidate | [shipping](playbooks/shipping.md) |
 | Work from issues through verified PRs without merging | [autopilot-stack](playbooks/autopilot-stack.md) |
 | Orchestrate explicitly authorized merges | [autopilot-full](playbooks/autopilot-full.md) |
+| Change structure while preserving behavior | [refactoring](playbooks/refactoring.md) |
 | Find, check, or test a skill | [skills](playbooks/skills.md) |
 
 If no route fits, use [Lauren Tan’s fallback](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/figure-it-out/SKILL.md). Define a falsifiable result, estimate scope, risks and blockers, capture a baseline, put the riskiest unknown first and sequence small verifiable steps. Test each hypothesis on the real artifact. Undo only your disproven changes. Increase review for irreversible choices. Record decisions under [Tracker](#tracker), then verify the whole result. Inconclusive stays open.
