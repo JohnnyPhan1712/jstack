@@ -10,7 +10,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 - Before edits, [match open issues](.agents/issues.md#matching-work-to-issues). Follow [.agents/issues.md](.agents/issues.md) for updates and closure.
 - To write anything in `docs/`, follow [.agents/writing-docs.md](.agents/writing-docs.md).
 - Write `docs/` and issues in Vietnamese, because people read them. Write everything else in English, so skills stay easy to compare with their originals. Reply in the user's language, in plain words. Johnny uses Vietnamese.
-- Never write private details here: local paths, names of group members, internal projects and tools. Never write API keys, passwords, or tokens. This repo will be public.
+- Never write private details here: local paths, names of group members, internal projects and tools. Never write API keys, passwords, or tokens. This repo is public.
 - Put a link beside every claim taken from a source. Say when something is your own inference.
 - Keep each fact in one place and link to it. When a rule changes, edit it; do not keep both versions.
 - Do work that is easy to undo, then show it. Ask before anything hard to undo: deleting, publishing, sending, installing. Ask for decisions reserved to Johnny under [scope](SCOPE.md) and [skill management](.agents/managing-skills.md).
@@ -18,7 +18,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 - On the second occurrence, [prevent the mistake](skills/johnny-mode/playbooks/correct.md). Before cutting uncertain instructions, [test their value](.agents/managing-skills.md#auditing-instructions).
 - To improve how jstack works, start from [.agents/references.md](.agents/references.md).
 - Write an ADR in `.agents/adr/` only when a decision is hard to reverse, would puzzle a later reader, and had real alternatives ([Matt Pocock's test](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/ADR-FORMAT.md)).
-- Add or remove [README](README.md) rows on entry or exit. After changing a skill’s `status` in `source.json`, run `node scripts/sync-catalog.mjs --apply`.
+- Add or remove [README](README.md) rows on entry or exit. After changing skill status, origin or catalog rows, run `node scripts/sync-catalog.mjs --apply`.
 
 ## Where does this go?
 
@@ -29,7 +29,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 | How to write docs | [writing-docs.md](.agents/writing-docs.md) |
 | How to commit, branch, push, and undo | [git.md](.agents/git.md) |
 | A habit for working with agents | [docs/guide/](docs/guide/) |
-| How to use one skill in `trial` or `trusted` | [docs/skills/](docs/skills/README.md) |
+| How to use one skill in `trial` or `trusted` | [docs/skills/](README.md#skills) |
 | Which skills exist, and who starts them | The table in [README.md](README.md) |
 | Where a skill came from, what it needs, what we changed | Its own `source.json` |
 | A source that teaches us to run jstack better | [references.md](.agents/references.md) |

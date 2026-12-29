@@ -16,16 +16,22 @@ test('issue review uses exact reference lines and the latest commit per issue', 
   assert.equal(references('').size, 0);
 });
 
-test('catalog sync changes only the status of a promoted skill', () => {
-  const row = '<tr><td><a href="skills/setup-issues/SKILL.md"><code>setup-issues</code></a></td><td>Track work</td><td>Only you</td><td>trial</td><td>Original</td></tr>';
-  const other = row.replaceAll('setup-issues', 'other');
-  const heading = '<tr><th colspan="5" align="left">Planning</th></tr>';
-  const table = (...lines) => ['<tbody>', heading, ...lines, '</tbody>'].join('\r\n');
-  const locations = [['trusted', 'setup-issues']];
-  const result = syncCatalog(table(row, other), locations);
-  assert.equal(result, table(row.replaceAll('trial', 'trusted'), other));
-  assert.equal(syncCatalog(result, locations), result);
-  assert.throws(() => syncCatalog(row, locations.concat(locations)));
+test('catalog keeps topics and descriptions, repairs links and derives trials and unique sources', () => {
+  const table = ['<tr><th colspan="2" align="left">Planning</th></tr>',
+    '<tr><td><code>example</code></td><td>Track work</td></tr>', '<!-- derived -->', '<!-- /derived -->'].join('\r\n');
+  const skills = new Map(['example', 'johnny-mode'].map(name =>
+    [name, { name, status: 'trial', source: { repo: 'https://github.com/a/b' } }]));
+  const result = syncCatalog(table, skills);
+  assert.match(result, /Planning.*\r\n.*skills\/example\/SKILL.md.*docs\/skills\/example.md.*Track work/);
+  assert.match(result, /In trial.*example.*johnny-mode/);
+  assert.equal(result.split('https://github.com/a/b').length, 2);
+  assert.equal(syncCatalog(result, skills), result);
+  skills.get('example').status = 'trusted';
+  const one = syncCatalog(result, skills);
+  assert.doesNotMatch(one, /In trial.*example/);
+  skills.get('johnny-mode').status = 'trusted';
+  assert.match(syncCatalog(one, skills), /No skills in trial/);
+  assert.throws(() => syncCatalog('', skills), /derived/);
 });
 
 test('review reminders start on the six-month anniversary, including month ends', () => {

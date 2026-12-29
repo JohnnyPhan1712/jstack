@@ -2,7 +2,7 @@
 
 Bạn đã hai lần nhắc agent sửa bảng danh mục sau khi chuyển một thư mục. Lần tới, bạn muốn thao tác chuyển tự sửa bảng, hoặc ít nhất có bước báo chính xác dòng nào sai.
 
-Để tìm nguyên nhân từ cả phiên làm việc, dùng [retro](../skills/coding/retro.md) trước khi chọn cách ngăn lỗi lặp lại.
+Để tìm nguyên nhân từ cả phiên làm việc, dùng [retro](../skills/retro.md) trước khi chọn cách ngăn lỗi lặp lại.
 
 ## Khi phải nhắc lần thứ hai
 
@@ -36,4 +36,4 @@ Nếu cần thử, chọn một việc thật và quyết định trước thế
 
 Mỗi việc tốn **9 lượt làm**, chưa tính chấm. Kiểm tra agent đã đọc gì, giấu tên bản khi chấm và so cả điểm giữa lẫn từng tiêu chí. Nếu ba lần đều tìm đúng thư mục nhưng một lần quên xin phép, đừng bỏ quy tắc xin phép. Nếu các nhóm cùng thấy hướng dẫn đầy đủ từ đầu, kết quả chưa đủ để cắt chữ.
 
-Có [johnny-mode](../skills/skill-tools/johnny-mode.md), bạn có thể dùng hai câu mẫu trên để bắt đầu.
+Có [johnny-mode](../skills/johnny-mode.md), bạn có thể dùng hai câu mẫu trên để bắt đầu.

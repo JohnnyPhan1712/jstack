@@ -51,7 +51,7 @@ Xong nghĩa là mỗi việc có một người phụ trách và một ngày, kh
 
 ## Khi chính bạn cũng chưa chắc
 
-Nếu cần làm rõ quyết định, dùng [grilling](../skills/planning/grilling.md). Nếu người khác có thông tin bạn cần, dùng [to-questionnaire](../skills/teamwork/to-questionnaire.md) để soạn câu hỏi gửi họ. Khi đã rõ mục tiêu, [sharpen](../skills/planning/sharpen.md) giúp viết lại yêu cầu để kiểm chứng được kết quả.
+Nếu cần làm rõ quyết định, dùng [grilling](../skills/grilling.md). Nếu người khác có thông tin bạn cần, dùng [to-questionnaire](../skills/to-questionnaire.md) để soạn câu hỏi gửi họ. Khi đã rõ mục tiêu, [sharpen](../skills/sharpen.md) giúp viết lại yêu cầu để kiểm chứng được kết quả.
 
 | Tình huống | Nói |
 |---|---|
@@ -64,7 +64,7 @@ Hiểu sai ý là lỗi hay gặp nhất, và phỏng vấn là [cách Matt Poco
 
 ## Cần lập kế hoạch tới mức nào?
 
-Nếu nhiều phần mềm cùng tính tiền nhưng làm tròn khác nhau, dùng [codebase-design](../skills/coding/codebase-design.md) để thiết kế một hàm tính chung và kiểm tra xem từng nơi gọi có còn tự chọn cách làm tròn được không.
+Nếu nhiều phần mềm cùng tính tiền nhưng làm tròn khác nhau, dùng [codebase-design](../skills/codebase-design.md) để thiết kế một hàm tính chung và kiểm tra xem từng nơi gọi có còn tự chọn cách làm tròn được không.
 
 Phần lớn việc không cần. Dựa trên [các mức của Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md#how-much-design-work-does-a-task-deserve), đã rút gọn:
 
@@ -72,25 +72,25 @@ Phần lớn việc không cần. Dựa trên [các mức của Lauren Tan](http
 - **Câu hỏi thử là biết:** bảo agent làm thử nhanh, đừng bàn luận.
 - **Việc khó hoàn tác, hoặc đụng nhiều phần:** yêu cầu một kế hoạch và duyệt trước khi bắt đầu.
 
-Nếu hai nhóm dùng cùng một từ với hai nghĩa khác nhau, dùng [domain-modeling](../skills/coding/domain-modeling.md) để làm rõ điểm bất đồng và chỉ ghi nghĩa đã thống nhất vào bảng thuật ngữ.
+Nếu hai nhóm dùng cùng một từ với hai nghĩa khác nhau, dùng [domain-modeling](../skills/domain-modeling.md) để làm rõ điểm bất đồng và chỉ ghi nghĩa đã thống nhất vào bảng thuật ngữ.
 
-Khi nhiều phần của ứng dụng cùng xử lý một quy tắc, dùng [architect](../skills/coding/architect.md) để so sánh hai cách thiết kế và chọn nơi chịu trách nhiệm tính toán.
+Khi nhiều phần của ứng dụng cùng xử lý một quy tắc, dùng [architect](../skills/architect.md) để so sánh hai cách thiết kế và chọn nơi chịu trách nhiệm tính toán.
 
-Nếu bạn mô tả được vấn đề nhưng chưa biết tên chuyên môn, dùng [reframe](../skills/learning/reframe.md) để tìm thuật ngữ và viết lại yêu cầu kèm ví dụ.
+Nếu bạn mô tả được vấn đề nhưng chưa biết tên chuyên môn, dùng [reframe](../skills/reframe.md) để tìm thuật ngữ và viết lại yêu cầu kèm ví dụ.
 
-Nếu cùng một lỗi cứ xuất hiện ở nhiều phần của dự án, dùng [improve-codebase-architecture](../skills/coding/improve-codebase-architecture.md) để xem sơ đồ trước và sau khi sửa, rồi chọn phần cần làm trước.
+Nếu cùng một lỗi cứ xuất hiện ở nhiều phần của dự án, dùng [improve-codebase-architecture](../skills/improve-codebase-architecture.md) để xem sơ đồ trước và sau khi sửa, rồi chọn phần cần làm trước.
 
-Khi cần rà lại các skill đã cài, dùng [skill-stocktake](../skills/skill-tools/skill-stocktake.md) và nêu tên agent cần xem. Kiểm tra lý do trước khi quyết định bỏ một skill.
+Khi cần rà lại các skill đã cài, dùng [skill-stocktake](../skills/skill-stocktake.md) và nêu tên agent cần xem. Kiểm tra lý do trước khi quyết định bỏ một skill.
 
 ## Khi muốn làm tiếp ở phiên mới
 
-Nêu phần việc đang dở để agent đối chiếu lịch sử dự án với các file hiện tại. Nếu dùng [johnny-mode](../skills/skill-tools/johnny-mode.md#làm-tiếp-việc-cũ), bạn có thể gõ `/johnny-mode pick-up` kèm tên việc.
+Nêu phần việc đang dở để agent đối chiếu lịch sử dự án với các file hiện tại. Nếu dùng [johnny-mode](../skills/johnny-mode.md#làm-tiếp-việc-cũ), bạn có thể gõ `/johnny-mode pick-up` kèm tên việc.
 
-Nếu vẫn ở trong cùng cuộc trò chuyện, dùng [ketchup](../skills/learning/ketchup.md) để xem việc gì đã xong và quyết định nào đang chờ bạn.
+Nếu vẫn ở trong cùng cuộc trò chuyện, dùng [ketchup](../skills/ketchup.md) để xem việc gì đã xong và quyết định nào đang chờ bạn.
 
-Khi công việc trải qua nhiều cuộc trò chuyện, dùng [recall](../skills/learning/recall.md) để đối chiếu các quyết định cũ với tình trạng hiện tại. Nêu rõ chủ đề và khoảng thời gian cần xem.
+Khi công việc trải qua nhiều cuộc trò chuyện, dùng [recall](../skills/recall.md) để đối chiếu các quyết định cũ với tình trạng hiện tại. Nêu rõ chủ đề và khoảng thời gian cần xem.
 
-Nếu bạn muốn học một chủ đề qua nhiều buổi, mở một thư mục riêng rồi gọi [course](../skills/learning/course.md) kèm điều bạn muốn tự làm được sau khóa học.
+Nếu bạn muốn học một chủ đề qua nhiều buổi, mở một thư mục riêng rồi gọi [course](../skills/course.md) kèm điều bạn muốn tự làm được sau khóa học.
 
 ## Khi chuyển sang việc khác
 

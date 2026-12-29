@@ -4,11 +4,11 @@
 
 ## Chọn bằng chứng hợp với việc
 
-Khi đã có giao diện ưng ý, dùng [impeccable](../skills/design/impeccable.md) để rà lỗi trước khi chốt. Ví dụ, nhờ agent giữ nguyên thiết kế, thử chuyển câu bằng bàn phím rồi kiểm tra con trỏ có về đúng đáp án đã chọn hay không. Yêu cầu làm lại cùng thao tác sau khi sửa.
+Khi đã có giao diện ưng ý, dùng [impeccable](../skills/impeccable.md) để rà lỗi trước khi chốt. Ví dụ, nhờ agent giữ nguyên thiết kế, thử chuyển câu bằng bàn phím rồi kiểm tra con trỏ có về đúng đáp án đã chọn hay không. Yêu cầu làm lại cùng thao tác sau khi sửa.
 
-Khi sửa lỗi, dùng [how](../skills/learning/how.md) để lần theo luồng xử lý, rồi dùng [tdd](../skills/coding/tdd.md) để xác nhận bài kiểm tra bắt được lỗi trước khi sửa. Khi gửi thay đổi để duyệt, [pr](../skills/teamwork/pr.md) giúp trình bày kết quả trước và sau cùng rủi ro nếu gộp mã.
+Khi sửa lỗi, dùng [how](../skills/how.md) để lần theo luồng xử lý, rồi dùng [tdd](../skills/tdd.md) để xác nhận bài kiểm tra bắt được lỗi trước khi sửa. Khi gửi thay đổi để duyệt, [pr](../skills/pr.md) giúp trình bày kết quả trước và sau cùng rủi ro nếu gộp mã.
 
-Nếu cần biết vì sao một quyết định thay đổi, dùng [why](../skills/learning/why.md) để đối chiếu từng mốc với commit hoặc pull request.
+Nếu cần biết vì sao một quyết định thay đổi, dùng [why](../skills/why.md) để đối chiếu từng mốc với commit hoặc pull request.
 
 | Việc | Bằng chứng yếu | Bằng chứng tốt |
 |---|---|---|
@@ -45,11 +45,11 @@ Cho tôi xem ảnh trước và sau, và kiểm tra trong cơ sở dữ liệu l
 
 **Khi app thay đổi.** Hướng dẫn sẽ cũ dần. Sau mỗi thay đổi lớn, bảo agent so lại hướng dẫn với app thật. Lauren Tan làm việc này ít nhất mỗi ngày một lần; với dự án nhỏ thì không cần tới mức đó (ý kiến của chúng tôi).
 
-Với Word, dùng [docx](../skills/documents/docx.md) để kiểm tra cấu trúc trước khi xuất. Đọc lại từng trang và so nội dung trong ô bảng, dấu đầu dòng với bản gốc.
+Với Word, dùng [docx](../skills/docx.md) để kiểm tra cấu trúc trước khi xuất. Đọc lại từng trang và so nội dung trong ô bảng, dấu đầu dòng với bản gốc.
 
-Với bảng tính, dùng [xlsx](../skills/documents/xlsx.md) để tính lại công thức sau khi sửa dữ liệu. Mở bản xem trước và kiểm tra tổng trước khi gửi.
+Với bảng tính, dùng [xlsx](../skills/xlsx.md) để tính lại công thức sau khi sửa dữ liệu. Mở bản xem trước và kiểm tra tổng trước khi gửi.
 
-Với PowerPoint, dùng [pptx](../skills/documents/pptx.md) để xuất từng trang thành ảnh. So số liệu trên biểu đồ với nguồn và đọc thử kết luận ở kích thước trình chiếu.
+Với PowerPoint, dùng [pptx](../skills/pptx.md) để xuất từng trang thành ảnh. So số liệu trên biểu đồ với nguồn và đọc thử kết luận ở kích thước trình chiếu.
 
 ## Dấu hiệu đáng ngờ
 
@@ -69,7 +69,7 @@ Sau khi cài hoặc kết nối, yêu cầu agent thử lại đúng bước b�
 
 ## Trước khi cài một skill
 
-Hãy yêu cầu agent chỉ ra những tệp đã đọc, những tệp còn thiếu và đoạn mã gây lo ngại. Có thể dùng [skill-security](../skills/skill-tools/skill-security.md) để đối chiếu. Đừng quyết định chỉ dựa vào điểm quét.
+Hãy yêu cầu agent chỉ ra những tệp đã đọc, những tệp còn thiếu và đoạn mã gây lo ngại. Có thể dùng [skill-security](../skills/skill-security.md) để đối chiếu. Đừng quyết định chỉ dựa vào điểm quét.
 
 ## Khi sửa mãi không được
 

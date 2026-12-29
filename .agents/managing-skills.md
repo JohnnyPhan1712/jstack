@@ -13,7 +13,7 @@ Keep candidates in [issues](issues.md#a-skill-to-consider) until Johnny approves
 - `trial` means cleared for use while we test its benefit.
 - `trusted` means this version passed [final review](#final-review).
 
-Topics group the [README](../README.md) table and the pages in `docs/skills/<topic>/`.
+Topics group the [README](../README.md) table and its links to flat `docs/skills/<name>.md` pages.
 
 | Topic | For |
 |---|---|
@@ -26,7 +26,7 @@ Topics group the [README](../README.md) table and the pages in `docs/skills/<top
 | `teamwork` | Passing work or questions to another person or agent |
 | `skill-tools` | Finding, checking, and choosing skills |
 
-Create a topic heading and docs folder with its first skill. Add a topic only when a skill fits none of these.
+Create a topic heading with its first skill. Add a topic only when a skill fits none of these.
 
 Both `trial` and `trusted` are eligible for [installation](../README.md#install-skills). Real use of a trial skill shows whether it earns its place. When both fit, prefer the trusted one, and say when a result relied on a trial skill. In a [comparison](#entry-comparison), keep the installed copy away from the side that must not have it.
 

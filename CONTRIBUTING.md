@@ -6,7 +6,7 @@ Thanks for helping. Write in Vietnamese or English.
 |---|---|
 | Report a problem with a skill | Open an issue with the **Report a problem** form |
 | Suggest a skill | Read [SCOPE.md](SCOPE.md) and [rejected.md](.agents/rejected.md), then use the **Suggest a skill** form |
-| Send a change | Open an issue first. Only group members send changes; Johnny reviews them and decides |
+| Send a change | Open an issue first. Only repository collaborators submit pull requests. Johnny reviews them and decides |
 
 Issues are public. Leave out passwords, keys, private files, and names of people or internal projects.
 

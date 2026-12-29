@@ -10,9 +10,9 @@ một việc, bạn ngồi xem  →  một việc, agent tự chạy  →  nhi�
 
 ## Trước khi để agent chạy một mình
 
-Khi viết `AGENTS.md`, bạn có thể dùng [writing-for-agents](../skills/skill-tools/writing-for-agents.md) để làm rõ việc nào cần bạn duyệt và cách kiểm tra khi làm xong.
+Khi viết `AGENTS.md`, bạn có thể dùng [writing-for-agents](../skills/writing-for-agents.md) để làm rõ việc nào cần bạn duyệt và cách kiểm tra khi làm xong.
 
-Nếu dự án chưa có chỗ chung để theo dõi việc còn mở, dùng [setup-issues](../skills/planning/setup-issues.md) một lần cho dự án đó để các agent biết tìm và cập nhật việc ở đâu.
+Nếu dự án chưa có chỗ chung để theo dõi việc còn mở, dùng [setup-issues](../skills/setup-issues.md) một lần cho dự án đó để các agent biết tìm và cập nhật việc ở đâu.
 
 Cả bốn điều phải đúng:
 
@@ -53,7 +53,7 @@ Tóm tắt cho tôi. Bạn đã quyết định gì và vì sao, bằng chứng 
 
 ## Đổi agent giữa chừng
 
-Bạn tự mở agent muốn dùng rồi gọi [johnny-mode](../skills/skill-tools/johnny-mode.md#kiểm-tra-chéo). Lệnh này dùng được ở mọi dự án mà agent đã cài skill. Bạn không cần chép quy tắc vào từng dự án.
+Bạn tự mở agent muốn dùng rồi gọi [johnny-mode](../skills/johnny-mode.md#kiểm-tra-chéo). Lệnh này dùng được ở mọi dự án mà agent đã cài skill. Bạn không cần chép quy tắc vào từng dự án.
 
 Ví dụ, Antigravity làm bộ lọc, Codex sửa cách lưu lựa chọn. Khi bạn mở Claude Code, nó có thể hỏi một lần cho cả hai phần.
 

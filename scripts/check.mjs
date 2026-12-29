@@ -1,7 +1,7 @@
 // Checks that jstack follows its own rules. Changes nothing.
 //   node scripts/check.mjs [--links] [repo folder]
 // --links also opens every web link and reads the open issues, which needs the internet.
-import { catalogRows } from './sync-catalog.mjs';
+import { catalogRows, syncCatalog } from './sync-catalog.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -112,26 +112,14 @@ if (mainSkill) {
 // --- README table ---
 const readme = read(at('README.md'));
 const rows = catalogRows(readme);
-for (const topic of new Set([...rows.map((r) => r.topic), ...dirs(at('docs/skills'))]))
-  if (!topics.includes(topic)) fail(topic, 'topic is not in the table in managing-skills.md');
+if (syncCatalog(readme, skills) !== readme) fail('README.md', 'Run node scripts/sync-catalog.mjs --apply');
+for (const { topic } of rows)
+  if (!topics.includes(topic)) fail(topic, 'topic missing in managing-skills.md');
 for (const s of skills.values()) {
-  const mine = rows.filter(r => r.name === s.name);
-  if (s.name === MAIN) {
-    if (!readme.includes('This command is `' + s.status + '`')) fail('README.md', MAIN + ': incorrect status');
-    if (!readme.includes(`(${rel(s.dir)}/SKILL.md)`)) fail('README.md', `does not link to ${s.name}`);
-    continue;
-  }
-  if (mine.length !== 1) {
-    fail('README.md', `${s.name} has ${mine.length} rows in the skill table, not 1`);
-    continue;
-  }
-  const { topic, cells: [link, , starts, status, source] } = mine[0];
-  if (!link.includes(`href="${rel(s.dir)}/SKILL.md"`)) fail('README.md', `Wrong link for ${s.name}`);
-  s.topic = topic;
-  if (status !== s.status) fail('README.md', `${s.name}: status should be ${s.status}`);
-  if ((starts === 'Only you') !== s.onlyPerson) fail('README.md', `${s.name}: "who starts it" does not match SKILL.md`);
-  if (/, changed$/.test(source) !== (s.source?.changes ?? []).length > 0) fail('README.md', `${s.name}: "changed" does not match source.json`);
+  const count = rows.filter(r => r.name === s.name).length;
+  if (count !== 1) fail('README.md', `${s.name} has ${count} rows instead of one`);
 }
+
 for (const r of rows) if (!skills.has(r.name)) fail('README.md', `Unknown skill: ${r.name}`);
 for (const m of read(at('.agents/rejected.md')).matchAll(/^\| \[?`?([a-z0-9-]+)`?/gm))
   if (skills.has(m[1])) fail('.agents/rejected.md', `${m[1]} is rejected but still in skills/`);
@@ -220,15 +208,16 @@ for (const f of md.filter((f) => rel(f).startsWith('docs/guide/')))
   for (const s of skills.values())
     if (s.status !== 'trusted' && new RegExp(`\`/?${s.name}\`|(^|[\\s(])/${s.name}\\b|skills/${s.name}/`, 'm').test(read(f)))
       fail(rel(f), `mentions ${s.name}, which is not trusted yet`);
-// The main skill has no table row, so its topic is fixed here.
-const page = (s) => `${s.topic ?? 'skill-tools'}/${s.name}.md`;
-const inUse = [...skills.values()];
-const skillIndex = fs.existsSync(at('docs/skills/README.md')) ? read(at('docs/skills/README.md')) : '';
-for (const s of inUse) {
-  if (!fs.existsSync(at('docs/skills', page(s)))) fail(rel(s.dir), `has no page at docs/skills/${page(s)}`);
-  if (!skillIndex.includes(`(${page(s)})`)) fail('docs/skills/README.md', `does not list ${s.name}`);
+const pages = new Set();
+for (const s of skills.values()) {
+  const page = at('docs/skills', s.name + '.md');
+  pages.add(page);
+  if (!fs.existsSync(page)) fail(rel(s.dir), `has no page at ${rel(page)}`);
+  else {
+    const who = s.onlyPerson ? 'Bạn gọi.' : 'Bạn hoặc agent đều có thể gọi.';
+    if (!read(page).split('\n').includes('**Ai bắt đầu** · ' + who)) fail(rel(page), 'invocation differs from SKILL.md');
+  }
 }
-const pages = new Set([at('docs/skills/README.md'), ...inUse.map((s) => at('docs/skills', page(s)))]);
 for (const f of walk(at('docs/skills'))) if (f.endsWith('.md') && !pages.has(f)) fail(rel(f), 'does not match a skill in trial or trusted');
 
 // --- Web links ---
