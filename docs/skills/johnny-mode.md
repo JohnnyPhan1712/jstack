@@ -86,6 +86,7 @@ Không bắt buộc MCP riêng cho lệnh này. Kiểm tra [công cụ có sẵn
 - [Rà hướng dẫn](../guide/improving-agent-work.md) có thể chỉ dừng ở bước đọc. Thử đầy đủ cần 9 lượt làm cho mỗi việc, chưa tính chấm.
 
 - **Nó làm ngay** những gì dễ hoàn tác, kể cả sửa file. Chỉ muốn nghe ý kiến thì thêm "chưa sửa gì".
+- Sau khi gộp PR, [agent tự đối chiếu từng issue](../../skills/johnny-mode/SKILL.md#tracker) và đóng mục đã đủ bằng chứng trên các dự án của Johnny, trừ khi dự án hoặc bạn giới hạn quyền. Mục còn thiếu kiểm thử hay quyết định vẫn mở và ghi rõ phần còn lại. Muốn đóng vì bỏ việc, agent phải hỏi riêng.
 - **Nó kiểm tra quyền** trước khi xóa dữ liệu, cài phần mềm, đăng, đẩy hay gộp code, tiêu tiền hoặc đổi cài đặt tài khoản.
 - Khi [đánh giá skill](../../.agents/managing-skills.md#entry-comparison), agent kiểm tra từng bước đối với quy trình và đo trực tiếp đối với kết quả có thể đo. Khi cần bạn chọn theo gu, agent giữ kín nhãn và đưa hai bản độc lập có cùng điều kiện. Có thể chọn một bản, hòa, cả hai chưa đạt hoặc để sau.
 - Khi sửa skill, lưu bản gốc để thử ba trường hợp gồm lỗi cũ, tình huống mới cùng loại và hành vi đã chạy đúng. [Đủ bằng chứng](../../.agents/managing-skills.md#final-review) mới áp dụng quyền nâng trạng thái có sẵn.
