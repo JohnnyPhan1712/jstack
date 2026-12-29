@@ -16,7 +16,8 @@
     "Remove inline credential and in-place repair examples. Warn about Windows convert and use UTF-8 for form data.",
     "Use PDFium when available for page previews, with a Poppler fallback. Refuse existing script output targets and standardize JSON encoding.",
     "Add explicit static field appearances for compatible single-line text. Stop on unsupported fonts and glyphs.",
-    "Return a nonzero command exit code on bounding box validation failure."
+    "Return a nonzero command exit code on bounding box validation failure.",
+    "Preserve the full export value of plain choice strings and keep paired display labels separate. Size the checkbox example to its box."
   ],
   "reviewed_at": "2026-12-29"
 }

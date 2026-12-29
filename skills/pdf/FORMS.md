@@ -162,7 +162,7 @@ Create fields.json using `pdf_width` and `pdf_height` (signals PDF coordinates):
       "field_label": "Yes",
       "label_bounding_box": [260, 200, 280, 210],
       "entry_bounding_box": [285, 197, 292, 205],
-      "entry_text": {"text": "X"}
+      "entry_text": {"text": "X", "font_size": 7}
     }
   ]
 }

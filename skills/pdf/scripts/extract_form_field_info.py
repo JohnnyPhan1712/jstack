@@ -1,4 +1,4 @@
-# Modified by jstack to preserve existing output files and write new results only.
+# Modified by jstack to preserve output files and handle both PDF choice formats.
 import json
 import sys
 
@@ -34,10 +34,16 @@ def make_field_dict(field, field_id):
     elif ft == "/Ch":
         field_dict["type"] = "choice"
         states = field.get("/_States_", [])
-        field_dict["choice_options"] = [{
-            "value": state[0],
-            "text": state[1],
-        } for state in states]
+        options = []
+        for state in states:
+            if isinstance(state, str):
+                value = text = state
+            elif isinstance(state, list) and len(state) == 2 and all(isinstance(s, str) for s in state):
+                value, text = state
+            else:
+                raise ValueError(f"Unsupported choice option for field {field_id}")
+            options.append({"value": value, "text": text})
+        field_dict["choice_options"] = options
     else:
         field_dict["type"] = f"unknown ({ft})"
     return field_dict
