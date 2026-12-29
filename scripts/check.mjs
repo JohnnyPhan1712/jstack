@@ -266,20 +266,22 @@ for (const s of skills.values()) {
 for (const f of walk(at('docs/skills'))) if (f.endsWith('.md') && !pages.has(f)) fail(rel(f), 'does not match a skill in trial or trusted');
 
 // --- Web links ---
+let opened = 0;
 if (checkWeb) {
   const urls = [...web.keys()];
-  await Promise.all(Array.from({ length: 12 }, async () => {
+  await Promise.all(Array.from({ length: 6 }, async () => {
     for (let url = urls.pop(); url; url = urls.pop()) {
       let result;
-      for (let i = 0; i < 2 && result !== 200; i++)
+      for (let i = 0; i < 2 && result !== 200 && result !== 429; i++)
         result = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) }).then((r) => r.status, (e) => e.message);
-      if (result === 429) notes.push(`web link not checked, the site is limiting requests: ${url}`);
-      else if (result !== 200) fail(web.get(url)[0], `web link does not open (${result}): ${url}`);
+      if (result === 200) opened++;
+      else if (result === 429) notes.push(`web link not checked, the site is limiting requests: ${url}`);
+      else fail(web.get(url)[0], `web link does not open (${result}): ${url}`);
     }
   }));
 }
 
 for (const n of [...new Set(notes)]) console.log(`note: ${n}`);
 for (const e of [...new Set(errors)].sort()) console.error(`error: ${e}`);
-console.log(`${skills.size} skills, ${md.length} pages, ${web.size} web links${checkWeb ? ' opened' : ' not opened'}: ${new Set(errors).size} errors`);
+console.log(`${skills.size} skills, ${md.length} pages, ${checkWeb ? opened + '/' : ''}${web.size} web links${checkWeb ? ' opened' : ' not opened'}: ${new Set(errors).size} errors`);
 process.exit(errors.length ? 1 : 0);

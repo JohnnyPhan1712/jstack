@@ -281,3 +281,23 @@ test('detect broken helpers, resources and drift between otherwise valid guide a
     'chapter sequence', 'playbook link: feature', 'playbook link: skills', 'principle link: principle-laziness-protocol'])
     assert.ok(broken.stderr.includes(fragment), broken.stderr);
 });
+
+
+test('web totals exclude skipped and broken links', () => {
+  // Exercise the public command offline, including the no-gh path.
+  const mock = `const statuses = new Map();
+    globalThis.fetch = async url => {
+      if (!statuses.has(url)) statuses.set(url, [429, 404][statuses.size] ?? 200);
+      return { status: statuses.get(url) };
+    };`;
+  const script = fileURLToPath(new URL('./check.mjs', import.meta.url));
+  const result = spawnSync(process.execPath,
+    ['--import', 'data:text/javascript,' + encodeURIComponent(mock), script, '--links'],
+    { encoding: 'utf8', env: { ...process.env, PATH: '', Path: '' } });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /does not open \(404\)/);
+  assert.match(result.stdout, /site is limiting requests/);
+  const counts = result.stdout.match(/(\d+)\/(\d+) web links opened/);
+  assert.ok(counts, result.stdout);
+  assert.equal(Number(counts[2]) - Number(counts[1]), 2);
+});
