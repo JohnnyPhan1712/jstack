@@ -23,13 +23,13 @@ When there is no ahead count, distinguish an up-to-date branch from a missing up
 
 ## Working apart
 
-The skills folders of all our agents link to the main copy of this repo, so **switching branches there changes the skills in use**. Keep the main copy on `main`. For a branch, use `git worktree add` in a folder outside the repo.
+A host may read a linked checkout or a managed copy. Verify its real path. Keep the main copy on `main`. For a branch, use `git worktree add` in a folder outside the repo.
 
 ## Sharing
 
-- **Push only when Johnny says so**, each time. First run `node scripts/check.mjs --links`, and show Johnny the list from `git log origin/main..main`.
+- **Ask for each push** unless a run explicitly permits repeated pushes to named working branches for named work. Follow [Git grants](../skills/johnny-mode/playbooks/git.md) for expiry and divergence. Main always needs separate permission. Before sharing, run `node scripts/check.mjs --links` and show the range against the verified remote target, including unpublished base commits.
 - **One review goal per pull request.** Group related commits that Johnny can review together. Separate unrelated goals. Johnny's small, low-risk edits can go directly to `main`. Use a PR for contributions from others, large workflow changes or risky changes. Choose the branch before starting. Write the PR with [`pr`](../skills/pr/SKILL.md).
-- **Merge a pull request as one commit** (squash), then delete its branch.
+- **Merge a pull request as one commit** (squash), then propose cleanup separately.
 - After a push, look at the check on GitHub. If it fails, fixing it comes first. Then [reconcile the related issues](issues.md#matching-work-to-issues).
 
 ## Undoing

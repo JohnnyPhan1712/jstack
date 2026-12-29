@@ -6,7 +6,7 @@
 
 Lệnh chính của jstack. Bạn đưa mục tiêu, nó **chọn cách làm và skill phù hợp, làm luôn, rồi cho xem bằng chứng**. Bạn không cần nhớ tên các skill khác.
 
-Nó nói ngắn gọn mục tiêu, cách làm và skill sẽ dùng, rồi bắt đầu mà không chờ bạn trả lời.
+Với việc lớn, nó nói ngắn gọn mục tiêu, cách làm và skill sẽ dùng, rồi bắt đầu mà không chờ bạn trả lời.
 
 Nếu [thiếu công cụ](../guide/checking-the-result.md#khi-thiếu-công-cụ), agent tự tìm và đề xuất nơi cài. Agent chờ bạn duyệt trước khi cài hoặc cấp quyền, đồng thời tiếp tục những phần làm được.
 
@@ -46,11 +46,11 @@ Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jsta
 
 Trong mọi dự án dùng Git, [Johnny Mode](../../skills/johnny-mode/SKILL.md#cross-agent-review) tự chia việc theo mục đích. Mỗi phần đã kiểm tra đạt và có thể hoàn tác riêng sẽ được commit trên máy mà không cần hỏi bạn, trừ khi bạn hoặc dự án có quy định khác. Mỗi commit ghi tên từng agent tham gia, ví dụ `Agent: Codex`.
 
-Agent báo mã commit, ai làm và phần còn lại. Nếu không tách được thay đổi của mình khỏi việc khác, agent để nguyên phần đó và báo lý do. [Mỗi lần push](../../skills/johnny-mode/SKILL.md#when-to-ask) đều phải hỏi và chờ bạn đồng ý.
+Agent báo mã commit, ai làm và phần còn lại. Nếu không tách được thay đổi của mình khỏi việc khác, agent để nguyên phần đó và báo lý do. [Mỗi lần push](../../skills/johnny-mode/SKILL.md#when-to-ask) mặc định cần bạn đồng ý. Bạn có thể cho phép nhiều lần trên nhánh làm việc cụ thể trong một đợt. Nhánh chính vẫn cần phép riêng.
 
 ### Kiểm tra chéo
 
-Mỗi lần gọi lệnh, agent xem ai đã làm phần việc liên quan. Codex hỏi bạn có muốn kiểm tra phần Antigravity làm không. Claude Code hỏi một lần cho cả phần Codex và Antigravity làm. Antigravity không tự đề nghị. Bạn vẫn chọn agent và việc chính vẫn tiếp tục trong lúc chờ trả lời.
+Mỗi lần gọi lệnh, agent xem ai đã làm phần việc liên quan. Codex và Claude Code đều có thể đề nghị kiểm tra phần của nhau và của Antigravity. Mỗi lần chỉ đề nghị một lượt cho toàn bộ phần phù hợp. Antigravity không tự đề nghị. Bạn vẫn chọn agent và việc chính vẫn tiếp tục trong lúc chờ trả lời.
 
 Với việc chưa commit, agent xem thay đổi hiện tại và bản ghi công việc trước. Nếu chưa rõ ai làm, nó tìm từ phiên mới nhất trong cùng dự án, theo [giới hạn 3 ngày của recall](recall.md#lưu-ý). Nó đối chiếu thao tác sửa thành công với nội dung còn lại rồi dừng khi đủ bằng chứng. Nếu hai agent sửa chồng lên nhau, nó nêu phần chưa rõ và đề nghị kiểm tra chung.
 
@@ -89,7 +89,7 @@ Bạn gõ `/johnny-mode` kèm mục tiêu cho bất kỳ việc thật nào. Đ�
 
 ## Dấu hiệu chạy đúng
 
-- Đầu câu trả lời có mục tiêu, cách làm và skill sẽ dùng.
+- Khi việc lớn, đầu câu trả lời có mục tiêu, cách làm và skill sẽ dùng.
 - Cuối cùng có bằng chứng, phần chưa kiểm tra, và việc cần bạn quyết.
 
 Dựa trên [`poteto-mode` của Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md), viết lại cho công việc của Johnny.

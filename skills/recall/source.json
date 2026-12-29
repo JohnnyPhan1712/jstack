@@ -1,12 +1,12 @@
 {
-  "status": "trusted",
+  "status": "trial",
   "repo": "https://github.com/cursor/plugins",
   "path": "pstack/skills/recall",
   "commit": "e8c120c934bfba4e95da2644a9fa573181c92bff",
   "copied_at": "2026-12-24",
   "license": "MIT",
   "needs": [
-    "Skills: johnny-mode",
+    "Optional skills: johnny-mode",
     "git; gh for pull requests"
   ],
   "changes": [
@@ -17,15 +17,8 @@
     "Separate closed PRs from reverts, tests run from tests passed, and repository state from deployment. Omit excluded topics throughout.",
     "Filter the source facts before drafting a public brief, including its scope and citations.",
     "Limit default transcript recall to the last 72 hours per event, including helper searches.",
-    "Check both Antigravity CLI and desktop logs for exact workspace matches and skip malformed workspace entries."
+    "Check both Antigravity CLI and desktop logs for exact workspace matches and skip malformed workspace entries.",
+    "Keep session lookup local by default and let single-task recovery work without the router."
   ],
-  "reviewed_at": "2026-12-28",
-  "trust": {
-    "version": "4819f513159d9a53de8a1d8e1d9e4b5dd5e055aa42e4e455514022482ccab9ea",
-    "kind": "better",
-    "jobs": 3,
-    "outcome": "improved",
-    "approved_at": "2026-12-28",
-    "summary": "Three paired simulations covered CLI lookup, workspace matching and desktop recall. A live Codex handover identified both uncommitted Antigravity CLI edits and left a pre-existing line unattributed. The SQLite guard skipped malformed rows."
-  }
+  "reviewed_at": "2026-12-28"
 }

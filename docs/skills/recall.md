@@ -30,7 +30,7 @@ Git. Muốn xem được pull request thì cần thêm `gh`.
 
 ## Lưu ý
 
-Giới hạn áp dụng cho từng thao tác. Dù bạn vừa mở lại một phiên cũ, agent vẫn bỏ qua những thao tác quá hạn. Bạn có thể yêu cầu rõ một khoảng thời gian khác.
+Mặc định agent tự đọc. Chỉ chia phần đọc cho agent phụ khi có quyền và đủ hạn mức. Thiếu Johnny Mode, agent vẫn có thể đối chiếu phiên cũ với Git và issue. Giới hạn áp dụng cho từng thao tác. Dù bạn vừa mở lại một phiên cũ, agent vẫn bỏ qua những thao tác quá hạn. Bạn có thể yêu cầu rõ một khoảng thời gian khác.
 
 Nó đọc lịch sử trò chuyện trên máy bạn, và chỉ của dự án đang mở, trừ khi bạn yêu cầu khác.
 

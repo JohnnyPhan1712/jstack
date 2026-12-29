@@ -51,7 +51,7 @@ Open a skill for its instructions or **Docs** for Vietnamese examples, prerequis
 </table>
 
 <!-- derived -->
-**In trial** · [create-verification-skill](docs/skills/create-verification-skill.md), [maintain-verification-skill](docs/skills/maintain-verification-skill.md), [teach](docs/skills/teach.md)
+**In trial** · [create-verification-skill](docs/skills/create-verification-skill.md), [johnny-mode](docs/skills/johnny-mode.md), [maintain-verification-skill](docs/skills/maintain-verification-skill.md), [recall](docs/skills/recall.md), [teach](docs/skills/teach.md)
 
 ### Sources
 

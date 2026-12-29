@@ -51,7 +51,7 @@ Used in [entry comparisons](managing-skills.md#entry-comparison):
   - An automatic check of every change → [check.yml](../.github/workflows/check.yml)
   - Short commit titles that start with the area → [git.md](git.md)
   - Issue forms, with blank issues turned off → [CONTRIBUTING.md](../CONTRIBUTING.md)
-  - Open work as issues, five state labels, and sorting and closing them automatically → [issues.md](issues.md)
+  - Open work as issues, five state labels, and automatic triage with manual closure → [issues.md](issues.md)
   - Let the agent interview you → [asking-an-agent.md](../docs/guide/asking-an-agent.md)
 - **Not used yet:** [`ask-matt`](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md), one skill that points to the others; [`release.yml`](https://github.com/mattpocock/skills/blob/main/.github/workflows/release.yml)
 - **Skipped:** Discussions, a second place to watch while few people write here; a shared [glossary](https://github.com/mattpocock/skills/blob/main/GLOSSARY.md), because jstack has few terms of its own
