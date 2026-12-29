@@ -1,0 +1,22 @@
+{
+  "status": "trial",
+  "repo": "https://github.com/anthropics/skills",
+  "path": "skills/pdf",
+  "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+  "copied_at": "2026-12-29",
+  "license": "Apache-2.0",
+  "needs": [
+    "For form scripts: Python 3.10+, pypdf 6 and pdfplumber for structure extraction",
+    "For page previews: Pillow with pypdfium2 or with pdf2image and Poppler",
+    "Optional depending on task: ReportLab for generation, Tesseract and pytesseract for OCR, pandas and an Excel writer for table export",
+    "Optional alternatives: Poppler tools, qpdf, pdftk, ImageMagick, pdf-lib or PDF.js, NumPy for the array example"
+  ],
+  "changes": [
+    "Make invocation manual and complement host tools. Preserve originals, inspect every page and verify stored values.",
+    "Remove inline credential and in-place repair examples. Warn about Windows convert and use UTF-8 for form data.",
+    "Use PDFium when available for page previews, with a Poppler fallback. Refuse existing script output targets and standardize JSON encoding.",
+    "Add explicit static field appearances for compatible single-line text. Stop on unsupported fonts and glyphs.",
+    "Return a nonzero command exit code on bounding box validation failure."
+  ],
+  "reviewed_at": "2026-12-29"
+}
