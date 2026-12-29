@@ -86,3 +86,16 @@ Used in [entry comparisons](managing-skills.md#entry-comparison):
 - **Good for:** installing skills into many agents
 - **Used:** list and install selected skills → [installation](../README.md#skills-cli)
 - **Skipped:** its [lock file](https://github.com/vercel-labs/skills#lock-file-content-hash) as our source record. It holds the source and exact version, but not the license, what the skill needs, or what we changed, and it sits apart from the skill
+
+
+### Add setup, continuous work and verified PR handoffs
+
+- [Lauren’s autonomous-run](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/autonomous-run.md) → [autonomous-run](../skills/johnny-mode/playbooks/autonomous-run.md)
+- [Lauren’s pause-safely](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/pause-safely.md) → [pause-safely](../skills/johnny-mode/playbooks/pause-safely.md)
+- [Lauren’s session-pickup](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/session-pickup.md) → [pick-up](../skills/johnny-mode/playbooks/pick-up.md)
+- [Lauren’s autopilot-stack](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/autopilot-stack.md) → [autopilot-stack](../skills/johnny-mode/playbooks/autopilot-stack.md)
+- [Lauren’s autopilot-full](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/autopilot-full.md) → [autopilot-full](../skills/johnny-mode/playbooks/autopilot-full.md)
+- [Lauren’s opening-a-pr](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/opening-a-pr.md) → [opening-a-pr](../skills/johnny-mode/playbooks/opening-a-pr.md)
+- [Lauren’s babysit](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/babysit.md) → [babysit](../skills/johnny-mode/playbooks/babysit.md)
+- [Lauren’s shipping](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/shipping.md) → [shipping](../skills/johnny-mode/playbooks/shipping.md)
+- [Lauren’s worktree-cleanup](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md) → [git](../skills/johnny-mode/playbooks/git.md)

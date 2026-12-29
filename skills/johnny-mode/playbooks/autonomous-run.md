@@ -1,0 +1,7 @@
+# Autonomous run
+
+1. For an explicit run-until-done request, capture scope, verifiable exit conditions, cost and time limits, holds and [permissions](../SKILL.md#when-to-ask). Preserve them across retries. If asked to pause use [pause safely](pause-safely.md).
+2. Drive the next unblocked unit with its own playbook. Capture a baseline and change one thing. Test against the original predicate. [Commit](git.md) verified advances. Unwind only your failed attempt. If progress stalls test a different assumption or approach. Fix supporting problems separately and return to the goal. Record unrelated problems within tracker permission.
+3. Prefer native event watchers for CI or external state. Use only available, authorized scheduling with a useful interval, limit and cancellation path. When continuous monitoring is unavailable, state the last observation and resume condition. Never promise to wake after the session ends.
+4. Update the authorized project record after consequential decisions and before quota or context loss. Save a [durable checkpoint](pause-safely.md#resume-note) when interruption is likely. Include what failed. Respect budgets, no automatic sends, no extra spending.
+5. Stop at verified completion, explicit stop, exhausted limit or a concrete blocker with no independent work left. Report the predicate, evidence, failed approaches, unsatisfied items and smallest next action. Never relax the predicate.

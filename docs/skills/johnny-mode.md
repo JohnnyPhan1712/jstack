@@ -22,6 +22,14 @@ Nếu [thiếu công cụ](../guide/checking-the-result.md#khi-thiếu-công-c�
 | Tìm kết luận từ dữ liệu | data |
 | Làm tài liệu, slide, bảng tính | document |
 | Làm tiếp việc cũ khi đổi phiên hoặc đổi agent | pick-up |
+| Kiểm tra lần đầu, phát hiện bản cài trùng | [setup](../../skills/johnny-mode/playbooks/setup.md) |
+| Làm liên tục tới khi đủ bằng chứng | [autonomous-run](../../skills/johnny-mode/playbooks/autonomous-run.md) |
+| Dừng an toàn trước khi tắt máy hay hết hạn mức | [pause-safely](../../skills/johnny-mode/playbooks/pause-safely.md) |
+| Soạn hoặc mở PR theo quyền đã giao | [opening-a-pr](../../skills/johnny-mode/playbooks/opening-a-pr.md) |
+| Theo dõi PR, góp ý và CI | [babysit](../../skills/johnny-mode/playbooks/babysit.md) |
+| Kiểm tra bản sẽ gộp và điểm phải dừng | [shipping](../../skills/johnny-mode/playbooks/shipping.md) |
+| Làm hàng đợi issue đến trước bước gộp | [autopilot-stack](../../skills/johnny-mode/playbooks/autopilot-stack.md) |
+| Điều phối gộp khi có phép rõ ràng | [autopilot-full](../../skills/johnny-mode/playbooks/autopilot-full.md) |
 | Tìm, kiểm tra hay thử một skill | skills |
 
 ### Làm tiếp việc cũ

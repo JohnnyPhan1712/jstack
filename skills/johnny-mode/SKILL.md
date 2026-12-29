@@ -84,6 +84,14 @@ Choose one primary route by intended outcome. Read it before starting. Compose s
 | Get findings from data | [data](playbooks/data.md) |
 | Produce a document, slides, or a spreadsheet | [document](playbooks/document.md) |
 | Resume earlier work or switch agents | [pick-up](playbooks/pick-up.md) |
+| Verify a new host or project | [setup](playbooks/setup.md) |
+| Continue until explicit exit checks pass | [autonomous-run](playbooks/autonomous-run.md) |
+| Stop explicitly and preserve work | [pause-safely](playbooks/pause-safely.md) |
+| Prepare or open a pull request | [opening-a-pr](playbooks/opening-a-pr.md) |
+| Check PRs, review threads or drive to readiness | [babysit](playbooks/babysit.md) |
+| Verify the exact pre-merge candidate | [shipping](playbooks/shipping.md) |
+| Work from issues through verified PRs without merging | [autopilot-stack](playbooks/autopilot-stack.md) |
+| Orchestrate explicitly authorized merges | [autopilot-full](playbooks/autopilot-full.md) |
 | Find, check, or test a skill | [skills](playbooks/skills.md) |
 
 If no route fits, use [Lauren Tan’s fallback](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/figure-it-out/SKILL.md). Define a falsifiable result, estimate scope, risks and blockers, capture a baseline, put the riskiest unknown first and sequence small verifiable steps. Test each hypothesis on the real artifact. Undo only your disproven changes. Increase review for irreversible choices. Record decisions under [Tracker](#tracker), then verify the whole result. Inconclusive stays open.
