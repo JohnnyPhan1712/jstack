@@ -39,7 +39,8 @@
     "Separate run grants and tracker writes, offer reciprocal review, recover confusing replies, compose routes and verify delegated tasks. Adapt the additional pstack routes from cursor/plugins at 515153c48278e228906827ef27ff4b20584603b8.",
     "Add setup, continuous work and verified PR handoffs. Preserve explicit holds and stop before any ungranted side effect.",
     "Verify delivery on the relevant surface. Use a single owner for each evaluation, investigation, design and refactoring path.",
-    "Route 24 pstack principles and four personal principles through a trigger index with a missing-helper fallback."
+    "Route 24 pstack principles and four personal principles through a trigger index with a missing-helper fallback.",
+    "Constrain check and threads-only to observation following a review of PR mode permissions."
   ],
   "reviewed_at": "2026-12-29"
 }
