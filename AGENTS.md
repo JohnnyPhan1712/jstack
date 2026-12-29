@@ -7,6 +7,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 - Start with `node scripts/trials.mjs` and report [reviews due](.agents/managing-skills.md#looking-again-every-six-months). [Trial skills](.agents/managing-skills.md) can be used when installed. Bring Johnny only decisions that need him.
 - When starting or resuming work, check [who worked on it](skills/johnny-mode/SKILL.md#cross-agent-review).
 - To commit, branch, push, undo or [report finished work](.agents/git.md#reporting-finished-work), follow the Git rules.
+- After a push or merge to `main`, leave skill updates and discovery of new skills to [CC Switch](README.md#cc-switch). Skip routine installation checks and manual sync. Only troubleshoot a reported or observed problem, such as a missing, stale or duplicate skill. Check the affected app's source first (local import or repository on `main`). Get approval before changing an installation.
 - Before edits, [match open issues](.agents/issues.md#matching-work-to-issues). Follow [.agents/issues.md](.agents/issues.md) for updates and closure.
 - To write anything in `docs/`, follow [.agents/writing-docs.md](.agents/writing-docs.md).
 - Write `docs/` and issues in Vietnamese, because people read them. Write everything else in English, so skills stay easy to compare with their originals. Reply in the user's language, in plain words. Johnny uses Vietnamese.
