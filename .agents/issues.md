@@ -15,14 +15,14 @@ Made with [`setup-issues`](../skills/setup-issues/SKILL.md), from [Matt Pocock's
 
 In jstack only, Johnny authorizes relevant issue creation, status and evidence updates, labels and relationships. Read the latest comments, children and dependencies first. Preserve existing IDs, history, source labels and other people's text. Use the existing record for progress and decisions. Separate product problems from workflow improvements. Label only actionable work ready for an agent. Use sub-issues for independently verifiable outcomes and native blockers only for prerequisites. Keep steps within an issue.
 
-Get specific approval to change someone else's text, close or delete an issue. A rejection, a commit or a label alone never grants it. Use neutral references and check indirect closure. Keep unrelated messages as unsent drafts. Re-read the result and record discrepancies.
+Apply [Johnny's standing permission for verified completions](../skills/johnny-mode/SKILL.md#tracker). Get specific approval to change someone else's text, delete an issue or close outside that grant. A rejection, a commit or a label alone never grants it. Use neutral references and check indirect closure. Keep unrelated messages as unsent drafts. Re-read the result and record discrepancies.
 
 ## Matching work to issues
 
 1. Before changing the repo, run `node scripts/issue-status.mjs` to list open issues and related commits. Read the completion criteria and comments of likely matches, including general tasks and older issues without references. If offline, report that the match is pending and retry before sharing.
 2. For each related issue, put `Refs: #123` on its own line in the commit body with the actual number. A reference records work, never permission to close. Keep unrelated commits free of references.
 3. At handoff, report each match with evidence and remaining criteria. Distinguish partial, done locally awaiting push, and verified on GitHub. The script uses available history and local tracking refs. It cannot infer completion from a title or a commit.
-4. After a push or merge, verify the change on the default branch, re-read the issue and check dependencies. For a decision without code, verify the decision directly. Group proposed closures for Johnny under the approval rule above. Never auto-close on a partial match. After authorized changes, read back the state and report newly unblocked work.
+4. After a push or merge, verify the change on the default branch, re-read the issue and check dependencies. For a decision without code, verify the decision directly. Follow [Tracker](../skills/johnny-mode/SKILL.md#tracker) after a merge. Group any closures outside that permission for Johnny.
 
 ## A skill to consider
 
