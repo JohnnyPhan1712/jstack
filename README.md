@@ -28,6 +28,7 @@ Open a skill for its instructions or **Docs** for Vietnamese examples, prerequis
 <tr><td><a href="skills/recall/SKILL.md"><code>recall</code></a> · <a href="docs/skills/recall.md">Docs</a></td><td>You forgot where your recent work stands</td></tr>
 <tr><td><a href="skills/ketchup/SKILL.md"><code>ketchup</code></a> · <a href="docs/skills/ketchup.md">Docs</a></td><td>You were away and want to know what changed in this chat</td></tr>
 <tr><th colspan="2" align="left">Coding</th></tr>
+<tr><td><a href="skills/interrogate/SKILL.md"><code>interrogate</code></a> · <a href="docs/skills/interrogate.md">Docs</a></td><td>You want independent attempts to reproduce defects without edits</td></tr>
 <tr><td><a href="skills/architect/SKILL.md"><code>architect</code></a> · <a href="docs/skills/architect.md">Docs</a></td><td>A change touches several parts, or will be hard to change later</td></tr>
 <tr><td><a href="skills/codebase-design/SKILL.md"><code>codebase-design</code></a> · <a href="docs/skills/codebase-design.md">Docs</a></td><td>You design or simplify a module's interface so it is easier to use and test</td></tr>
 <tr><td><a href="skills/domain-modeling/SKILL.md"><code>domain-modeling</code></a> · <a href="docs/skills/domain-modeling.md">Docs</a></td><td>The team needs shared names for project terms or a record of big decisions</td></tr>
@@ -52,7 +53,7 @@ Open a skill for its instructions or **Docs** for Vietnamese examples, prerequis
 </table>
 
 <!-- derived -->
-**In trial** · [arena](docs/skills/arena.md), [create-verification-skill](docs/skills/create-verification-skill.md), [johnny-mode](docs/skills/johnny-mode.md), [maintain-verification-skill](docs/skills/maintain-verification-skill.md), [recall](docs/skills/recall.md), [tdd](docs/skills/tdd.md), [teach](docs/skills/teach.md)
+**In trial** · [arena](docs/skills/arena.md), [create-verification-skill](docs/skills/create-verification-skill.md), [interrogate](docs/skills/interrogate.md), [johnny-mode](docs/skills/johnny-mode.md), [maintain-verification-skill](docs/skills/maintain-verification-skill.md), [recall](docs/skills/recall.md), [tdd](docs/skills/tdd.md), [teach](docs/skills/teach.md)
 
 ### Sources
 

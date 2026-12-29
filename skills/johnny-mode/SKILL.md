@@ -101,6 +101,7 @@ If no route fits, use [Lauren Tan’s fallback](https://github.com/cursor/plugin
 These skills are intentionally started directly by the user rather than run mid-task by `johnny-mode`:
 
 - **arena**: compare independent attempts on request and leave subjective choice to the user.
+- **interrogate**: try to reproduce faults independently and report only.
 - **sharpen**: rewrites your prompt deeper before you send it (explains the improvements and returns a prompt without executing it).
 - **setup-issues**: sets up one place for a project's open work, once per project.
 
