@@ -102,6 +102,7 @@ These skills are intentionally started directly by the user rather than run mid-
 
 - **arena**: compare independent attempts on request and leave subjective choice to the user.
 - **interrogate**: try to reproduce faults independently and report only.
+- **reflect**: review a session for skill improvements only on request.
 - **sharpen**: rewrites your prompt deeper before you send it (explains the improvements and returns a prompt without executing it).
 - **setup-issues**: sets up one place for a project's open work, once per project.
 

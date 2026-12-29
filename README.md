@@ -44,6 +44,7 @@ Open a skill for its instructions or **Docs** for Vietnamese examples, prerequis
 <tr><td><a href="skills/to-questionnaire/SKILL.md"><code>to-questionnaire</code></a> · <a href="docs/skills/to-questionnaire.md">Docs</a></td><td>Someone else holds the answers you need</td></tr>
 <tr><td><a href="skills/pr/SKILL.md"><code>pr</code></a> · <a href="docs/skills/pr.md">Docs</a></td><td>You are ready to write a GitHub pull request description</td></tr>
 <tr><th colspan="2" align="left">Skill tools</th></tr>
+<tr><td><a href="skills/reflect/SKILL.md"><code>reflect</code></a> · <a href="docs/skills/reflect.md">Docs</a></td><td>A session revealed a lasting gap in a skill</td></tr>
 <tr><td><a href="skills/arena/SKILL.md"><code>arena</code></a> · <a href="docs/skills/arena.md">Docs</a></td><td>You want independent alternatives and one tested result</td></tr>
 <tr><td><a href="skills/johnny-mode/SKILL.md"><code>johnny-mode</code></a> · <a href="docs/skills/johnny-mode.md">Docs</a></td><td>You have a goal and want the agent to choose a workflow and verify the result</td></tr>
 <tr><td><a href="skills/skill-security/SKILL.md"><code>skill-security</code></a> · <a href="docs/skills/skill-security.md">Docs</a></td><td>You want to know if a skill is safe</td></tr>
@@ -53,7 +54,7 @@ Open a skill for its instructions or **Docs** for Vietnamese examples, prerequis
 </table>
 
 <!-- derived -->
-**In trial** · [arena](docs/skills/arena.md), [create-verification-skill](docs/skills/create-verification-skill.md), [interrogate](docs/skills/interrogate.md), [johnny-mode](docs/skills/johnny-mode.md), [maintain-verification-skill](docs/skills/maintain-verification-skill.md), [recall](docs/skills/recall.md), [tdd](docs/skills/tdd.md), [teach](docs/skills/teach.md)
+**In trial** · [arena](docs/skills/arena.md), [create-verification-skill](docs/skills/create-verification-skill.md), [interrogate](docs/skills/interrogate.md), [johnny-mode](docs/skills/johnny-mode.md), [maintain-verification-skill](docs/skills/maintain-verification-skill.md), [recall](docs/skills/recall.md), [reflect](docs/skills/reflect.md), [tdd](docs/skills/tdd.md), [teach](docs/skills/teach.md)
 
 ### Sources
 
