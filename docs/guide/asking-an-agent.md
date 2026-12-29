@@ -95,3 +95,5 @@ Nếu bạn muốn học một chủ đề qua nhiều buổi, mở một thư m
 ## Khi chuyển sang việc khác
 
 Mở phiên mới, hoặc nói "việc mới". Nếu không, agent có thể tưởng đó là bước tiếp theo của việc cũ.
+
+[Xem những skill còn thử nghiệm](../../README.md#skills). Bạn có thể làm theo các bước trên mà không cần cài skill.

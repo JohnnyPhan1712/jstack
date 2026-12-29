@@ -82,3 +82,5 @@ Hai lần sửa đều hỏng. Cả hai lần đã giả định điều gì? Ki
 ## Khi một lỗi cứ lặp lại
 
 Nếu phải nhắc cùng một lỗi lần thứ hai, hãy [tìm cách ngăn lỗi ngay trong quy trình](improving-agent-work.md).
+
+[Xem những skill còn thử nghiệm](../../README.md#skills). Bạn có thể làm theo các bước trên mà không cần cài skill.

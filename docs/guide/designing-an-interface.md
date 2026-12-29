@@ -58,3 +58,5 @@ Web bán hàng thì trả lời các câu này trước khi chốt phong cách:
 - Đã có sẵn gì: logo, màu, ảnh sản phẩm thật?
 
 Rồi chọn **một** dấu ấn dễ nhớ, như một màu, một kiểu chữ hoặc một kiểu ảnh, và lặp lại ở mọi trang. Học cách sắp xếp của mẫu, đừng chép nguyên vẻ ngoài của một hãng: khách sẽ nhớ hãng đó, không nhớ bạn.
+
+[Xem những skill còn thử nghiệm](../../README.md#skills). Bạn có thể làm theo các bước trên mà không cần cài skill.

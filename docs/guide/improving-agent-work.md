@@ -37,3 +37,5 @@ Nếu cần thử, chọn một việc thật và quyết định trước thế
 Mỗi việc tốn **9 lượt làm**, chưa tính chấm. Kiểm tra agent đã đọc gì, giấu tên bản khi chấm và so cả điểm giữa lẫn từng tiêu chí. Nếu ba lần đều tìm đúng thư mục nhưng một lần quên xin phép, đừng bỏ quy tắc xin phép. Nếu các nhóm cùng thấy hướng dẫn đầy đủ từ đầu, kết quả chưa đủ để cắt chữ.
 
 Có [johnny-mode](../skills/johnny-mode.md), bạn có thể dùng hai câu mẫu trên để bắt đầu.
+
+[Xem những skill còn thử nghiệm](../../README.md#skills). Bạn có thể làm theo các bước trên mà không cần cài skill.

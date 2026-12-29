@@ -107,10 +107,12 @@ for (const kind of ['better', 'easier']) test(kind + ' requires two or three ver
 });
 
 test('personal comparisons wait for Johnny even when technical checks pass', () => {
-  const check = patch => state({ jobs: [job('a'), { ...job('b'), judge: 'johnny', ...patch }] });
+  const check = patch => state({ jobs: [job('a'), { ...job('b'), judge: 'johnny', blind: true, independent: true, matched: true, ...patch }] });
   assert.equal(check({ judge: undefined }), 'collecting');
   assert.equal(check({}), 'collecting');
   assert.equal(check({ johnnyVerdict: 'win' }), 'ready');
+  for (const flag of ['blind', 'independent', 'matched'])
+    assert.notEqual(check({ johnnyVerdict: 'win', [flag]: false }), 'ready');
   assert.equal(check({ johnnyVerdict: 'tie', benefit: 'tie' }), 'ready');
   assert.equal(check({ johnnyVerdict: 'tie' }), 'blocked');
   assert.equal(check({ johnnyVerdict: 'loss', benefit: 'loss' }), 'blocked');
@@ -228,4 +230,19 @@ test('snapshot and revision CLI preserve evidence and detect a modified baseline
   assert.notEqual(improve().status, 0);
   fs.writeFileSync(path.join(trials, 'versions', hash, 'SKILL.md'), 'edited');
   assert.match(run('example').stdout, /blocked .*original snapshot changed/);
+});
+
+test('direct evidence needs observed behavior and a concrete benefit, without a second model run', () => {
+  for (const method of ['workflow', 'objective']) {
+    const jobs = common.jobs.map(j => ({ ...j, method, without: undefined, expected: 'unchanged total',
+      observed: 'total matched', gain: 'caught rounding before export', mode: 'live' }));
+    const check = patch => state({ jobs: jobs.map(j => ({ ...j, ...patch })) });
+    assert.equal(check({}), 'ready');
+    for (const bad of [{ expected: '' }, { observed: '' }, { gain: '' }, { mode: 'static' },
+      { judge: 'johnny' }, { verified: false }, { benefit: 'tie' }, { method: 'guess' }])
+      assert.notEqual(check(bad), 'ready');
+    assert.notEqual(check({ mode: 'simulation' }), 'ready');
+    assert.equal(state({ jobs: [jobs[0], { ...jobs[1], mode: 'simulation', benefit: 'tie' }] }), method === 'workflow' ? 'ready' : 'collecting');
+    assert.notEqual(state({ jobs, baseline: 'b'.repeat(64) }), 'ready');
+  }
 });

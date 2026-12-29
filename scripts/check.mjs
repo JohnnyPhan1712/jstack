@@ -89,7 +89,8 @@ if (mainSkill) {
     .filter((f) => f.endsWith('.md'))
     .map((f) => read(f))
     .join('\n');
-  const usedText = `${mainBody}\n${playbookText}`;
+  const index = path.join(mainSkill.dir, 'principles.md');
+  const usedText = `${mainBody}\n${playbookText}\n${fs.existsSync(index) ? read(index) : ''}`;
   const escapeRe = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const mentions = (text, name) => new RegExp(`\\*\\*${escapeRe(name)}\\*\\*|\`/?${escapeRe(name)}\``).test(text);
 
@@ -99,7 +100,7 @@ if (mainSkill) {
     if (s.name === MAIN) continue;
     if (mentions(usedText, s.name)) jmUsed.add(s.name);
     if (mentions(directSection, s.name)) jmDirect.add(s.name);
-    if (s.status === 'trusted' && !jmUsed.has(s.name) && !jmDirect.has(s.name))
+    if (!jmUsed.has(s.name) && !jmDirect.has(s.name))
       fail(rel(mainSkill.dir), `${s.name} is in ${s.status} but not mentioned in ${MAIN} (playbooks or Direct-use skills)`);
   }
   const jmNeeds = new Set(skillNames(mainSkill.source?.needs));
@@ -157,14 +158,16 @@ const own = ['.agents', '.githooks', '.github', 'docs', 'scripts', 'skills'].fla
   .concat(list(root).filter((e) => e.isFile()).map((e) => at(e.name)))
   .filter((f) => !copied(f) && /\.(md|mjs|json|yml)$|pre-commit$/.test(f));
 const md = own.filter((f) => f.endsWith('.md'));
+const imported = walk(at('skills')).filter(f => copied(f) && f.endsWith('.md'));
 const noCode = (t) => t.replace(/^[ \t]*(`{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*$/gm, '');
 const slug = (h) => h.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
 const anchors = (f) => new Set([...noCode(read(f)).matchAll(/^#{1,6}\s+(.+)$/gm)].map((m) => slug(m[1])));
 
 const web = new Map();
-for (const f of md) {
+for (const f of [...md, ...imported]) {
   for (const [, link] of noCode(read(f)).replace(/href="([^"]+)"/g, ']($1)').replace(/`[^`\n]*`/g, '').matchAll(/\]\(\s*<?([^)\s>]+)/g)) {
     if (/^https?:/.test(link)) {
+      if (copied(f)) continue; // External citations in vendored examples are upstream's. Validate their local files here.
       const url = link.split('#')[0];
       web.set(url, [...(web.get(url) ?? []), rel(f)]);
       continue;
@@ -172,7 +175,8 @@ for (const f of md) {
     if (/^[a-z]+:/i.test(link)) continue;
     const [file, anchor] = link.split('#');
     const target = file ? path.resolve(path.dirname(f), decodeURI(file)) : f;
-    if (rel(target).split('/')[0] === 'scratch') fail(rel(f), 'links to scratch/, which git ignores');
+    if (rel(target).split('/')[0] === '..' || path.isAbsolute(rel(target))) fail(rel(f), 'link escapes repository: ' + link);
+    else if (rel(target).split('/')[0] === 'scratch') fail(rel(f), 'links to scratch/, which git ignores');
     else if (!fs.existsSync(target)) fail(rel(f), `broken link: ${link}`);
     else if (anchor && target.endsWith('.md') && !anchors(target).has(anchor)) fail(rel(f), `no such heading: ${link}`);
   }
@@ -204,10 +208,13 @@ for (const f of allText) {
 const guide = md.filter((f) => rel(f).startsWith('docs/guide/') && path.basename(f) !== 'README.md');
 const guideIndex = read(at('docs/guide/README.md'));
 for (const f of guide) if (!guideIndex.includes(`(${path.basename(f)})`)) fail('docs/guide/README.md', `does not list ${path.basename(f)}`);
-for (const f of md.filter((f) => rel(f).startsWith('docs/guide/')))
-  for (const s of skills.values())
-    if (s.status !== 'trusted' && new RegExp(`\`/?${s.name}\`|(^|[\\s(])/${s.name}\\b|skills/${s.name}/`, 'm').test(read(f)))
-      fail(rel(f), `mentions ${s.name}, which is not trusted yet`);
+for (const f of md.filter(f => rel(f).startsWith('docs/guide/'))) {
+  for (const [, name] of read(f).matchAll(/\]\(\.\.\/skills\/([\w-]+)\.md/g)) {
+    if (skills.get(name)?.status === 'trial' && !read(f).includes('(../../README.md#skills)'))
+      fail(rel(f), 'link the live trial list when using ' + name);
+  }
+}
+
 const pages = new Set();
 for (const s of skills.values()) {
   const page = at('docs/skills', s.name + '.md');

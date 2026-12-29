@@ -71,3 +71,5 @@ Ghi chú kiểm tra nằm trên máy này. Khi đổi máy hoặc gộp nhiều 
 - **Giữ quyền gật đầu cuối cùng** cho tới khi các bước kiểm tra đã đủ để bạn tin.
 
 Muốn đưa ra nhiều pull request theo cách này thì cần thêm hai thứ: [cách để agent thử app](checking-the-result.md#cho-mỗi-app-một-cách-để-thử), và một thứ theo dõi từng pull request cho tới khi nó được gộp. jstack chưa có gì cho phần thứ hai.
+
+[Xem những skill còn thử nghiệm](../../README.md#skills). Bạn có thể làm theo các bước trên mà không cần cài skill.

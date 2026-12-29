@@ -22,7 +22,7 @@ These keep the docs small as the number of skills grows.
 ## A guide page
 
 - **Habits first.** The page must be useful with no skill installed.
-- **Then skills.** Only `trusted` ones: when one helps with a habit, add its link right there. Do not explain the skill again.
+- **Then skills.** Prefer trusted skills. For any trial route give the no-skill alternative and link to [the live trial list](../README.md#skills) on that page. Do not explain the skill again.
 - Give examples to copy, and not only about code.
 
 ## A skill page
