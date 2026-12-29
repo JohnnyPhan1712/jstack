@@ -161,7 +161,7 @@ if (checkWeb) {
       const { repo, path: from } = s.source ?? {};
       if (!repo || !from) continue;
       if (urls.some((u) => u.startsWith(`${repo.replace(/\/$/, '')}/`) && `${u.split(/[?#]/)[0]}/`.includes(`/${from}/`)))
-        notes.push(`issue #${i.number} includes ${s.name} already in ${s.status}. Verify all suggestions on GitHub before requesting closure.`);
+        notes.push(`issue #${i.number} includes ${s.name} already in ${s.status}. Verify all suggestions on GitHub and follow .agents/issues.md before closing.`);
     }
   }
 }

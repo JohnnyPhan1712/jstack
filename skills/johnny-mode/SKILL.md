@@ -48,7 +48,13 @@ When the user expressly delegates decisions, choose within that scope. Keep one 
 
 ## Tracker
 
-Use the project's tracker and vocabulary. Establish read, write and close permissions separately per run. Without write access, draft locally. Read relevant open and closed issues, comments, sub-issues and blockers before planning. Reuse records. Record decisions, progress and reproducible new problems within permission. Separate product defects from agent improvements. Read back changes and check newly unblocked work. Avoid accidental closure through PRs or labels. Only close on verified completion with explicit authority.
+Use the project's tracker and vocabulary. Establish read, write and close permissions separately per run. Without write access, draft locally. Read relevant open and closed issues, comments, sub-issues and blockers before planning. Reuse records. Record decisions, progress and reproducible new problems within permission. Separate product defects from agent improvements. Use neutral references to prevent premature closure.
+
+Across Johnny's projects, after a confirmed merge or when resuming merged work, reconcile related issues before handoff. Johnny grants standing permission to record evidence and close verified completions without asking again. Respect stricter project rules, read-only requests, holds and access limits.
+
+1. Confirm the change on the intended branch and required checks. Re-read each issue, comments, children and blockers. Verify every acceptance criterion on the requested surface, including any required decision or test.
+2. Link evidence and close only fully verified issues as completed. Keep partial, blocked or uncertain work open and record what remains. Ask separately before closing as not planned or deleting.
+3. Read back changes, check newly unblocked work and report closures, remaining gaps and failed writes.
 
 ## Principles
 
