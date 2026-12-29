@@ -1,27 +1,29 @@
 # tdd
 
-**Ai bắt đầu** · Bạn gọi.
+**Ai bắt đầu** · Bạn hoặc agent đều có thể gọi.
 
 ## Nó làm gì
 
-Sửa lỗi theo thứ tự: viết một test nhỏ bắt đúng lỗi đó, chạy để thấy nó **hỏng**, sửa code, rồi chạy lại để thấy nó **qua**. Nhờ vậy bạn có bằng chứng lỗi đã hết, và nếu lỗi quay lại thì test sẽ báo.
-
-Nếu viết test quá tốn công, agent không cố viết cho có. Nó dùng cách kiểm tra gần nhất, như một lệnh chạy lại lỗi, và nói rõ lý do.
+Agent viết một phép thử qua đúng chức năng mà người dùng hoặc phần mềm khác gọi. Nó chạy thử để thấy lỗi, sửa vừa đủ rồi chạy lại. Khi lượt đó đã qua, nó mới viết phép thử cho hành vi kế tiếp.
 
 ## Khi nào dùng
 
-Bạn gõ `/tdd` khi lỗi rõ ràng và dự án có sẵn cách chạy test. Với lỗi chỉ thấy trên màn hình, hãy cho agent dùng thử app, xem [create-verification-skill](create-verification-skill.md).
+Bạn gọi `/tdd` để làm tính năng hoặc sửa lỗi theo từng phép thử. Agent cũng có thể tự dùng khi có cách thử gọn và rõ. Agent tự chọn chỗ kiểm tra, nêu phần chưa bao phủ và chỉ hỏi nếu kết quả mong đợi còn mơ hồ.
 
 ## Ví dụ
 
 ```text
-/tdd Đơn hàng có mã giảm giá 100% vẫn bị tính 1 đồng.
+/tdd Mã giảm giá 100% vẫn khiến đơn hàng bị tính một đồng. Giữ nguyên giá của đơn không có mã.
 ```
 
-Bạn nhận được tên test, kết quả hỏng trước khi sửa, kết quả qua sau khi sửa, và phần code đã đổi.
+Bạn nhận được kết quả trước và sau khi sửa cho đơn có mã, kèm kết quả kiểm tra đơn không có mã.
 
 ## Lưu ý
 
-Một test qua chỉ chứng minh đúng lỗi đó đã hết, không chứng minh cả app chạy đúng.
+Nếu dự án thiếu môi trường chạy phép thử lâu dài, agent có thể dùng tạm một lệnh hoặc thao tác lặp lại được. Báo cáo phải cho biết chứng cứ còn thiếu. Với lỗi chỉ thấy trên màn hình, cần thử trên ứng dụng thật.
 
-Bản gốc: [Lauren Tan](https://github.com/cursor/plugins/blob/main/pstack/skills/tdd/SKILL.md).
+## Dấu hiệu chạy đúng
+
+Phép thử ban đầu phải hỏng vì tính sai tiền. Lỗi thiếu thư viện chưa chứng minh được điều đó. Khi sửa xong, cùng phép thử phải trả về 0 đồng.
+
+Bản gốc của [Matt Pocock](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd/SKILL.md) và [cách thử dự phòng của Lauren Tan](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/tdd/SKILL.md#if-a-failing-test-is-impractical).

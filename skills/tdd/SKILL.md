@@ -1,42 +1,27 @@
 ---
 name: tdd
-description: "Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested."
-disable-model-invocation: true
+description: "Build a feature or fix a bug test-first, one behavior at a time. Use for a requested regression or integration test, or when a bug has a focused, inexpensive test."
 ---
 
-# TDD Bug Fix
+# Test-driven development
 
-When fixing a bug with a clear, cheap test path, make the broken behavior executable before changing production code. The goal is a focused regression test that fails before the fix and passes after it.
+Adapted from [Matt Pocock's TDD](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd/SKILL.md). Follow the project's tests, glossary and relevant design decisions.
 
-Do not force a test when it would be impractical. If the available test would require broad harness setup, brittle mocks, slow end-to-end infrastructure, production-only state, vague reproduction steps, or large unrelated fixture churn, skip adding a new test and use the closest useful verification instead.
+## Choose what to observe
 
-## Workflow
+Name the behavior, the public interface a real caller uses and the example that proves it. Choose the narrowest practical test there yourself. Say what it misses. Respect any test scope the user fixed. Ask only if the expected behavior is genuinely ambiguous and affects the outcome.
 
-1. **Understand the bug.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
-2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. If no practical test path is obvious, do not create one from scratch just to satisfy the workflow.
-3. **Write the failing test first.** Add the smallest focused test that would have caught the bug. The test should encode intended behavior, not mirror the current implementation.
-4. **Run the new test before fixing.** Confirm it fails for the intended reason. If it passes or fails for an unrelated reason, correct the test or reproduction before editing the implementation.
-5. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
-6. **Rerun the regression test.** Confirm the test now passes.
+When several interfaces fit, consult **codebase-design** if available or trace a real caller and use its entry point. See [test examples](tests.md) for independent expectations and [mocking](mocking.md) when external dependencies get in the way. Exercise real project code. For changing inputs such as time, fix them in the test.
 
-## If a Failing Test Is Impractical
+## Red, then green
 
-Use the closest executable regression check instead: a targeted script, manual reproduction command, browser automation, snapshot comparison, log assertion, or focused integration check.
+1. Write one focused test for the next observable behavior. Use an expected result from the requirements, a worked example or a verified fixture.
+2. Run it before changing the implementation. Save the failing assertion. If it passes, or fails on setup or an unrelated error, repair the reproduction first. A behavior already supported needs no production change.
+3. Make the smallest implementation change that meets the expectation. Run the same test and nearby regressions. Keep existing assertions intact unless the requirement changed. If red remains, diagnose it before moving on.
+4. Repeat from step 1 for the next behavior. Leave structural cleanup for a separate review after green and rerun the same checks.
 
-Prefer no new test over a bad test. A bad test is one that mostly tests mocks, encodes current implementation details, depends on timing or unrelated global state, needs expensive infrastructure for a small fix, or would be deleted immediately after proving the fix.
+## When a permanent test is impractical
 
-## Guardrails
+Use [Lauren Tan's fallback](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/skills/tdd/SKILL.md#if-a-failing-test-is-impractical) if the only route needs a new harness, brittle mocks or unavailable infrastructure. Save the shortest repeatable command, interaction, screenshot comparison or log check. Replay the same inputs before and after the change where possible. If evidence is missing, say which side and why.
 
-- Do not change tests merely to match a wrong implementation.
-- Do not weaken existing assertions unless the expected behavior has genuinely changed and the reason is clear.
-- Keep the regression test focused on the bug. Avoid broad fixture churn or unrelated coverage expansion.
-- If the bug is flaky, make the test deterministic where possible and document the signal being locked down.
-- If the bug exposes a broader class of failures, first land the focused regression path, then consider additional sibling coverage.
-
-## Final Response
-
-Report the evidence, not just the outcome:
-
-- Name the failing-before test or executable check and the failure it produced.
-- Name the passing-after test run and any nearby validation performed.
-- If failing-before evidence could not be demonstrated, state why and describe the closest regression check used instead.
+Report the test or fallback, the original failure, the result on the changed version, nearby checks and any remaining gap.

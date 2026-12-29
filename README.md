@@ -32,7 +32,7 @@ Open a skill for its instructions or **Docs** for Vietnamese examples, prerequis
 <tr><td><a href="skills/codebase-design/SKILL.md"><code>codebase-design</code></a> · <a href="docs/skills/codebase-design.md">Docs</a></td><td>You design or simplify a module's interface so it is easier to use and test</td></tr>
 <tr><td><a href="skills/domain-modeling/SKILL.md"><code>domain-modeling</code></a> · <a href="docs/skills/domain-modeling.md">Docs</a></td><td>The team needs shared names for project terms or a record of big decisions</td></tr>
 <tr><td><a href="skills/improve-codebase-architecture/SKILL.md"><code>improve-codebase-architecture</code></a> · <a href="docs/skills/improve-codebase-architecture.md">Docs</a></td><td>A codebase feels tangled and you want to find places worth restructuring</td></tr>
-<tr><td><a href="skills/tdd/SKILL.md"><code>tdd</code></a> · <a href="docs/skills/tdd.md">Docs</a></td><td>A bug can be caught by a cheap test</td></tr>
+<tr><td><a href="skills/tdd/SKILL.md"><code>tdd</code></a> · <a href="docs/skills/tdd.md">Docs</a></td><td>You build a feature or fix a bug one failing test at a time</td></tr>
 <tr><td><a href="skills/create-verification-skill/SKILL.md"><code>create-verification-skill</code></a> · <a href="docs/skills/create-verification-skill.md">Docs</a></td><td>A project has no way for agents to test the real app</td></tr>
 <tr><td><a href="skills/maintain-verification-skill/SKILL.md"><code>maintain-verification-skill</code></a> · <a href="docs/skills/maintain-verification-skill.md">Docs</a></td><td>The app changed and its testing skill is out of date</td></tr>
 <tr><td><a href="skills/retro/SKILL.md"><code>retro</code></a> · <a href="docs/skills/retro.md">Docs</a></td><td>An agent kept making avoidable mistakes in a session</td></tr>
@@ -51,7 +51,7 @@ Open a skill for its instructions or **Docs** for Vietnamese examples, prerequis
 </table>
 
 <!-- derived -->
-**In trial** · [create-verification-skill](docs/skills/create-verification-skill.md), [johnny-mode](docs/skills/johnny-mode.md), [maintain-verification-skill](docs/skills/maintain-verification-skill.md), [recall](docs/skills/recall.md), [teach](docs/skills/teach.md)
+**In trial** · [create-verification-skill](docs/skills/create-verification-skill.md), [johnny-mode](docs/skills/johnny-mode.md), [maintain-verification-skill](docs/skills/maintain-verification-skill.md), [recall](docs/skills/recall.md), [tdd](docs/skills/tdd.md), [teach](docs/skills/teach.md)
 
 ### Sources
 
