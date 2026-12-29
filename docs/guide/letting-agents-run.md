@@ -1,75 +1,35 @@
-# Để agent tự chạy
+# 07 · Giao việc dài và dừng an toàn
 
-Làm được nhiều việc mà không phải ngồi canh từng bước. Dựa trên [trang của Lauren Tan về việc chạy qua đêm](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md), vốn viết cho việc lập trình.
+Bắt đầu từ một việc bạn đã biết cách kiểm tra. Ghi rõ đích đến, giới hạn chi phí, nơi được sửa và điều kiện dừng. Nếu dự án thiếu nơi theo dõi, [setup-issues](../skills/setup-issues.md) giúp khởi tạo một lần. [Writing for Agents](../skills/writing-for-agents.md) giúp viết điều kiện hoàn thành.
 
-Hãy đi lên theo thứ tự này. Nhảy cóc chỉ tạo ra nhanh hơn những kết quả chưa ai kiểm tra.
+> Chuyển danh sách sang bố cục đã duyệt. Làm trong bản riêng. Dừng khi mọi trang đều mở được và giữ đúng số dòng. Lưu từng phần đã kiểm tra trên máy. Không push, không gửi tin. Nếu thiếu quyền, ghi lại rồi tiếp tục phần độc lập.
 
-```text
-một việc, bạn ngồi xem  →  một việc, agent tự chạy  →  nhiều việc cùng lúc
-```
+[Autonomous Run](../../skills/johnny-mode/playbooks/autonomous-run.md) theo từng kết quả. Khi sắp hết hạn mức, agent ghi mục tiêu, bằng chứng, việc dở và hành động tiếp theo. Xem [sổ quyết định của dự án](../../skills/johnny-mode/SKILL.md#tracker) để biết vì sao agent chọn cách đó. Quyền đọc, tạo, sửa và đóng issue được xét riêng.
 
-## Trước khi để agent chạy một mình
+## Chọn nơi chạy
 
-Khi viết `AGENTS.md`, bạn có thể dùng [writing-for-agents](../skills/writing-for-agents.md) để làm rõ việc nào cần bạn duyệt và cách kiểm tra khi làm xong.
-
-Nếu dự án chưa có chỗ chung để theo dõi việc còn mở, dùng [setup-issues](../skills/setup-issues.md) một lần cho dự án đó để các agent biết tìm và cập nhật việc ở đâu.
-
-Cả bốn điều phải đúng:
-
-- [ ] Bạn đã tự làm loại việc này một lần, hoặc đã xem agent làm, nên biết thế nào là tốt.
-- [ ] Agent có đủ thứ nó cần: file, công cụ, quyền truy cập.
-- [ ] Bước nào cũng kiểm tra được, và khi kiểm tra không đạt thì việc dừng lại. Với app, hãy [chuẩn bị cách để thử](checking-the-result.md#cho-mỗi-app-một-cách-để-thử) trước.
-- [ ] Những lỗi từng gặp giờ đã có bước kiểm tra hoặc công cụ ngăn lại.
-
-## Nói gì khi giao việc
-
-```text
-Chuyển mọi trang sang bố cục mới, trong một bản sao riêng của dự án.
-Xong nghĩa là không còn trang nào dùng bố cục cũ và trang nào cũng mở được không lỗi.
-Mỗi lần chỉ sửa một chỗ nhỏ, kiểm tra xong mới sửa tiếp, và ghi lại các quyết định kèm lý do.
-Bạn được tự lưu công việc, không cần hỏi. Không đăng lên mạng, không xóa dữ liệu, không nhắn cho ai.
-Nếu bị kẹt, hãy dừng và ghi lại những gì đã thử.
-```
-
-Lời giao này nói rõ thế nào là xong, làm ở đâu, được phép làm gì và khi nào dừng. "Làm việc này trong bốn tiếng" không phải là đích đến: bạn sẽ nhận được bốn tiếng bận rộn, không phải một kết quả.
-
-## Khi nào agent nên hỏi bạn?
-
-| Loại hành động | Agent nên |
+| Phiên | Trước khi rời máy |
 |---|---|
-| Dễ hoàn tác: sửa trên bản sao, viết nháp, chia nhỏ việc | Làm luôn, rồi cho bạn xem |
-| Khó hoàn tác: xóa dữ liệu, gửi tin nhắn, đăng lên mạng, tiêu tiền | Hỏi trước, lần nào cũng vậy |
-| Sản phẩm nên như thế nào | Hỏi bạn. Đó là quyết định của bạn |
+| Claude Code | Kiểm tra phiên dòng lệnh có cần tiến trình trên máy tiếp tục chạy và có quyền đọc worktree không. |
+| Codex | Xác nhận tác vụ đang ở máy này hay đã thực sự được nhận ở môi trường từ xa. Đối chiếu phiên bản ở đích, kể cả commit chưa push. |
+| Antigravity | Kiểm tra ứng dụng hoặc CLI nào đang giữ phiên, bằng chứng và công cụ thao tác có còn dùng được khi đổi phiên không. |
 
-Theo [Never Block on the Human](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-never-block-on-the-human/SKILL.md). Phần tiêu tiền là chúng tôi thêm vào.
-
-## Khi bạn quay lại
-
-Đọc các quyết định, không cần đọc từng dòng công việc. Hãy hỏi:
-
-```text
-Tóm tắt cho tôi. Bạn đã quyết định gì và vì sao, bằng chứng đâu, và việc gì đang cần tôi?
-```
-
-## Đổi agent giữa chừng
-
-Bạn tự mở agent muốn dùng rồi gọi [johnny-mode](../skills/johnny-mode.md#kiểm-tra-chéo). Lệnh này dùng được ở mọi dự án mà agent đã cài skill. Bạn không cần chép quy tắc vào từng dự án.
-
-Ví dụ, Antigravity làm bộ lọc, Codex sửa cách lưu lựa chọn. Khi bạn mở Claude Code, nó có thể hỏi một lần cho cả hai phần.
-
-> Antigravity làm bộ lọc và Codex sửa phần lưu. Bạn muốn mình kiểm tra xem bộ lọc có còn đúng khi mở lại trang không?
-
-Bạn có thể trả lời “Chỉ kiểm tra, chưa sửa”. Nếu chỉ muốn xem phần Codex làm, nói rõ phần đó. Với tài liệu chưa lưu vào Git, ghi ngay bên cạnh việc đang theo dõi, chẳng hạn “Codex sửa bảng chi phí, chưa ai kiểm tra công thức”.
-
-Ghi chú kiểm tra nằm trên máy này. Khi đổi máy hoặc gộp nhiều commit thành một, hãy đối chiếu lại bằng chứng trước khi coi việc đã được kiểm tra. Nếu thiếu dấu tác giả, agent phải nói rõ là chưa biết ai làm.
+Nếu chỉ có phiên trên máy, đừng dựa vào việc agent sẽ tiếp tục sau khi tắt máy. Với phiên từ xa, kiểm tra bằng mã tác vụ, đầu ra và lần cập nhật. Không tự chuyển môi trường, tải tệp riêng hoặc bật lịch chạy. Nếu thiếu khả năng đánh thức lại, agent phải nêu lần quan sát cuối.
 
 ## Nhiều việc cùng lúc
 
-- **Chọn các việc không phụ thuộc nhau.**
-- **Cho mỗi việc một bản sao riêng** của dự án, ví dụ mỗi việc một git worktree. Các agent dùng chung một thư mục sẽ ghi đè lên nhau.
-- **Để một agent khác kiểm tra.** Agent làm ra không nên là agent duyệt.
-- **Giữ quyền gật đầu cuối cùng** cho tới khi các bước kiểm tra đã đủ để bạn tin.
+Mặc định một agent thực hiện. Chỉ giao phần độc lập khi đã được phép và có lợi rõ ràng. Tách nơi ghi, để người điều phối kiểm tra đầu ra thật. Qua [Autopilot Stack](../../skills/johnny-mode/playbooks/autopilot-stack.md), agent lấy việc không bị chặn và dừng trước khi gộp. Không có quyền đăng PR thì chỉ có nháp cục bộ. [Autopilot Full](../../skills/johnny-mode/playbooks/autopilot-full.md) chỉ gộp phần được cấp phép sau khi kiểm tra lại ứng viên và tác động gián tiếp. Mỗi lần gửi tin vẫn cần bạn duyệt riêng.
 
-Muốn đưa ra nhiều pull request theo cách này thì cần thêm hai thứ: [cách để agent thử app](checking-the-result.md#cho-mỗi-app-một-cách-để-thử), và một thứ theo dõi từng pull request cho tới khi nó được gộp. jstack chưa có gì cho phần thứ hai.
+## Dừng trước khi tắt máy
 
-[Xem những skill còn thử nghiệm](../../README.md#skills). Bạn có thể làm theo các bước trên mà không cần cài skill.
+“Cứ làm tiếp trong lúc tôi đi” giữ việc đang chạy. “Dừng an toàn để tôi khởi động lại máy” kích hoạt [Pause Safely](../../skills/johnny-mode/playbooks/pause-safely.md). Agent dừng việc phụ, giữ thay đổi ngoài phạm vi và lưu commit `wip:` nếu có phần dở tách được và được phép. Ghi chú riêng còn trên đĩa ngay cả khi không thể commit. Agent không tự tắt máy.
+
+## Đổi agent giữa chừng
+
+Bạn chọn ứng dụng tiếp theo. Mở đúng thư mục và yêu cầu [đọc ghi chú](understand.md), kiểm tra nhánh, tệp đang dở và chạy lại một kiểm tra quan trọng. [Kiểm tra chéo](../skills/johnny-mode.md#kiểm-tra-chéo) chỉ đề nghị khi có bằng chứng tác giả. Thiếu bằng chứng thì giữ trạng thái chưa rõ.
+
+---
+
+Có thể làm theo ví dụ mà không cài skill. [Xem các skill đang thử nghiệm](../../README.md#skills). Tham khảo [chương 7 của Lauren Tan](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/docs/guide/07-overnight.md).
+
+[← Chương trước](checking-the-result.md) · [Mục lục](README.md) · [Chương sau →](principles.md)

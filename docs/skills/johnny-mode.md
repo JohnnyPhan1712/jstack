@@ -12,16 +12,16 @@ Nếu [thiếu công cụ](../guide/checking-the-result.md#khi-thiếu-công-c�
 
 | Bạn muốn | Cách làm |
 |---|---|
-| Hiểu một thứ, tìm câu trả lời | investigate |
-| Lập kế hoạch | plan |
-| Thêm hoặc đổi tính năng | feature |
-| Sửa lỗi | bug-fix |
-| Ngăn một lỗi cứ lặp lại | correct |
-| Kiểm tra hướng dẫn nào có thể rút gọn | no-prose |
-| Thử vài ý tưởng để chọn | prototype |
-| Tìm kết luận từ dữ liệu | data |
-| Làm tài liệu, slide, bảng tính | document |
-| Làm tiếp việc cũ khi đổi phiên hoặc đổi agent | pick-up |
+| Hiểu một thứ, tìm câu trả lời | [investigate](../../skills/johnny-mode/playbooks/investigate.md) |
+| Lập kế hoạch | [plan](../../skills/johnny-mode/playbooks/plan.md) |
+| Thêm hoặc đổi tính năng | [feature](../../skills/johnny-mode/playbooks/feature.md) |
+| Sửa lỗi | [bug-fix](../../skills/johnny-mode/playbooks/bug-fix.md) |
+| Ngăn một lỗi cứ lặp lại | [correct](../../skills/johnny-mode/playbooks/correct.md) |
+| Kiểm tra hướng dẫn nào có thể rút gọn | [no-prose](../../skills/johnny-mode/playbooks/no-prose.md) |
+| Thử vài ý tưởng để chọn | [prototype](../../skills/johnny-mode/playbooks/prototype.md) |
+| Tìm kết luận từ dữ liệu | [data](../../skills/johnny-mode/playbooks/data.md) |
+| Làm tài liệu, slide, bảng tính | [document](../../skills/johnny-mode/playbooks/document.md) |
+| Làm tiếp việc cũ khi đổi phiên hoặc đổi agent | [pick-up](../../skills/johnny-mode/playbooks/pick-up.md) |
 | Kiểm tra lần đầu, phát hiện bản cài trùng | [setup](../../skills/johnny-mode/playbooks/setup.md) |
 | Làm liên tục tới khi đủ bằng chứng | [autonomous-run](../../skills/johnny-mode/playbooks/autonomous-run.md) |
 | Dừng an toàn trước khi tắt máy hay hết hạn mức | [pause-safely](../../skills/johnny-mode/playbooks/pause-safely.md) |
@@ -31,7 +31,7 @@ Nếu [thiếu công cụ](../guide/checking-the-result.md#khi-thiếu-công-c�
 | Làm hàng đợi issue đến trước bước gộp | [autopilot-stack](../../skills/johnny-mode/playbooks/autopilot-stack.md) |
 | Điều phối gộp khi có phép rõ ràng | [autopilot-full](../../skills/johnny-mode/playbooks/autopilot-full.md) |
 | Đổi cấu trúc và giữ nguyên hành vi | [refactoring](../../skills/johnny-mode/playbooks/refactoring.md) |
-| Tìm, kiểm tra hay thử một skill | skills |
+| Tìm, kiểm tra hay thử một skill | [skills](../../skills/johnny-mode/playbooks/skills.md) |
 
 ### Làm tiếp việc cũ
 
@@ -39,9 +39,7 @@ Ví dụ, gõ `/johnny-mode pick-up phần sửa giỏ hàng`. Agent tìm lại 
 
 ### Khi thiết kế giao diện
 
-Agent giữ mẫu bạn đã chọn hoặc giao diện sẵn có. Nếu yêu cầu đã rõ, agent dựng thẳng. Nếu chưa rõ phong cách, agent tự phác hai hoặc ba hướng rồi chọn phương án phù hợp nhất. Bạn có thể yêu cầu xem phác thảo trước khi dựng. Agent chỉ dùng skill thiết kế khi bạn yêu cầu hoặc có vấn đề cụ thể cần xử lý.
-
-Mặc định bạn chỉ duyệt lần cuối. Agent tự thử thao tác trên điện thoại và máy tính, sửa lỗi rồi gửi bản chạy được, ảnh và kết quả [kiểm tra giao diện](../../skills/johnny-mode/playbooks/feature.md#screen-checks).
+Agent giữ mẫu đã chọn và làm một màn hình có thao tác chính để bạn duyệt trước khi nhân rộng. Nếu sản phẩm mới chưa rõ phong cách, agent cho bạn chuyển giữa hai hoặc ba hướng rồi chờ chọn. Việc nhỏ hoặc phần đã giao quyền tự chọn có thể thực hiện ngay. Xem [cách giao mẫu](../guide/designing-an-interface.md) và [kiểm tra giao diện](../../skills/johnny-mode/playbooks/feature.md#screen-checks).
 
 ### Khi dùng nhiều công cụ
 
@@ -81,12 +79,7 @@ Bạn gõ `/johnny-mode` kèm mục tiêu cho bất kỳ việc thật nào. Đ�
 
 ## Cần có sẵn
 
-`johnny-mode` chạy được ngay mà không cần cài thêm MCP nào. Nếu muốn agent tự tìm mẫu giao diện, font và bảng màu thay vì bạn tự chọn thủ công, bạn có thể cài thêm các MCP tùy chọn ngoài jstack:
-
-| MCP | Để làm gì | Tài khoản | Cách cài |
-|---|---|---|---|
-| [InspoMCP](https://inspomcp.dev/mcp) (`inspo`) | Tự tra bố cục web thật, ảnh máy tính/điện thoại, `DESIGN.md` và component mẫu | Miễn phí, không cần tài khoản | Claude Code: `claude mcp add --scope user inspo -- npx -y inspo-mcp`. Antigravity: thêm mục `inspo` chạy `npx -y inspo-mcp` vào `~/.gemini/config/mcp_config.json`. |
-| [DesignTaste MCP](https://designtaste.wtf/mcp/) (`designtaste`) | Tự tra font miễn phí kèm giấy phép, bảng màu có độ tương phản và tạo link moodboard | Miễn phí, cần đăng nhập GitHub lấy biến `DESIGNTASTE_MCP_TOKEN` (hạn 90 ngày) | Cấu hình endpoint `https://designtaste.wtf/api/mcp/` kèm header `Authorization: Bearer` đọc từ `DESIGNTASTE_MCP_TOKEN` (không lưu token trong repo hay chat). |
+Không bắt buộc MCP riêng cho lệnh này. Kiểm tra [công cụ có sẵn và bản đang dùng](../guide/setup.md) trước. Chỉ bổ sung công cụ khi thiếu một khả năng cụ thể. Không ghi thông tin đăng nhập vào yêu cầu hay repo.
 
 ## Lưu ý
 
@@ -94,9 +87,9 @@ Bạn gõ `/johnny-mode` kèm mục tiêu cho bất kỳ việc thật nào. Đ�
 
 - **Nó làm ngay** những gì dễ hoàn tác, kể cả sửa file. Chỉ muốn nghe ý kiến thì thêm "chưa sửa gì".
 - **Nó hỏi trước** khi xóa dữ liệu, cài phần mềm, gửi tin, đăng, đẩy hay gộp code, tiêu tiền, hoặc đổi cài đặt tài khoản.
-- Khi thêm skill có sẵn hoặc tạo mới, agent chính [so sánh](../../.agents/managing-skills.md#testing-for-trusted) 2–3 tình huống có và không có skill. Mỗi bên chạy độc lập trên cùng model nhẹ.
-- Khi [sửa skill](../../.agents/managing-skills.md#changing-a-skill), agent lưu bản cũ rồi so với bản mới trên ba bài. Bản mới phải sửa được lỗi cũ, áp dụng được cho tình huống khác và giữ được hành vi từng chạy đúng.
-- Nếu cần biết giao diện nào hợp gu hoặc câu trả lời nào giúp bạn hiểu hơn, agent gom các cặp A/B để bạn xem một lần, giữ kín bên nào dùng skill. Bạn có thể chọn A, B, hòa, cả hai chưa đạt hoặc để sau. Agent chờ bạn đánh giá các cặp này. Khi bản đã thử đạt đủ [điều kiện](../../.agents/managing-skills.md#final-review), agent đưa lên `trusted` mà không hỏi lại.
+- Khi [đánh giá skill](../../.agents/managing-skills.md#entry-comparison), agent kiểm tra từng bước đối với quy trình và đo trực tiếp đối với kết quả có thể đo. Khi cần bạn chọn theo gu, agent giữ kín nhãn và đưa hai bản độc lập có cùng điều kiện. Có thể chọn một bản, hòa, cả hai chưa đạt hoặc để sau.
+- Khi sửa skill, lưu bản gốc để thử ba trường hợp gồm lỗi cũ, tình huống mới cùng loại và hành vi đã chạy đúng. [Đủ bằng chứng](../../.agents/managing-skills.md#final-review) mới áp dụng quyền nâng trạng thái có sẵn.
+- Khi bạn giao tự chốt, agent ghi quyết định, lý do và dấu hiệu cần xem lại ở nơi được phép. Lệnh dừng có hiệu lực ngay. Gửi từng tin nhắn vẫn cần bạn duyệt riêng dù agent đang làm tự động.
 
 ## Dấu hiệu chạy đúng
 

@@ -2,7 +2,7 @@
 
 Johnny’s personal collection of skills for everyday work, shared with the community.
 
-Start with [the first task](docs/guide/README.md) or [browse the Vietnamese guide](docs/guide/README.md). Give `/johnny-mode` a goal. Use `$johnny-mode` in Codex or `@johnny-mode` in ChatGPT where available. [Johnny Mode](skills/johnny-mode/SKILL.md) draws on [Lauren Tan’s router](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md).
+Start with [the first task](docs/guide/setup.md) or [browse the Vietnamese guide](docs/guide/README.md). Give `/johnny-mode` a goal. Use `$johnny-mode` in Codex or `@johnny-mode` in ChatGPT where available. [Johnny Mode](skills/johnny-mode/SKILL.md) draws on [Lauren Tan’s router](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md).
 
 ## Skills
 

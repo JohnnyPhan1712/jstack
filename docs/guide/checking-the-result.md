@@ -1,4 +1,4 @@
-# Kiểm tra kết quả
+# 06 · Kiểm tra và bàn giao
 
 "Xong rồi" chỉ là lời nói. Hãy đòi một thứ mà chính bạn kiểm tra được.
 
@@ -43,13 +43,27 @@ Thêm nút lưu trữ tất cả đơn hàng đang chọn. Thử trong app đang
 Cho tôi xem ảnh trước và sau, và kiểm tra trong cơ sở dữ liệu là các đơn đã được lưu trữ.
 ```
 
-**Khi app thay đổi.** Hướng dẫn sẽ cũ dần. Sau mỗi thay đổi lớn, bảo agent so lại hướng dẫn với app thật. Lauren Tan làm việc này ít nhất mỗi ngày một lần; với dự án nhỏ thì không cần tới mức đó (ý kiến của chúng tôi).
+**Khi app thay đổi.** Hướng dẫn sẽ cũ dần. Sau mỗi thay đổi lớn, bảo agent so lại hướng dẫn với app thật. Bạn có thể thử [tạo bộ kiểm tra](../skills/create-verification-skill.md) rồi [bảo trì](../skills/maintain-verification-skill.md). Cho một phiên mới chạy trên bản đúng và một bản có lỗi cài sẵn. Sau khi đổi thao tác, cả hai kết quả vẫn phải được phân biệt.
 
-Với Word, dùng [docx](../skills/docx.md) để kiểm tra cấu trúc trước khi xuất. Đọc lại từng trang và so nội dung trong ô bảng, dấu đầu dòng với bản gốc.
+## Tệp, dữ liệu và nguồn
+
+Ưu tiên công cụ mà ứng dụng yêu cầu. Chỉ thêm [trợ giúp theo định dạng](../../skills/johnny-mode/playbooks/document.md) khi thiếu khả năng. Với Word, có thể dùng [docx](../skills/docx.md) để kiểm tra cấu trúc trước khi xuất. Đọc lại từng trang và so nội dung trong ô bảng, dấu đầu dòng với bản gốc.
 
 Với bảng tính, dùng [xlsx](../skills/xlsx.md) để tính lại công thức sau khi sửa dữ liệu. Mở bản xem trước và kiểm tra tổng trước khi gửi.
 
 Với PowerPoint, dùng [pptx](../skills/pptx.md) để xuất từng trang thành ảnh. So số liệu trên biểu đồ với nguồn và đọc thử kết luận ở kích thước trình chiếu.
+
+Với [PDF](../skills/pdf.md), mở từng trang và đọc lại cả giá trị đã lưu lẫn chữ nhìn thấy trên biểu mẫu. Với LaTeX, giữ mẫu giảng viên hoặc nơi nhận, dùng [latex-fmt](../skills/latex-fmt.md) cho trình bày và [latex-rescue](../skills/latex-rescue.md) cho lỗi biên dịch. Xem mã thoát, tệp vừa tạo, trích dẫn chưa giải quyết và ảnh từng trang. Không dùng PDF cũ để chứng minh lần chạy mới thành công.
+
+Khi [phân tích dữ liệu](../../skills/johnny-mode/playbooks/data.md), kiểm tra đơn vị, hàng bị thiếu, độ dao động và cách tính độc lập. Nếu thử tối ưu, đặt trước ngưỡng dừng và giữ riêng dữ liệu kiểm tra. Với [nghiên cứu](understand.md), mở lại nguồn gốc từng ý, ghi phần chưa chắc và thử tìm phản chứng.
+
+## Từ máy cá nhân đến bản đang chạy
+
+> Báo lần tái hiện trước và sau sửa, commit đã lưu, nhánh đích và bằng chứng nào còn thiếu. Chỉ soạn mô tả PR trên máy.
+
+[Git](../../skills/johnny-mode/playbooks/git.md) phân biệt lưu cục bộ và push. [Mở PR](../../skills/johnny-mode/playbooks/opening-a-pr.md) tách nháp trên máy, đăng nháp và chuyển sang sẵn sàng. [Babysit](../../skills/johnny-mode/playbooks/babysit.md) kiểm tra xung đột, góp ý và CI. [Shipping](../../skills/johnny-mode/playbooks/shipping.md) đối chiếu đúng mã và nhánh đích mới nhất, kể cả khi bản vá trông giống hệt. Thay đổi tương tác cần bạn xem trước khi gộp.
+
+Chỉ báo các mốc liên quan. Đang xếp hàng chưa chắc đã gộp. Muốn xác nhận đã triển khai, cần kiểm tra phiên bản và hành vi ở nơi thực sự chạy. Mỗi quyền chia sẻ, gộp và triển khai đều có phạm vi riêng.
 
 ## Dấu hiệu đáng ngờ
 
@@ -83,4 +97,8 @@ Hai lần sửa đều hỏng. Cả hai lần đã giả định điều gì? Ki
 
 Nếu phải nhắc cùng một lỗi lần thứ hai, hãy [tìm cách ngăn lỗi ngay trong quy trình](improving-agent-work.md).
 
-[Xem những skill còn thử nghiệm](../../README.md#skills). Bạn có thể làm theo các bước trên mà không cần cài skill.
+---
+
+Có thể làm theo ví dụ mà không cài skill. [Xem các skill đang thử nghiệm](../../README.md#skills). Tham khảo [chương 6 của Lauren Tan](https://github.com/cursor/plugins/blob/515153c48278e228906827ef27ff4b20584603b8/pstack/docs/guide/06-verify-and-ship.md).
+
+[← Chương trước](build-and-clean.md) · [Mục lục](README.md) · [Chương sau →](letting-agents-run.md)
