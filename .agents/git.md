@@ -27,7 +27,12 @@ A host may read a linked checkout or a managed copy. Verify its real path. Keep 
 
 ## Sharing
 
-- **Ask for each push** unless a run explicitly permits repeated pushes to named working branches for named work. Follow [Git grants](../skills/johnny-mode/playbooks/git.md) for expiry and divergence. Main always needs separate permission. Before sharing, run `node scripts/check.mjs --links` and show the range against the verified remote target, including unpublished base commits.
+- **Push finished work without asking** when every check below passes. Johnny granted this for jstack only, `main` included. It replaces the per-push approval in [Johnny mode's Git workflow](../skills/johnny-mode/playbooks/git.md). If a check fails, keep the commits local and name the check.
+  1. The work is finished, and nothing in it is on hold or waiting for Johnny's choice.
+  2. `node --test scripts/trials.test.mjs` and `node scripts/check.mjs --links` pass on the commit to push.
+  3. After `git fetch`, the branch is ahead of its verified remote target and not behind. Use a plain push.
+  4. You read every commit in the range, including earlier ones and other agents' work. Each is finished and free of [private details](../AGENTS.md).
+  5. The change may go directly to `main` under the next rule. Opening or merging a pull request still needs its own permission.
 - **One review goal per pull request.** Group related commits that Johnny can review together. Separate unrelated goals. Johnny's small, low-risk edits can go directly to `main`. Use a PR for contributions from others, large workflow changes or risky changes. Choose the branch before starting. Write the PR with [`pr`](../skills/pr/SKILL.md).
 - **Merge a pull request as one commit** (squash), then [clean up its worktree](../skills/johnny-mode/playbooks/git.md#worktree-cleanup).
 - After a push, look at the check on GitHub. If it fails, fixing it comes first. Then [reconcile the related issues](issues.md#matching-work-to-issues).
