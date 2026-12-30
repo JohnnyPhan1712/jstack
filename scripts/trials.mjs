@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -127,7 +128,18 @@ export function assess(record, version, deps, hasEvidence = text) {
   return { state: blockers.length ? 'blocked' : missing.length ? 'collecting' : 'ready', missing: [...blockers, ...missing], count };
 }
 
-const trials = path.join(root, 'scratch', 'trials');
+// Linked worktrees share the main checkout's scratch, so removing one loses no notes.
+// Only a linked worktree has a .git file. Other copies keep their own scratch.
+export function scratchDir(base = root) {
+  if (fs.statSync(path.join(base, '.git'), { throwIfNoEntry: false })?.isFile()) {
+    const common = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'],
+      { cwd: base, encoding: 'utf8' }).trim();
+    if (path.basename(common) === '.git') return path.join(path.dirname(common), 'scratch');
+  }
+  return path.join(base, 'scratch');
+}
+
+const trials = path.join(scratchDir(), 'trials');
 function localEvidence(ref) {
   if (path.isAbsolute(ref) || ref.split(/[\\/]/).includes('..')) return false;
   try {

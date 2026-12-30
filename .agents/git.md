@@ -23,7 +23,7 @@ When there is no ahead count, distinguish an up-to-date branch from a missing up
 
 ## Working apart
 
-A host may read a linked checkout or a managed copy. Verify its real path. Keep the main copy on `main`. For a branch, use `git worktree add` in a folder outside the repo.
+A host may read a linked checkout or a managed copy. Verify its real path. Keep the main copy on `main`. For a branch, use `git worktree add` in a folder outside the repo. Write temporary notes to the main copy's `scratch/`, never the worktree's. The [trial board](../scripts/trials.mjs) and [checker](../scripts/check.mjs) already use it from any linked worktree.
 
 ## Sharing
 

@@ -37,6 +37,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 | Work still to do, and skills to consider | A GitHub issue, following [issues.md](.agents/issues.md) |
 | A skill turned down | [rejected.md](.agents/rejected.md) |
 | A big decision | [adr/](.agents/adr/) |
-| Temporary notes, in any language | `scratch/`. Git ignores it, so never link to a file in it |
+| Temporary notes, in any language | `scratch/` in the main checkout, even from a linked worktree. Git ignores it, so never link to a file in it |
+| Something waiting for Johnny | An issue labeled `ready-for-human`, following [issues.md](.agents/issues.md) |
 
 If something fits two places, put it where its reader will look and link from the other. If it fits none, ask Johnny.

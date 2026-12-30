@@ -1,6 +1,6 @@
 # Issues
 
-Work still to do, and skills to consider, live as GitHub issues of this repo. Use the `gh` CLI from inside the repo. There is no to-do file.
+Work still to do, and skills to consider, live as GitHub issues of this repo. Use the `gh` CLI from inside the repo. There is no to-do file. Anything waiting for Johnny goes here as `ready-for-human`, never only in `scratch/`. If it holds private details, tell him in the reply instead.
 
 Made with [`setup-issues`](../skills/setup-issues/SKILL.md), from [Matt Pocock's template](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md).
 

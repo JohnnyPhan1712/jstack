@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { versionOf, reviewDue } from './trials.mjs';
+import { versionOf, reviewDue, scratchDir } from './trials.mjs';
 import { prepare, summarize } from './no-prose.mjs';
 import { syncCatalog } from './sync-catalog.mjs';
 import { references } from './issue-status.mjs';
@@ -233,6 +233,39 @@ test('snapshot and revision CLI preserve evidence and detect a modified baseline
   assert.notEqual(improve().status, 0);
   fs.writeFileSync(path.join(trials, 'versions', hash, 'SKILL.md'), 'edited');
   assert.match(run('example').stdout, /blocked .*original snapshot changed/);
+});
+
+test('linked worktrees share the main checkout scratch, other copies keep their own', t => {
+  const base = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'jstack-scratch-')));
+  t.after(() => fs.rmSync(base, { recursive: true, force: true }));
+  // A commit hook sets GIT_DIR and friends. Keep them away from this throwaway repo.
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
+  const main = path.join(base, 'main');
+  const linked = path.join(base, 'linked');
+  const git = (...args) => {
+    const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-C', main, ...args], { encoding: 'utf8', env });
+    assert.equal(r.status, 0, r.stderr);
+  };
+  fs.mkdirSync(main);
+  git('init', '-q');
+  git('commit', '-q', '--allow-empty', '-m', 'init');
+  git('worktree', 'add', '-q', '-b', 'feat', linked);
+  const shared = path.join(main, 'scratch');
+  assert.equal(path.resolve(scratchDir(main)), shared);
+  assert.equal(path.resolve(scratchDir(linked)), shared);
+  const copy = path.join(shared, 'copy');
+  fs.mkdirSync(copy, { recursive: true });
+  assert.equal(path.resolve(scratchDir(copy)), path.join(copy, 'scratch'));
+
+  // The checker must read the private word list from the main checkout.
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  for (const name of ['docs', '.agents', 'skills', 'scripts', '.githooks', '.github', 'AGENTS.md', 'CONTRIBUTING.md', 'README.md', 'SCOPE.md', 'LICENSE'])
+    fs.cpSync(path.join(root, name), path.join(linked, name), { recursive: true });
+  fs.writeFileSync(path.join(shared, 'private-words.txt'), 'zebrawordzz\n');
+  fs.appendFileSync(path.join(linked, 'AGENTS.md'), '\nzebrawordzz\n');
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts/check.mjs'), linked], { encoding: 'utf8', env });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /AGENTS\.md.*private list/);
 });
 
 test('direct evidence needs observed behavior and a concrete benefit, without a second model run', () => {

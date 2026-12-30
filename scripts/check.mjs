@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openIssues, compare } from './issue-status.mjs';
-import { readSkills, approvalErrors, dependencyProblems, skillNames, versionOf, reviewDue } from './trials.mjs';
+import { readSkills, approvalErrors, dependencyProblems, skillNames, versionOf, reviewDue, scratchDir } from './trials.mjs';
 
 const args = process.argv.slice(2);
 const checkWeb = args.includes('--links');
@@ -197,7 +197,7 @@ for (const f of [...md, ...imported]) {
 }
 
 // Words you never want in this repo, one per line. The file itself stays out of git.
-const wordFile = at('scratch/private-words.txt');
+const wordFile = path.join(scratchDir(root), 'private-words.txt');
 const words = fs.existsSync(wordFile) ? read(wordFile).split('\n').map((w) => w.trim().toLowerCase()).filter(Boolean) : [];
 const secrets = /\b(sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|AKIA[0-9A-Z]{16}|AIza[\w-]{35})|-----BEGIN [A-Z ]*PRIVATE KEY/;
 const homes = /[A-Za-z]:[\\/]+(Users|Workspace)[\\/]+\w|\/(Users|home)\/\w/;
