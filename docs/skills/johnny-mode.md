@@ -45,7 +45,7 @@ Agent giữ mẫu đã chọn và làm một màn hình có thao tác chính đ�
 
 Khi tra cứu hoặc xem xét một skill, agent đọc nguồn công khai bằng công cụ có sẵn trước. Nếu thiếu nội dung bài viết, bình luận, tệp hoặc phụ đề, agent có thể dùng [Agent Reach](../../skills/johnny-mode/playbooks/investigate.md#source-lookup) ở chế độ chỉ đọc. Nếu vẫn thiếu, agent báo rõ phần chưa kiểm chứng.
 
-Khi thiết kế, agent ưu tiên mẫu bạn đã chọn. Nếu thiếu mẫu, agent có thể [tra bố cục bằng InspoMCP hoặc tìm phông chữ và bảng màu bằng DesignTaste](../../skills/johnny-mode/playbooks/feature.md#screen-design).
+Khi thiết kế, agent ưu tiên mẫu bạn đã chọn. Nếu thiếu mẫu, agent nói rõ còn thiếu gì và [chỉ tìm ở InspoMCP, Refero, DesignTaste hay Lucian khi bạn bảo](../../skills/johnny-mode/playbooks/feature.md#screen-design).
 
 Johnny ưu tiên Codex hoặc Claude Code để làm mẫu và cải tiến jstack. Antigravity đối chiếu sản phẩm với mẫu đã duyệt nếu có, tự sửa và kiểm tra lại. Khi [thử thay đổi cho Antigravity](../../skills/johnny-mode/playbooks/skills.md), agent chuyển mẫu thành các bước kiểm tra và báo phần nào đã kiểm chứng trực tiếp. Chỉ so hai lượt độc lập khi cần phân biệt tác dụng của hướng dẫn.
 

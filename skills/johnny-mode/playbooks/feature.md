@@ -12,17 +12,12 @@
 
 ## Screen design
 
-- Establish what must match and what may change. Preserve the existing system or selected sample. Use supplied code or component IDs for behavior, screenshots for layout, video for motion, DESIGN.md for recurring rules and links for context. Record missing assets and replacements. Use only permitted assets.
+- Follow the sample the user gives, or only the parts they point to. Keep the existing system for the rest. Say what is missing and what you used instead. Use only permitted assets.
 - For a new product without a clear style, use [Prototype](prototype.md) for two or three distinct options and wait for selection. Small changes, a clear direction or explicit delegation can proceed directly. For a wider rollout build one representative screen with its main interaction and get early approval before expanding. Reuse choices already made.
-- Use optional **inspo** (InspoMCP) or Refero for missing examples, **designtaste** for fonts and palettes, **lucian-uxui** for a specific interaction, **impeccable** for hierarchy and refinement. No plugin required. Prefer local references and check contrast yourself.
+- Search **inspo** (InspoMCP), Refero, **designtaste** or **lucian-uxui** only when the user asks for a search or their sample comes from there. Otherwise name the gap and work from local references. **impeccable** is optional for reviewing a built screen.
 
 ## Screen checks
 
 Replay the main task at desktop and phone widths. Inspect screenshots against the chosen design. Check contrast, overflow, page errors, keyboard focus and whether each action brings its result into view. Try invalid input, a second edit and reset where relevant.
 
 Keep failed runs, fix defects and replay both widths. For final approval, show a working preview, screenshots and the checks that passed. Flag repairs to comparison copies. If blocked, say which checks remain open and why. Never present an unchecked screen as ready.
-
-
-## Visual parity
-
-Keep the original and harness untouched. Fix viewport, scale, fonts, data, state, motion frame and rendering environment. Capture repeated baselines to measure noise before comparing. For each state and width compare pixels, inspect differing regions, separate intentional changes from noise and replay interactions. Without a baseline report a visual review only. For an exact match any unexplained difference blocks a pass. Do not loosen the check to pass.

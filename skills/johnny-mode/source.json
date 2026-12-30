@@ -12,6 +12,7 @@
     "Optional skills: principle-laziness-protocol, principle-foundational-thinking, principle-redesign-from-first-principles, principle-attack-the-premise, principle-subtract-before-you-add, principle-minimize-reader-load, principle-outcome-oriented-execution, principle-experience-first, principle-exhaust-the-design-space, principle-build-the-lever, principle-model-the-domain, principle-boundary-discipline, principle-type-system-discipline, principle-make-operations-idempotent, principle-migrate-callers-then-delete-legacy-apis, principle-separate-before-serializing-shared-state, principle-prove-it-works, principle-fix-root-causes, principle-sequence-verifiable-units, principle-test-behavior-not-implementation, principle-explain-the-number, principle-guard-the-context-window, principle-never-block-on-the-human, principle-encode-lessons-in-structure, principle-source-transparency, principle-restore-context, principle-reuse-existing-tools, principle-quality-first"
   ],
   "changes": [
+    "Cut screen-design rules Johnny had put on hold: visual parity, the per-format sample rules and unasked searches of sample sites.",
     "Close verified issues after a direct push to the default branch as well as a merge, and keep issues with an open child or blocker.",
     "Put work waiting for the user in issues with a visual report when useful, keep notes in one folder and list open decisions at handoff.",
     "Remove merged, saved, idle worktrees under Johnny’s standing permission after copying their notes to the main checkout.",

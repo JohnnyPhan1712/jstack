@@ -8,25 +8,21 @@ Câu trả lời cần cho thấy tác động lên đơn hàng và phần phả
 
 ## Giao đúng phần bạn chọn
 
-| Bạn có | Nêu rõ phần muốn giữ |
-|---|---|
-| Mã hoặc ID của thành phần | Hành vi nút, trạng thái và cách xử lý bàn phím |
-| Ảnh ở kích thước xác định | Bố cục, tỷ lệ, kiểu chữ và thứ tự ưu tiên |
-| Video | Hướng, thời điểm, tốc độ chuyển động |
-| `DESIGN.md` | Quy ước dùng chung giữa các màn hình |
-| Đường dẫn | Bối cảnh và vị trí mẫu. Gửi thêm ảnh nếu nguồn thay đổi theo tài khoản. |
+Gửi mẫu bạn thích, agent làm theo mẫu đó. Chỉ thích một phần thì nói rõ phần nào.
 
 > Giữ danh sách và cỡ chữ như ảnh. Khi nhấn một dòng, mở bảng chi tiết như video. Chỉ đổi màu theo dự án. Thử một màn hình trước khi nhân rộng.
 
-[Feature](../../skills/johnny-mode/playbooks/feature.md#screen-design) giữ hệ thống có sẵn hoặc mẫu đã chọn. Thiếu tài nguyên thì nêu rõ phần thay thế. Nếu sản phẩm mới chưa rõ phong cách, xem hai hoặc ba hướng khác nhau trong cùng một bản chuyển qua lại, rồi chọn. Khi đã giao agent tự chọn hoặc chỉ sửa nhỏ, agent có thể dựng ngay. Trước khi áp dụng cho nhiều màn hình, duyệt một màn hình và tương tác chính.
+[Feature](../../skills/johnny-mode/playbooks/feature.md#screen-design) giữ hệ thống có sẵn hoặc mẫu đã chọn. Mẫu còn thiếu gì, agent nói rõ và cho biết đã thay bằng gì. Nếu sản phẩm mới chưa rõ phong cách, xem hai hoặc ba hướng khác nhau trong cùng một bản chuyển qua lại, rồi chọn. Khi đã giao agent tự chọn hoặc chỉ sửa nhỏ, agent có thể dựng ngay. Trước khi áp dụng cho nhiều màn hình, duyệt một màn hình và tương tác chính.
 
 ## Tìm mẫu khi còn thiếu
+
+Đây là các trang để bạn tự xem. Agent chỉ tìm ở đó khi bạn bảo, hoặc khi mẫu bạn gửi lấy từ đó.
 
 Bạn có thể chọn bố cục ở [Inspo](https://github.com/Nutlope/inspo), xem phong cách ở [Refero](https://styles.refero.design/), tìm phông và bảng màu tại [DesignTaste](https://designtaste.wtf/fonts/). [Lucian](../skills/lucian-uxui.md) giúp tra một thành phần hoặc hiệu ứng cụ thể. Dùng [Impeccable](../skills/impeccable.md) để rà thứ bậc thông tin của màn hình đã dựng. Các công cụ này đều tùy chọn. Kiểm tra quyền dùng lại từng tài nguyên.
 
 ## Trước khi bạn duyệt
 
-Thử thao tác chính trên màn hình rộng và hẹp, cả bàn phím, nhập sai và sửa lần hai. So ảnh cùng dữ liệu, kích thước và trạng thái, chụp lặp để nhận diện nhiễu. Giữ nguyên ảnh gốc. Nếu yêu cầu khớp tuyệt đối, mọi chênh lệch chưa giải thích đều cần xử lý. Xem [cách đối chiếu](../../skills/johnny-mode/playbooks/feature.md#visual-parity).
+Thử thao tác chính trên màn hình rộng và hẹp, cả bàn phím, nhập sai và sửa lần hai. Xem ảnh chụp cạnh mẫu đã chọn. Xem [các bước kiểm tra](../../skills/johnny-mode/playbooks/feature.md#screen-checks).
 
 ## Hiệu ứng
 
