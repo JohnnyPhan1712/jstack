@@ -34,6 +34,7 @@ Agent skills collected by Johnny and shared with others. These rules are for age
 | Which skills exist, and who starts them | The table in [README.md](README.md) |
 | Where a skill came from, what it needs, what we changed | Its own `source.json` |
 | A source that teaches us to run jstack better | [references.md](.agents/references.md) |
+| A review of a repository with many skills | [Review milestones](.agents/issues.md#review-milestones) |
 | Work still to do, and skills to consider | A GitHub issue, following [issues.md](.agents/issues.md) |
 | A skill turned down | [rejected.md](.agents/rejected.md) |
 | A big decision | [adr/](.agents/adr/) |

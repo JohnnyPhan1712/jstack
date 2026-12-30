@@ -2,6 +2,8 @@
 
 Sources that help make jstack better. Look here first when improving how it works.
 
+Before studying a collection, check the [review milestones](issues.md#review-milestones) for the active source and earlier decisions.
+
 Skills do not go here. A skill's origin is in its own `source.json`, and skills to consider are [issues](issues.md).
 
 **Adding a source:** only if it has at least one idea worth taking. Write the point, never copy the article. **Keep the entry after an idea is used**, and move that idea from "Not used yet" to "Used" with the file it went to. Work to be done goes in an [issue](issues.md).
