@@ -50,10 +50,10 @@ When the user expressly delegates decisions, choose within that scope. Keep one 
 
 Use the project's tracker and vocabulary. Establish read, write and close permissions separately per run. Without write access, draft locally. Read relevant open and closed issues, comments, sub-issues and blockers before planning. Reuse records. Record decisions, progress and reproducible new problems within permission. Separate product defects from agent improvements. Use neutral references to prevent premature closure.
 
-Across Johnny's projects, after a confirmed merge or when resuming merged work, reconcile related issues before handoff. Johnny grants standing permission to record evidence and close verified completions without asking again. Respect stricter project rules, read-only requests, holds and access limits.
+Across Johnny's projects, after a confirmed merge or push to the default branch, or when resuming landed work, reconcile related issues before handoff. Johnny grants standing permission to record evidence and close verified completions without asking again. In repositories he owns this replaces a project rule that asks before closing. Respect other stricter project rules, read-only requests, holds and access limits.
 
 1. Confirm the change on the intended branch and required checks. Re-read each issue, comments, children and blockers. Verify every acceptance criterion on the requested surface, including any required decision or test.
-2. Link evidence and close only fully verified issues as completed. Keep partial, blocked or uncertain work open and record what remains. Ask separately before closing as not planned or deleting.
+2. Link evidence and close only fully verified issues as completed. An untested item outside the criteria may remain if another open issue tracks it and you link that issue. Keep partial or uncertain work open, as well as any issue with an open child or blocker, and record what remains. Ask separately before closing as not planned or deleting.
 3. Read back changes, check newly unblocked work and report closures, remaining gaps and failed writes.
 
 ### Work waiting for the user

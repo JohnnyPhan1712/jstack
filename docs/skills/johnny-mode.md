@@ -63,6 +63,17 @@ Khi bạn giao việc dài, agent tự tạo issue trong dự án của bạn n�
 
 Nếu nhìn dễ hiểu hơn đọc, agent làm thêm báo cáo HTML, lưu tại `reports/issue-<số>.html` trong thư mục ghi chú của dự án và đính ảnh chụp vào issue. Với jstack, thư mục đó là `scratch/`. File HTML chỉ mở được trên máy đã tạo nó. Ảnh có thông tin riêng tư không được đưa lên repo công khai.
 
+### Tự đóng issue
+
+Trong dự án của bạn, agent [tự đóng issue](../../skills/johnny-mode/SKILL.md#tracker) khi đủ các điều kiện:
+
+- thay đổi đã nằm trên nhánh chính ở GitHub
+- mọi mục "Xong khi" đều có bằng chứng
+- không còn issue con hoặc issue chặn đang mở
+- phần chưa thử nằm ngoài "Xong khi" và đã có issue khác theo dõi
+
+Agent ghi bằng chứng trước khi đóng. Thiếu một điều thì giữ mở và ghi phần còn lại. Bỏ một issue không làm nữa hoặc xóa issue vẫn phải hỏi bạn.
+
 ### Kiểm tra chéo
 
 Mỗi lần gọi lệnh, agent xem ai đã làm phần việc liên quan. Codex và Claude Code đều có thể đề nghị kiểm tra phần của nhau và của Antigravity. Mỗi lần chỉ đề nghị một lượt cho toàn bộ phần phù hợp. Antigravity không tự đề nghị. Bạn vẫn chọn agent và việc chính vẫn tiếp tục trong lúc chờ trả lời.

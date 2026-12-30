@@ -4,7 +4,7 @@ Bắt đầu từ một việc bạn đã biết cách kiểm tra. Ghi rõ đíc
 
 > Chuyển danh sách sang bố cục đã duyệt. Làm trong bản riêng. Dừng khi mọi trang đều mở được và giữ đúng số dòng. Lưu từng phần đã kiểm tra trên máy. Không push, không gửi tin. Nếu thiếu quyền, ghi lại rồi tiếp tục phần độc lập.
 
-[Autonomous Run](../../skills/johnny-mode/playbooks/autonomous-run.md) theo từng kết quả. Khi sắp hết hạn mức, agent ghi mục tiêu, bằng chứng, việc dở và hành động tiếp theo. Xem [sổ quyết định của dự án](../../skills/johnny-mode/SKILL.md#tracker) để biết vì sao agent chọn cách đó. Agent được [tự tạo issue cho việc chờ bạn](../skills/johnny-mode.md#việc-chờ-bạn-xem) trong dự án của bạn. Quyền sửa và đóng issue được xét riêng.
+[Autonomous Run](../../skills/johnny-mode/playbooks/autonomous-run.md) theo từng kết quả. Khi sắp hết hạn mức, agent ghi mục tiêu, bằng chứng, việc dở và hành động tiếp theo. Xem [sổ quyết định của dự án](../../skills/johnny-mode/SKILL.md#tracker) để biết vì sao agent chọn cách đó. Agent được [tự tạo issue cho việc chờ bạn](../skills/johnny-mode.md#việc-chờ-bạn-xem) trong dự án của bạn. Agent cũng [tự đóng issue đã đủ điều kiện](../skills/johnny-mode.md#tự-đóng-issue). Quyền sửa issue được xét riêng.
 
 ## Chọn nơi chạy
 
