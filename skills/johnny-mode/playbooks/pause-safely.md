@@ -8,6 +8,6 @@ Only for an explicit stop. Leaving the machine with instructions to continue kee
 
 ## Resume note
 
-Maintain one private file per task. Prefer the project's designated ignored location (jstack uses `scratch/resume/issue-<n>.md`), otherwise `.johnny/resume/` only after verifying local Git exclusion, then `~/.johnny/resume/<project>/` if project writes are unavailable and local writes permitted. If no location is allowed, hand back the note directly. Never include credentials.
+Maintain one private file per task, in the main checkout even when working in a linked worktree. Prefer the project's designated ignored location (jstack uses `scratch/resume/issue-<n>.md`), otherwise `.johnny/resume/` only after verifying local Git exclusion, then `~/.johnny/resume/<project>/` if project writes are unavailable and local writes permitted. If no location is allowed, hand back the note directly. Never include credentials.
 
 Record the goal, decisions and holds, branch, worktree, revision, files, verified and inherited evidence, unfinished or broken state, caveats and next action. Link existing records. Update the same note on pause and mark complete at completion. Resume via [pick-up](pick-up.md).

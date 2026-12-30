@@ -55,6 +55,8 @@ Trong mọi dự án dùng Git, [quy trình Git của Johnny Mode](../../skills/
 
 Agent báo mã commit, ai làm và phần còn lại. Nếu không tách được thay đổi của mình khỏi việc khác, agent để nguyên phần đó và báo lý do. [Mỗi lần push](../../skills/johnny-mode/SKILL.md#when-to-ask) mặc định cần bạn đồng ý. Bạn có thể cho phép nhiều lần trên nhánh làm việc cụ thể trong một đợt. Nhánh chính vẫn cần phép riêng.
 
+Worktree là thư mục làm việc phụ của cùng một dự án. Sau khi PR được gộp, agent [tự dọn worktree](../../skills/johnny-mode/playbooks/git.md#worktree-cleanup) nếu mọi thay đổi đã lưu, không có phiên nào đang dùng và ghi chú riêng đã được chép về thư mục chính. Nhánh vẫn được giữ. Thiếu một điều thì agent giữ nguyên và báo lý do. Bản thử chưa gộp luôn phải hỏi bạn.
+
 ### Kiểm tra chéo
 
 Mỗi lần gọi lệnh, agent xem ai đã làm phần việc liên quan. Codex và Claude Code đều có thể đề nghị kiểm tra phần của nhau và của Antigravity. Mỗi lần chỉ đề nghị một lượt cho toàn bộ phần phù hợp. Antigravity không tự đề nghị. Bạn vẫn chọn agent và việc chính vẫn tiếp tục trong lúc chờ trả lời.

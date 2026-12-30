@@ -29,7 +29,7 @@ A host may read a linked checkout or a managed copy. Verify its real path. Keep 
 
 - **Ask for each push** unless a run explicitly permits repeated pushes to named working branches for named work. Follow [Git grants](../skills/johnny-mode/playbooks/git.md) for expiry and divergence. Main always needs separate permission. Before sharing, run `node scripts/check.mjs --links` and show the range against the verified remote target, including unpublished base commits.
 - **One review goal per pull request.** Group related commits that Johnny can review together. Separate unrelated goals. Johnny's small, low-risk edits can go directly to `main`. Use a PR for contributions from others, large workflow changes or risky changes. Choose the branch before starting. Write the PR with [`pr`](../skills/pr/SKILL.md).
-- **Merge a pull request as one commit** (squash), then propose cleanup separately.
+- **Merge a pull request as one commit** (squash), then [clean up its worktree](../skills/johnny-mode/playbooks/git.md#worktree-cleanup).
 - After a push, look at the check on GitHub. If it fails, fixing it comes first. Then [reconcile the related issues](issues.md#matching-work-to-issues).
 
 ## Undoing
