@@ -57,6 +57,12 @@ Agent báo mã commit, ai làm và phần còn lại. Nếu không tách đượ
 
 Worktree là thư mục làm việc phụ của cùng một dự án. Sau khi PR được gộp, agent [tự dọn worktree](../../skills/johnny-mode/playbooks/git.md#worktree-cleanup) nếu mọi thay đổi đã lưu, không có phiên nào đang dùng và ghi chú riêng đã được chép về thư mục chính. Nhánh vẫn được giữ. Thiếu một điều thì agent giữ nguyên và báo lý do. Bản thử chưa gộp luôn phải hỏi bạn.
 
+### Việc chờ bạn xem
+
+Khi bạn giao việc dài, agent tự tạo issue trong dự án của bạn nếu gặp vấn đề hoặc cần bạn chọn. Cuối đợt, agent [liệt kê các issue đang chờ bạn](../../skills/johnny-mode/SKILL.md#work-waiting-for-the-user).
+
+Nếu nhìn dễ hiểu hơn đọc, agent làm thêm báo cáo HTML, lưu tại `reports/issue-<số>.html` trong thư mục ghi chú của dự án và đính ảnh chụp vào issue. Với jstack, thư mục đó là `scratch/`. File HTML chỉ mở được trên máy đã tạo nó. Ảnh có thông tin riêng tư không được đưa lên repo công khai.
+
 ### Kiểm tra chéo
 
 Mỗi lần gọi lệnh, agent xem ai đã làm phần việc liên quan. Codex và Claude Code đều có thể đề nghị kiểm tra phần của nhau và của Antigravity. Mỗi lần chỉ đề nghị một lượt cho toàn bộ phần phù hợp. Antigravity không tự đề nghị. Bạn vẫn chọn agent và việc chính vẫn tiếp tục trong lúc chờ trả lời.

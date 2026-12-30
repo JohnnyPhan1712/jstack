@@ -56,6 +56,16 @@ Across Johnny's projects, after a confirmed merge or when resuming merged work, 
 2. Link evidence and close only fully verified issues as completed. Keep partial, blocked or uncertain work open and record what remains. Ask separately before closing as not planned or deleting.
 3. Read back changes, check newly unblocked work and report closures, remaining gaps and failed writes.
 
+### Work waiting for the user
+
+Johnny grants standing permission to create issues in his own projects during continuous work he hands over. Check for duplicates first. Shared repositories follow their own rules, and deleting an issue always needs approval.
+
+- **Issue:** anything the user must decide or look at goes in the tracker, never only in temporary notes. Use its human-action label (`ready-for-human` by default). Give a short summary, the choice needed and your recommendation. Without a tracker or write access, or when private details would become public, put it in the reply.
+- **Report:** when seeing beats reading, such as comparing screens, figures or several options, make one self-contained HTML file. Save it as `reports/issue-<n>.html` in the notes folder, open it to check, and name that path in the issue.
+- **Screenshot:** attach an image of the report with `gh issue comment <n> --attach <file>`, or the tracker's equivalent. `gh` accepts images and videos, not HTML. Check repository visibility first: attachments on a public repository are public. Leave out the image if it shows private details.
+- **Notes folder:** keep temporary notes and reports in one ignored folder in the main checkout, even from a linked worktree. Use the project's own, otherwise `.johnny/` after verifying local Git exclusion.
+- **Handoff:** end the run with every issue waiting for the user, each with its link and report path.
+
 ## Principles
 
 Before multi-step work or on direct steering in any language, match [the principle index](principles.md). Read applicable skills in full, using the same rules in supporting playbooks. Revisit triggers after a change in evidence. Keep permission and privacy limits in force. For repeated mistakes follow [correct](playbooks/correct.md). Report each principle that actually influenced a decision with the concrete choice it changed.
